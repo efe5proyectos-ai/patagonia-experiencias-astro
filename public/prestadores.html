@@ -40,30 +40,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            oxford: '#2c3e50',
-                            fuchsia: '#E91E63',
-                            fuchsiaDark: '#C2185B',
-                            snow: '#FDFDFD',
-                            grayLight: '#F3F4F6',
-                            border: '#E5E7EB'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind compilado, no el CDN de cdn.tailwindcss.com, que descargaba
+         ~400 KB de JavaScript y compilaba las clases EN EL NAVEGADOR en cada
+         visita, bloqueando el pintado: eso castiga LCP y CLS en Core Web Vitals.
+         Esta hoja tiene sólo las clases que esta página usa y se cachea. Si se
+         agregan clases nuevas de Tailwind al HTML hay que regenerarla con
+         `node scripts/compilar-tailwind.mjs prestadores`; el tema (fuentes y colores
+         de marca) quedó en scripts/tailwind/tema-prestadores.cjs.
+     Va DESPUÉS de Font Awesome a propósito: el CDN inyectaba su <style> al
+     final del <head>, así que le ganaba a Font Awesome en el empate de
+     especificidad (p. ej. el line-height de text-lg contra el line-height:1
+     de .fa-brands). Si esta hoja se pone antes, los iconos cambian de alto. -->
+    <link rel="stylesheet" href="/assets/css/prestadores.css">
     
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>

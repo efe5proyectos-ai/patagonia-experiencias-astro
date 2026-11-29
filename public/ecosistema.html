@@ -36,35 +36,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
 <!-- Tailwind CDN -->
-<script src="https://cdn.tailwindcss.com"></script>
 
 <!-- Font Awesome para iconos -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Tailwind compilado, no el CDN de cdn.tailwindcss.com, que descargaba
+     ~400 KB de JavaScript y compilaba las clases EN EL NAVEGADOR en cada
+     visita, bloqueando el pintado: eso castiga LCP y CLS en Core Web Vitals.
+     Esta hoja tiene sólo las clases que esta página usa y se cachea. Si se
+     agregan clases nuevas de Tailwind al HTML hay que regenerarla con
+     `node scripts/compilar-tailwind.mjs ecosistema`; el tema (fuentes y colores
+     de marca) quedó en scripts/tailwind/tema-ecosistema.cjs.
+     Va DESPUÉS de Font Awesome a propósito: el CDN inyectaba su <style> al
+     final del <head>, así que le ganaba a Font Awesome en el empate de
+     especificidad (p. ej. el line-height de text-lg contra el line-height:1
+     de .fa-brands). Si esta hoja se pone antes, los iconos cambian de alto. -->
+<link rel="stylesheet" href="/assets/css/ecosistema.css">
 
-<script>
-tailwind.config = {
-    theme: {
-        extend: {
-            fontFamily: {
-                'sans': ['Geist', 'system-ui', 'sans-serif'],
-                'mono': ['JetBrains Mono', 'monospace'],
-            },
-            colors: {
-                'brand': {
-                    'fuchsia': '#E91E63',
-                    'fuchsiaDark': '#C2185B',
-                    'oxford': '#0a0a0a',
-                    'ink': '#171717',
-                    'subtle': '#737373',
-                    'mute': '#a3a3a3',
-                    'line': '#e5e5e5',
-                    'bg': '#fafafa',
-                }
-            }
-        }
-    }
-}
-</script>
 
 <style>
     * { -webkit-font-smoothing: antialiased; }

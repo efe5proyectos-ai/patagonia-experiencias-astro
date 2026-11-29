@@ -60,7 +60,8 @@ const PROPIOS = [
   'Rada Tilly', 'Ushuaia', 'El Calafate', 'El Chaltén', 'Caviahue', 'Copahue',
   'Cholila', 'Corcovado', 'Gualjaina', 'Camarones', 'Sarmiento', 'Lago Puelo',
   'Comarca Andina', 'Piedra Parada', 'La Hoya', 'Los Alerces',
-  'Parque Nacional Los Alerces', 'Futaleufú', 'Menéndez', 'Torrecillas',
+  'Parque Nacional Los Alerces', 'Futaleufú', 'Complejo Hidroeléctrico',
+  'Menéndez', 'Torrecillas',
   'Arrayanes', 'Bagillt', 'Lago Rosario', 'Sierra Colorada', 'Aldea Escolar',
   'Pueblo Alto Lodge', 'Nant y Fall', 'Río Grande', 'Ruta Galesa',
   'Huella Galesa', 'Portada Centro', 'Glaxiar', 'Cleona', 'Abelino',
@@ -98,6 +99,12 @@ const ACENTOS = new Map(Object.entries({
   canon: 'cañón', peninsula: 'península', bahia: 'bahía', piramides: 'pirámides',
   avion: 'avión', balcon: 'balcón', mirador: 'mirador', rapidos: 'rápidos',
 }));
+// La tabla, expuesta para `scripts/barrido-mantenimiento.mjs`, que la aplica a
+// TODOS los títulos publicados —sin exigir que estén gritados— sólo para
+// LISTAR los que cambiarían. Acá adentro se sigue usando únicamente dentro de
+// un tramo en mayúsculas: esta exportación no cambia lo que se publica.
+export const ACENTOS_BARRIDO = ACENTOS;
+
 const conTildes = (tramo) => tramo.replace(new RegExp(`[${MINUS}]+`, 'g'), (p) => ACENTOS.get(p) || p);
 
 // Los nombres propios de la tabla, escritos como se escriben, sin tocar nada
@@ -163,8 +170,16 @@ export function tituloLegible(titulo, slug) {
   if (slug && escritos[slug]) return escritos[slug];
   if (!t) return t;
   if (escritos[t]) return escritos[t];
-  if (esGrito(t)) return mayusculaDeOracion(t);
-  return arreglarTramosGritados(t);
+  // Los nombres propios se arreglan SIEMPRE, esté el título gritado o no.
+  // Hasta el 29/11/2026 la tabla PROPIOS sólo se aplicaba adentro de un tramo
+  // en mayúsculas, así que un título bien capitalizado podía publicar
+  // "Peninsula Valdes" o "Futaleufu" sin tildes —y son justo las palabras con
+  // las que se busca—. `conNombresPropios` sólo toca las palabras de la tabla
+  // y no recapitaliza el resto de la frase, así que es seguro sobre un título
+  // que ya está bien escrito. Un título escrito a mano en `titulos-es.json`
+  // no pasa por acá: sale antes, y manda.
+  if (esGrito(t)) return conNombresPropios(mayusculaDeOracion(t));
+  return conNombresPropios(arreglarTramosGritados(t));
 }
 
 /**

@@ -79,6 +79,22 @@ const slugificar = (t) => String(t || '').toLowerCase().normalize('NFD')
 
 const leerJson = (rel) => JSON.parse(fs.readFileSync(path.join(RAIZ, rel), 'utf8'));
 
+/* `src/lib/titulos.js` importa un JSON sin `with { type: 'json' }`: Astro lo
+   resuelve por Vite, pero Node a secas lo rechaza. En vez de tocar un archivo
+   de producción por una necesidad de tooling, se lo carga acá reemplazando esa
+   única línea por la constante leída del mismo JSON. Así el barrido usa SIEMPRE
+   el código que publica el sitio, sin copiarlo ni dejarlo derivar. */
+async function cargarTitulos() {
+  const fuente = fs.readFileSync(path.join(RAIZ, 'src/lib/titulos.js'), 'utf8')
+    .replace(/^import escritos from .*$/m,
+             `const escritos = ${JSON.stringify(leerJson('src/data/titulos-es.json'))};`);
+  const tmp = path.join(RAIZ, 'node_modules', '.titulos-barrido.mjs');
+  fs.writeFileSync(tmp, fuente);
+  try { return await import('file://' + tmp + '?v=' + Date.now()); }
+  finally { fs.rmSync(tmp, { force: true }); }
+}
+const { tituloLegible, prestadorLegible, ACENTOS_BARRIDO } = await cargarTitulos();
+
 const tours = await leerColeccion('tours');
 const activos = tours.filter((d) => d.activo !== false);
 const exps = conSlugsUnicos(activos.map((d) => ({
@@ -91,6 +107,7 @@ const exps = conSlugsUnicos(activos.map((d) => ({
 
 const metaEs = leerJson('src/data/meta-es.json');
 const pt = leerJson('src/data/traducciones-pt.json');
+const titulosEs = leerJson('src/data/titulos-es.json');
 
 const bloque = (titulo, filas) => {
   console.log(`\n### ${titulo} (${filas.length})`);
@@ -160,3 +177,56 @@ if (vivas) {
   bloque('URLs de ficha nuevas que todavía no están en el sitemap servido',
     [...calculadas].filter((s) => !vivas.has(s)));
 }
+
+// ─────────────────────────────────────────────────────────────
+//  7. TÍTULOS SIN TILDE QUE EL RESPALDO ALGORÍTMICO NO ARREGLA
+//
+// Agregado el 29/11/2026. Hasta hoy el chequeo de títulos era "¿está
+// gritado?", porque `titulos.js` sólo aplica la tabla ACENTOS adentro de un
+// tramo en mayúsculas. El 28/11 apareció el caso opuesto: el admin cargó
+// "Glaciar Perito Moreno con Safari Nautico" bien capitalizado y sin tilde, y
+// como "Safari Nautico" no es un tramo gritado, el respaldo no lo tocaba. Y
+// "náutico", "aéreo" o "panorámico" son justo las palabras con las que se
+// busca. Esto pasa CADA título publicado por la tabla ACENTOS sin exigir
+// grito y lista los que cambiarían. NO se corrigen a ciegas: hay que leerlos
+// (un nombre propio puede ir sin tilde a propósito) y escribir el que
+// corresponda a mano en `src/data/titulos-es.json`.
+// ─────────────────────────────────────────────────────────────
+const sinTilde = [];
+for (const e of exps) {
+  const publicado = (titulosEs[e.slug] || tituloLegible(e.titulo, e.slug) || '');
+  const sugerido = publicado.replace(/[a-záéíóúñü]+/gi, (p) => {
+    const limpio = p.toLowerCase();
+    const con = ACENTOS_BARRIDO.get(limpio);
+    if (!con) return p;
+    return p[0] === p[0].toUpperCase() ? con[0].toUpperCase() + con.slice(1) : con;
+  });
+  if (sugerido !== publicado) sinTilde.push(`${e.slug}\n      publica:  ${publicado}\n      sería:    ${sugerido}`);
+}
+bloque('Títulos publicados a los que la tabla ACENTOS les cambiaría algo — LEER, no corregir a ciegas', sinTilde);
+
+// ─────────────────────────────────────────────────────────────
+//  8. NOMBRES DE PRESTADOR SUCIOS
+//
+// Agregado el 29/11/2026, después del hallazgo del 28/11: dos de los catorce
+// prestadores tenían el nombre cargado con un espacio al final, y ese espacio
+// viajaba al `seller.name` del Offer de los datos estructurados de 16 fichas.
+// `prestadorLegible()` ya lo recorta al publicar, pero la fuente sigue sucia y
+// conviene verlo: un nombre nuevo con el mismo problema aparece acá el día que
+// se carga. Lo que se arregla desde el código es la tabla PROPIOS de
+// `titulos.js`; el resto se corrige en el admin.
+// ─────────────────────────────────────────────────────────────
+const sucios = [];
+const vistos = new Map();
+for (const d of activos) {
+  const crudo = d.proveedorNombre;
+  if (!crudo || vistos.has(crudo)) continue;
+  vistos.set(crudo, true);
+  const motivos = [];
+  if (crudo !== crudo.trim()) motivos.push('espacio al borde');
+  if (/\s{2,}/.test(crudo)) motivos.push('espacios dobles');
+  const legible = prestadorLegible(crudo);
+  if (legible !== crudo.trim()) motivos.push(`se publica como "${legible}"`);
+  if (motivos.length) sucios.push(`"${crudo}" → ${motivos.join(' · ')}`);
+}
+bloque('Nombres de prestador sucios en el admin (el código ya los publica limpios)', sucios);

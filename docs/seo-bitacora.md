@@ -1023,6 +1023,44 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    compilan en el navegador; las guías tienen imágenes pesadas. Eso sigue
    abierto y es lo que queda de este pendiente.
 
+   **AVANCE GRANDE DEL 29/11/2026: cinco páginas dejaron de cargar el CDN de
+   Tailwind, y el método quedó en un script.** Eran 451 KB de JavaScript que
+   compilaban las clases en el navegador en cada visita, bloqueando el
+   pintado. Ahora cada una carga su hoja compilada: entre 2 y 6 KB
+   comprimidos, y sin ejecutar nada. Las cinco son la home, `/prestadores`,
+   `/ecosistema`, `/privacidad` y `/terminos` (ver "Hecho"). **Lo que queda
+   del CDN, por orden:** `/aike` (80 KB de HTML, sin `tailwind.config`
+   propio), `/billetera-turista`, `/manual-prestador` y `/guias` —las tres
+   fuera del sitemap, así que valen por el usuario y no por Google—, la copia
+   vieja `_v11` (que responde 301 y no hace falta tocar) y, en zona
+   prohibida y sin tocar, `patagonia-experiencias.html` y las tres páginas de
+   pago.
+
+   **El método ya no hay que inventarlo**: `node scripts/compilar-tailwind.mjs
+   <pagina>` compila la hoja, y el reemplazo del `<script>` por el `<link>` se
+   hace a mano para verlo en el diff. **Tres trampas, las tres aprendidas el
+   29/11 y escritas adentro del script:** hay que compilar con Tailwind **v3**
+   (la que sirve el CDN), no con la v4 que usa Astro, y sin tocar el
+   `node_modules` del repo, que está versionado; el `content` tiene que
+   incluir los `.js` locales que la página carga —`public/footer.js` arma el
+   pie de cinco páginas con clases escritas adentro, y sin él el pie sale sin
+   estilos—; y el `<link>` va **después** de Font Awesome, porque el CDN
+   inyectaba su `<style>` al final del `<head>` y le ganaba el empate de
+   especificidad (con la hoja antes, los iconos de `text-lg` perdían 10 px de
+   alto). **Y la verificación es la que hace que esto no sea riesgoso:**
+   renderizar la página antes y después a 1280 y 390 px y comparar los
+   píxeles, más el chequeo de clases del DOM que no tienen ninguna regla CSS
+   (hay que recorrer también las reglas de adentro de los `@media`, si no da
+   falsos positivos con todas las `sm:`/`md:`/`lg:`).
+
+   **Lo barato que quedó anotado y no se hizo:** las hojas nuevas se sirven
+   con el caché por defecto de Cloudflare Pages, que revalida en cada visita.
+   Un `Cache-Control` propio para `/assets/css/*` en `public/_headers` les
+   ahorraría el viaje a los que vuelven. No se hizo en la misma corrida a
+   propósito: el nombre del archivo no lleva hash, así que un caché largo deja
+   estilos viejos después de regenerar, y conviene decidir el plazo con la
+   cabeza fría (una hora con `must-revalidate` es lo razonable).
+
    La mitad grave ya está resuelta (1/11): `/aike`, `/prestadores` y
    `/calendario-fauna/` servían su contenido sólo por JavaScript y ahora traen
    el H1, la bajada y los H2 escritos en el HTML (ver "Hecho"). Lo que falta es
@@ -1265,6 +1303,33 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     pasar cada título nuevo por la tabla `ACENTOS` **sin exigir que esté
     gritado** y listar los que cambiarían, para leerlos y decidir.
 
+    **CERRADO EL 29/11: el agujero de los acentos se tapó desde el código, y
+    los dos cruces que pedía esta bitácora quedaron en el barrido.** Lo que
+    faltaba no era la tabla sino **dónde se aplicaba**: `conNombresPropios()`
+    —que ya existía y escribía bien "Península Valdés" o "Futaleufú"— sólo
+    corría sobre el campo `destino`, nunca sobre el título, y la tabla
+    `ACENTOS` sólo adentro de un tramo gritado. Por eso un título bien
+    capitalizado podía publicar un topónimo sin tildes. Ahora
+    `tituloLegible()` pasa **todos** los títulos por `conNombresPropios()`,
+    estén gritados o no; sólo toca las palabras de la tabla y no recapitaliza
+    el resto, y un título escrito a mano en `titulos-es.json` sigue ganando
+    porque sale antes. Cambiaron 4 de 132, dos de ellos de los que importan:
+    `Tour y Traslados a Peninsula Valdes` → `… a Península Valdés` y
+    `Complejo Hidroelectrico Futaleufu` → `Complejo Hidroeléctrico Futaleufú`
+    (se sumó "Complejo Hidroeléctrico" a la tabla de nombres propios). Los
+    otros dos son `Half day` → `Half Day` y `Full day` → `Full Day`. **Ninguna
+    URL se movió**: el slug se resuelve antes que el título.
+    **Y el barrido suma los cruces 7 y 8:** pasa cada título publicado por
+    `ACENTOS` sin exigir grito y lista los que cambiarían (es el que encontró
+    estos dos; hoy da cero), y lista los `proveedorNombre` con espacios al
+    borde o grafías en minúscula (hoy da tres: "VERTICE EXPEDICIONES ",
+    "All patagonia " y "Forastero tour", los tres ya publicados limpios por el
+    código). **Ojo con el método:** `titulos.js` importa un JSON sin
+    `with { type: 'json' }`, así que Node a secas no lo puede importar; el
+    barrido lo carga reemplazando esa única línea, para no tocar un archivo de
+    producción por una necesidad de tooling y para no copiarse la tabla, que
+    derivaría.
+
     **Y el nombre del prestador dejó de ser un problema del admin: se arregló
     desde el código el 28/11.** El barrido de nombres de prestador —los catorce
     activos— encontró **dos con un espacio al final**: "All patagonia " (11
@@ -1294,6 +1359,39 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **29/11/2026** — **Cinco páginas dejaron de cargar los 451 KB del CDN de
+  Tailwind, y los títulos escriben bien los nombres propios aunque no vengan
+  gritados.** Dos commits. **(1) Core Web Vitals (pendiente 10).** La home,
+  `/prestadores`, `/ecosistema`, `/privacidad` y `/terminos` cargaban
+  `https://cdn.tailwindcss.com`, que son **451 KB de JavaScript que compilan
+  las clases en el navegador en cada visita**, bloqueando el pintado y
+  castigando LCP y CLS. Ahora cada una carga su hoja compilada, con sólo las
+  clases que usa: 4,2 KB la home, 5,7 `/prestadores`, 4,3 `/ecosistema` y 2,1
+  cada página legal, comprimidas, **y sin ejecutar nada**. El checkout
+  (`public/patagonia-experiencias.html`) y las tres páginas de pago **no se
+  tocaron**: son zona prohibida. El método quedó en
+  `scripts/compilar-tailwind.mjs` y los temas de cada página en
+  `scripts/tailwind/tema-<pagina>.cjs`, que es a donde se mudó el objeto
+  `tailwind.config` sin cambiarle un valor. **Verificado renderizando las
+  cinco con Chromium a 1280 y 390 px antes y después:** `/privacidad` y
+  `/terminos` son **idénticas píxel a píxel**; en la home, `/prestadores` y
+  `/ecosistema` la única diferencia es la foto que rota y el ruido de
+  antialiasing de los degradados (delta máximo de 1 a 9 sobre 255, con las
+  alturas de página coincidiendo exactamente). El chequeo de clases del DOM
+  sin regla CSS da cero en las cinco. **(2) Títulos (pendiente 15).**
+  `tituloLegible()` pasa ahora todos los títulos por `conNombresPropios()`,
+  no sólo los tramos gritados: `Peninsula Valdes` → `Península Valdés`,
+  `Complejo Hidroelectrico Futaleufu` → `Complejo Hidroeléctrico Futaleufú`, y
+  dos `Half day`/`Full day` capitalizados. 4 de 132, cero URLs movidas.
+  **(3) El barrido de mantenimiento suma dos cruces**, los que pedía la
+  corrida del 28/11: títulos a los que la tabla `ACENTOS` les cambiaría algo
+  sin exigir grito, y `proveedorNombre` sucios. Verificado en producción
+  después de los dos deploys: las cinco páginas sirven su `.css` con 200 y
+  `text/css`, ninguna trae ya el `<script>` del CDN, el checkout sí lo trae
+  (como tiene que ser), las alturas renderizadas en producción coinciden
+  exactamente con las de antes del cambio, y los cuatro títulos nuevos se
+  publican con sus tildes en el `<title>` y en el `h1`.
 
 - **28/11/2026** — **El Calafate dejó de tener una sola ficha, y el Perito
   Moreno clásico quedó publicado en las dos lenguas.** Un commit. El barrido
@@ -4482,3 +4580,88 @@ del barrido que conviene hacer en la próxima corrida que lo toque:** pasar cada
 título nuevo por la tabla `ACENTOS` **sin exigir que esté gritado** —el caso
 "Safari Nautico" de hoy— y listar los `proveedorNombre` con espacios al borde o
 grafías en minúscula, que es el cruce que encontró el problema del `seller.name`.
+
+### 29/11/2026 — El CDN de Tailwind fuera de cinco páginas
+
+**Qué se hizo.** El barrido de mantenimiento (pendiente 13) dio limpio —132
+fichas publicables contra 132 descriptions, cero `slugPt` duplicados o
+faltantes, cero URLs de ficha que desaparecerían en el próximo deploy, el
+sitemap estable en 326 URLs y ninguna ficha nueva del admin desde el 28/11—,
+así que la corrida agarró lo que las dos anteriores venían recomendando y
+postergando: **el CDN de Tailwind del pendiente 10**, que era lo último grande
+que es puro código.
+
+Cinco páginas de `public/` cargaban `https://cdn.tailwindcss.com`. Eso no es
+una hoja de estilos: son **451 KB de JavaScript** que descargan un compilador y
+compilan las clases **en el navegador**, en cada visita, antes de que la página
+pueda pintar. Es de los peores vecinos que puede tener un LCP. Las cinco pasan
+ahora a una hoja compilada con sólo las clases que cada una usa: **4,2 KB la
+home, 5,7 `/prestadores`, 4,3 `/ecosistema` y 2,1 cada página legal**, en el
+cable, y cero JavaScript. El checkout y las tres páginas de pago no se tocaron.
+
+**El método quedó versionado** en `scripts/compilar-tailwind.mjs`, porque esto
+hay que volver a hacerlo cada vez que se agreguen clases y en las páginas que
+faltan. Tres cosas que costó descubrir y quedaron escritas adentro: compilar
+con **Tailwind v3** (la versión que sirve el CDN; el repo tiene v4 porque la usa
+Astro, y las dos no generan lo mismo) **sin tocar el `node_modules` del repo**,
+que está versionado entero; meter en el `content` **los `.js` locales que la
+página carga**, porque `public/footer.js` arma el pie con clases escritas
+adentro y sin él el pie salía sin estilos; y poner el `<link>` **después** de
+Font Awesome, porque el CDN inyectaba su `<style>` al final del `<head>` y por
+eso le ganaba el empate de especificidad a `.fa-brands` —con la hoja antes, los
+iconos de `text-lg` pasaban de 28 a 18 px de alto y los botones perdían 4 px—.
+Los dos errores aparecieron en la verificación, no en producción.
+
+**Y una segunda cosa, del pendiente 15.** La corrida del 28/11 dejó pedido
+pasar cada título por la tabla de acentos sin exigir que esté gritado. Hacerlo
+encontró dos títulos que publicaban un topónimo sin tildes, y al mirar por qué
+apareció que el problema no era la tabla sino **dónde se aplicaba**:
+`conNombresPropios()` —que ya sabía escribir "Península Valdés" y "Futaleufú"—
+corría sobre el campo `destino` y nunca sobre el título. Ahora corre sobre
+todos los títulos. Cambian **4 de 132** y ninguna URL se mueve.
+
+**Qué se mide como resultado esperado.** Lo de Tailwind es Core Web Vitals
+puro: la home y las dos páginas de captación dejan de descargar y ejecutar 451
+KB antes de pintar, que es exactamente lo que Google mide en campo para LCP.
+No hay un número que se pueda verificar el mismo día —los datos de campo de
+Search Console se mueven en 28 días—, así que lo que corresponde es volver a
+mirarlo dentro de un mes. Lo de los títulos es más directo: la ficha de
+"Solo Ballenas / Tour y Traslados a Península Valdés" publicaba su `<title>` y
+su `h1` sin tildes sobre la que es de las búsquedas más grandes del sitio, y
+ahora los publica bien.
+
+**Verificado en producción después de los dos deploys.** Las cinco hojas
+sirven 200 con `text/css`; ninguna de las cinco páginas trae ya el `<script>`
+del CDN y el checkout sí lo trae, como tiene que ser. Las cinco renderizadas
+con Chromium a 1280 y 390 px dan **exactamente las mismas alturas de página**
+que antes del cambio (home 900/844, `/prestadores` 4853/8207, `/ecosistema`
+7580/13041, `/privacidad` 2910/5396, `/terminos` 2939/5494), con un solo `h1` y
+el mismo conteo de enlaces en cada una. Los cuatro títulos corregidos publican
+sus tildes en el `<title>` y en el `h1`. El sitemap sigue en **326 URLs**.
+IndexNow: **Yandex 202 Accepted, Bing 403 por décima vez**, a la espera del
+token XML de Marcelo (pendiente 11).
+
+**Mantenimiento de la corrida (pendientes 13 y 15).** 132 fichas publicables
+contra 132 descriptions, antes y después. Cero fichas nuevas del admin. Cero
+`slugPt` duplicados o faltantes, cero URLs de ficha que desaparecerían. Siguen
+marcados los dos de prioridad baja de siempre, que cuestan un 301 sobre una URL
+indexada (el `-2` de `rota-galesa-represa-futaleufu-trevelin-2` y el
+"cabalgatas" en español del slug pt de `cabalgatas-familiares`) y los dos
+duplicados de carga del admin (`alojamiento` del Hotel Gema y
+`navegacion-rio-grande-full-day` de MerakiSur). El cruce nuevo de títulos da
+cero después del arreglo; el de nombres de prestador da tres, los tres ya
+publicados limpios por el código y anotados para el admin.
+
+**Qué quedó pendiente.** Del CDN de Tailwind quedan cuatro páginas, todas de
+menos peso: `/aike` (la única del sitemap, y la que no tiene `tailwind.config`
+propio), `/billetera-turista`, `/manual-prestador` y `/guias`, las tres fuera
+del sitemap. Con el script ya hecho, las cuatro son **una sola corrida**, no
+cuatro. Y quedó anotado como barato y no hecho el `Cache-Control` propio para
+`/assets/css/*` en `public/_headers`, que no se metió en la misma corrida a
+propósito: los archivos no llevan hash en el nombre y un caché largo deja
+estilos viejos después de regenerar. Arriba de la cola sigue
+**Caviahue–Copahue (3b)**, esperando que Marcelo diga si Neuquén se queda, y
+los **tres solapamientos de All patagonia** del 28/11, que tienen tres
+traducciones al portugués colgadas de esa decisión. Sin depender de nadie
+quedan el `faq-es.json` del pendiente 9 y el detalle semántico del `isPartOf`
+del 27/11.

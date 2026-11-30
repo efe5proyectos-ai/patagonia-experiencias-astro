@@ -24,33 +24,25 @@
     <title>Manual del Prestador | Patagonia Experiencias</title>
     <meta name="description" content="Guía completa para prestadores de Patagonia Experiencias: cómo cargar servicios, gestionar reservas, entender comisiones y más.">
 
-    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind compilado, no el CDN. El CDN (cdn.tailwindcss.com) descargaba
+         ~400 KB de JavaScript y compilaba las clases EN EL NAVEGADOR en cada
+         visita, bloqueando el pintado: eso castiga LCP y CLS en Core Web
+         Vitals. Esta hoja tiene sólo las clases que esta página usa (17 KB) y
+         se cachea. Si se agregan clases nuevas de Tailwind al HTML hay que
+         regenerarla: node scripts/compilar-tailwind.mjs manual-prestador
+         (ver scripts/tailwind/README.md). El tema (las fuentes y los colores
+         de marca) está en scripts/tailwind/tema-manual-prestador.cjs.
+         Va DESPUÉS de Font Awesome a propósito: el CDN inyectaba su <style> al
+         final del <head> y por eso le ganaba el empate de especificidad (el
+         line-height de las utilidades de texto contra el de los iconos). Si esta
+         hoja se pone antes, los iconos cambian de alto. -->
+    <link rel="stylesheet" href="/assets/css/manual-prestador.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'brand-fuchsia': '#E91E63',
-                        'brand-fuchsiaDark': '#C2185B',
-                        'brand-oxford': '#2c3e50',
-                        'brand-snow': '#FDFDFD',
-                        'brand-border': '#e5e7eb',
-                        'brand-grayLight': '#F8FAFC',
-                    },
-                    fontFamily: {
-                        'sans': ['Plus Jakarta Sans', 'sans-serif'],
-                        'title': ['Outfit', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         html { scroll-behavior: smooth; }
         html, body { overflow-x: hidden; max-width: 100%; }

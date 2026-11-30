@@ -50,3 +50,17 @@ https://:project.pages.dev/*
 /js/aike-chat.js
   Content-Type: application/javascript; charset=utf-8
   Cache-Control: public, max-age=600, must-revalidate
+
+# ─────────────────────────────────────────────────────────────
+# CACHÉ — hojas de Tailwind compiladas
+# ─────────────────────────────────────────────────────────────
+
+# Las nueve hojas de public/assets/css/ reemplazan al CDN de Tailwind
+# (pendiente 10: Core Web Vitals). Sin esta cabecera, Cloudflare Pages las
+# revalida en cada visita y el que vuelve paga el viaje igual.
+# UNA HORA, no más, y con must-revalidate a propósito: los archivos NO llevan
+# hash en el nombre, así que un caché largo serviría estilos viejos después de
+# regenerar una hoja con scripts/compilar-tailwind.mjs. Si alguna vez se les
+# pone hash al nombre, ahí sí corresponde un año con immutable.
+/assets/css/*
+  Cache-Control: public, max-age=3600, must-revalidate

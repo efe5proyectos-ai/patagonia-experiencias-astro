@@ -30,21 +30,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind compilado, no el CDN. El CDN (cdn.tailwindcss.com) descargaba
+         ~400 KB de JavaScript y compilaba las clases EN EL NAVEGADOR en cada
+         visita, bloqueando el pintado: eso castiga LCP y CLS en Core Web
+         Vitals. Esta hoja tiene sólo las clases que esta página usa (12 KB) y
+         se cachea. Si se agregan clases nuevas de Tailwind al HTML hay que
+         regenerarla: node scripts/compilar-tailwind.mjs guias
+         (ver scripts/tailwind/README.md). El tema (las fuentes y los colores
+         de marca) está en scripts/tailwind/tema-guias.cjs.
+         Va DESPUÉS de Font Awesome a propósito: el CDN inyectaba su <style> al
+         final del <head> y por eso le ganaba el empate de especificidad (el
+         line-height de las utilidades de texto contra el de los iconos). Si esta
+         hoja se pone antes, los iconos cambian de alto. -->
+    <link rel="stylesheet" href="/assets/css/guias.css">
 
     <!-- Firebase (mismo proyecto que la plataforma) -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 
-    <script>
-      tailwind.config = {
-        theme: { extend: {
-          fontFamily: { display: ['Fraunces','serif'], sans: ['Montserrat','sans-serif'] },
-          colors: { brand: { fuchsia:'#E91E63', fuchsiaDark:'#C2185B', oxford:'#16222e', ink:'#0c1318' } }
-        } }
-      }
-    </script>
     <style>
       body { font-family:'Montserrat',sans-serif; background:#0c1318; color:#f4f1ec; -webkit-font-smoothing:antialiased; }
       .font-display { font-family:'Fraunces',serif; }

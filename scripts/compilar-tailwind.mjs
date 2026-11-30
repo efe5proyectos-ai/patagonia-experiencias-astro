@@ -47,7 +47,12 @@ const TALLER = join(tmpdir(), 'tailwind3-patagonia');
 /* El objeto `tailwind.config = { … }` escrito en el <head> de la página.
    Se recorta contando llaves, no con una expresión regular: adentro hay
    llaves anidadas y comillas con almohadillas de color. */
-function configDeLaPagina(html) {
+function configDeLaPagina(htmlCrudo) {
+  /* Los comentarios de <head> se sacan primero: desde que el reemplazo deja
+     escrito en la pagina por que ya no esta el CDN, la palabra `tailwind.config`
+     puede aparecer adentro de un comentario y el recorte por llaves agarraba
+     texto en prosa y rompia el config generado. */
+  const html = htmlCrudo.replace(/<!--[\s\S]*?-->/g, '');
   const i = html.indexOf('tailwind.config');
   if (i === -1) return null;
   const abre = html.indexOf('{', i);

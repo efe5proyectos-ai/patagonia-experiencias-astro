@@ -27,29 +27,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = { 
-            theme: { 
-                extend: { 
-                    fontFamily: { sans: ['Inter', 'sans-serif'], title: ['Montserrat', 'sans-serif'] }, 
-                    colors: { 
-                        brand: { 
-                            fuchsia: '#E91E63', 
-                            fuchsiaDark: '#C2185B', 
-                            oxford: '#2c3e50',
-                            oxfordDark: '#1a2530',
-                            dark: '#1f2937', 
-                            light: '#f8fafc', 
-                            border: '#e2e8f0' 
-                        } 
-                    } 
-                } 
-            } 
-        }
-    </script>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind compilado, no el CDN. El CDN (cdn.tailwindcss.com) descargaba
+         ~400 KB de JavaScript y compilaba las clases EN EL NAVEGADOR en cada
+         visita, bloqueando el pintado: eso castiga LCP y CLS en Core Web
+         Vitals. Esta hoja tiene sólo las clases que esta página usa (25 KB) y
+         se cachea. Si se agregan clases nuevas de Tailwind al HTML hay que
+         regenerarla: node scripts/compilar-tailwind.mjs billetera-turista
+         (ver scripts/tailwind/README.md). El tema (las fuentes y los colores
+         de marca) está en scripts/tailwind/tema-billetera-turista.cjs.
+         Va DESPUÉS de Font Awesome a propósito: el CDN inyectaba su <style> al
+         final del <head> y por eso le ganaba el empate de especificidad (el
+         line-height de las utilidades de texto contra el de los iconos). Si esta
+         hoja se pone antes, los iconos cambian de alto. -->
+    <link rel="stylesheet" href="/assets/css/billetera-turista.css">
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <!-- Firebase SDK -->

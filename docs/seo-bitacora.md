@@ -71,6 +71,25 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
 
 ## Para Marcelo
 
+- **Un ajuste del panel de Cloudflare le está pisando las cabeceras de caché
+  al sitio, y hay que cambiarlo ahí, no en el código.** Medido el 30/11: toda
+  respuesta del dominio sale con `Cache-Control: public, max-age=14400,
+  must-revalidate` —**cuatro horas para todo**—, y sale así incluso en
+  `/robots.txt`, que no tiene ninguna regla escrita. O sea que no viene del
+  repo: es el **Browser Cache TTL** del panel de Cloudflare (Caching →
+  Configuration), que reescribe el `max-age` de cualquier respuesta. **Dos
+  consecuencias concretas:** *(a)* la regla que puse hoy en `public/_headers`
+  para las hojas de Tailwind pide una hora y en producción sirve cuatro; no
+  rompe nada, pero después de regenerar una hoja puede quedar servida la vieja
+  hasta cuatro horas; *(b)* más importante, **la caché corta del widget de
+  Quimey nunca funcionó**: `public/_headers` le pide 600 segundos a
+  `/js/aike-chat.js` "para que los cambios lleguen rápido" y en realidad
+  también son cuatro horas. **El arreglo es un clic tuyo**: poner Browser Cache
+  TTL en "Respect Existing Headers". Con eso cada archivo usa el plazo que el
+  repo le escribe y las reglas de `_headers` empiezan a valer. No lo toco yo
+  porque es el panel de Cloudflare y afecta a todo el dominio, incluido el
+  checkout.
+
 - **ACTUALIZADO EL 28/11: All patagonia ya tiene ONCE fichas, salió de
   Ushuaia y entró a El Calafate.** El admin publicó cuatro más: *Glaciar
   Perito Moreno con Safari Nautico* (El Calafate, Santa Cruz), *Parque
@@ -1053,13 +1072,39 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    (hay que recorrer también las reglas de adentro de los `@media`, si no da
    falsos positivos con todas las `sm:`/`md:`/`lg:`).
 
-   **Lo barato que quedó anotado y no se hizo:** las hojas nuevas se sirven
-   con el caché por defecto de Cloudflare Pages, que revalida en cada visita.
-   Un `Cache-Control` propio para `/assets/css/*` en `public/_headers` les
-   ahorraría el viaje a los que vuelven. No se hizo en la misma corrida a
-   propósito: el nombre del archivo no lleva hash, así que un caché largo deja
-   estilos viejos después de regenerar, y conviene decidir el plazo con la
-   cabeza fría (una hora con `must-revalidate` es lo razonable).
+   **EL TRAMO DE TAILWIND QUEDÓ CERRADO EL 30/11/2026.** Las cuatro páginas
+   que faltaban —`/aike`, `/billetera-turista`, `/manual-prestador` y
+   `/guias`— cargan hoy su hoja compilada (18, 25, 17 y 12 KB sin minificar) y
+   ninguna ejecuta ya el CDN. **Con eso el CDN de Tailwind queda únicamente
+   donde no se toca**: `public/patagonia-experiencias.html`, las tres páginas
+   de pago y la copia vieja `_v11`, que responde 301. De las nueve páginas
+   convertidas, la única del sitemap que quedaba era `/aike`.
+   **Y el `Cache-Control` también se hizo**: `public/_headers` le pone
+   `public, max-age=3600, must-revalidate` a `/assets/css/*`. Una hora y no
+   más, a propósito, porque los archivos **no llevan hash en el nombre** y un
+   caché largo serviría estilos viejos después de regenerar una hoja; si
+   alguna vez se les pone hash, ahí sí corresponde un año con `immutable`.
+
+   **Dos trampas nuevas del método, las dos aprendidas rompiendo algo el
+   30/11, y las dos escritas en `scripts/tailwind/README.md`** —que es el
+   archivo que el `<head>` de las nueve páginas venía citando desde el 29/11 y
+   **que no existía**, también resuelto—: *(a)* el comentario que el reemplazo
+   deja escrito en el `<head>` **no puede decir `tailwind.config`**, porque el
+   recorte del config por llaves lo agarraba y generaba un config roto —`/aike`
+   dejaba de compilar—; el script ahora saca los comentarios antes de buscarlo,
+   pero la regla sigue valiendo. *(b)* ese comentario **tampoco puede nombrar
+   ninguna clase**, porque el escáner de Tailwind lee el archivo entero,
+   comentarios incluidos: el comentario del 29/11 nombraba `text-lg` y metía
+   esa regla en hojas que no la usaban (se vio en `privacidad.css` y
+   `terminos.css`, 48 bytes de más). Las nueve páginas quedaron reescritas sin
+   nombrar clases, y **las cinco hojas del 29/11 recompilan byte a byte iguales
+   a lo que estaba en `main`**, que es la prueba de que el script es
+   idempotente.
+
+   **Lo que queda vivo del pendiente 10** son las imágenes pesadas de las guías
+   de `public/guias-de-viaje/`, que es lo único de rendimiento que no se tocó
+   nunca, más los 451 KB que el checkout y las páginas de pago siguen cargando
+   y que **no se tocan**.
 
    La mitad grave ya está resuelta (1/11): `/aike`, `/prestadores` y
    `/calendario-fauna/` servían su contenido sólo por JavaScript y ahora traen
@@ -1069,6 +1114,26 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    CDN de Tailwind está en `public/patagonia-experiencias.html`, que es zona
    prohibida; en las demás páginas se puede cambiar, pero conviene una página
    por corrida y verificando que no se rompa ningún estilo.
+
+10b. **HALLAZGOS MENORES DEL BARRIDO DEL 30/11, los tres de valor bajo y
+   ninguno de código urgente.** Salieron de renderizar las cuatro páginas con
+   Chromium para verificar el cambio de Tailwind, así que ya están medidos:
+   *(a)* **`/guias` renderiza CERO `h1`.** Es una landing de venta de la guía
+   digital, está fuera del sitemap y no la enlaza nadie salvo
+   `/guias-de-viaje/`, así que el daño real es chico, pero una página sin `h1`
+   no le dice a Google de qué es; el arreglo es convertir en `h1` el título
+   grande que ya tiene escrito arriba, sin tocar el diseño. *(b)* **`/aike` y
+   `/billetera-turista` renderizan 0 y 1 enlace.** Ya están anotadas en "Para
+   Marcelo" como callejones sin salida junto con `/cuotas` y
+   `/sumar-gastronomia`: el arreglo de las cuatro es el footer compartido y es
+   una sola corrida, pero toca el diseño de landings de captación y espera el
+   OK. *(c)* **`border-white/12` y `border-white/8` no existen**, ni en el CDN
+   ni en la hoja compilada: la escala de opacidad de Tailwind v3 no tiene 8 ni
+   12, así que esas clases nunca pintaron nada y los bordes salen con el color
+   por defecto. Están en `/aike` y en `/guias`. No es una regresión del cambio
+   de Tailwind —se midió idéntico antes y después— y se arregla escribiendo
+   `border-white/10` o la sintaxis de valor arbitrario; es cosmético y no toca
+   SEO.
 
 11. **Bing rechaza IndexNow.** Yandex acepta las URLs (200 OK); Bing y el
     endpoint compartido devuelven 403 `UserForbiddedToAccessSite` aunque la
@@ -1359,6 +1424,40 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **30/11/2026** — **El CDN de Tailwind salió de las cuatro páginas que le
+  quedaban, y con eso el pendiente 10 cierra su tramo de rendimiento de
+  `public/`.** Un commit. `/aike`, `/billetera-turista`, `/manual-prestador` y
+  `/guias` cargaban `https://cdn.tailwindcss.com`: ~400 KB de JavaScript que
+  compilan las clases **en el navegador en cada visita**, bloqueando el
+  pintado. Ahora cada una carga su hoja compilada —18, 25, 17 y 12 KB sin
+  minificar, con sólo las clases que usa— y no ejecuta nada. **De las cuatro,
+  la única del sitemap era `/aike`**; las otras tres valen por el usuario. Con
+  esto el CDN queda **sólo en zona prohibida**: el checkout
+  (`public/patagonia-experiencias.html`, verificado que lo sigue trayendo), las
+  tres páginas de pago, y la copia vieja `_v11` que responde 301. El tema de
+  cada página (fuentes y colores de marca) se mudó del `<head>` a
+  `scripts/tailwind/tema-<pagina>.cjs` **sin cambiarle un valor**; `/aike` no
+  tenía tema propio y usa el de Tailwind por defecto, igual que con el CDN.
+  **Se hizo además el `Cache-Control` de `/assets/css/*`** en
+  `public/_headers` (una hora con `must-revalidate`, no más, porque los
+  archivos no llevan hash en el nombre), **y se escribió
+  `scripts/tailwind/README.md`**, que el `<head>` de las nueve páginas venía
+  citando desde el 29/11 y que no existía. **Dos errores del método aparecieron
+  en la verificación, los dos del propio comentario que el reemplazo deja en el
+  `<head>`:** decía `tailwind.config` y el recorte por llaves lo agarraba como
+  si fuera el objeto, así que `/aike` dejaba de compilar (el script ahora saca
+  los comentarios antes de buscarlo); y nombraba la clase `text-lg`, que el
+  escáner de Tailwind lee **de adentro del comentario** y metía en hojas que no
+  la usan. Las nueve páginas quedaron reescritas sin nombrar clases y **las
+  cinco hojas del 29/11 recompilan byte a byte iguales a lo que estaba en
+  `main`**. **Verificación:** Chromium a 1280 y 390 px antes y después — las
+  cuatro páginas dan exactamente el mismo alto (`/aike` 900/911,
+  `/billetera-turista` 900/844, `/manual-prestador` 5224/7754, `/guias`
+  1812/1638), el mismo conteo de enlaces y el mismo `h1`, **y tres de las
+  cuatro dan cero píxeles de diferencia**; `/guias` difiere sólo en el halo
+  animado del botón de compra y en el reloj de la oferta, comprobado corriendo
+  dos renders del mismo build, que difieren en la misma banda.
 
 - **29/11/2026** — **Cinco páginas dejaron de cargar los 451 KB del CDN de
   Tailwind, y los títulos escriben bien los nombres propios aunque no vengan
@@ -4665,3 +4764,91 @@ los **tres solapamientos de All patagonia** del 28/11, que tienen tres
 traducciones al portugués colgadas de esa decisión. Sin depender de nadie
 quedan el `faq-es.json` del pendiente 9 y el detalle semántico del `isPartOf`
 del 27/11.
+
+### 30/11/2026
+
+**Qué se tocó.** El pendiente 10, que es el de más arriba de la cola que no
+depende de nadie, y la corrida anterior lo había dejado con la mitad del
+trabajo hecha y el método ya en un script. Las cuatro páginas que seguían
+cargando el CDN de Tailwind —`/aike`, `/billetera-turista`,
+`/manual-prestador` y `/guias`— pasaron a su hoja compilada. **Fue una sola
+corrida para las cuatro, como quedó anotado el 29/11**, porque
+`scripts/compilar-tailwind.mjs` ya estaba hecho: el trabajo real fue el
+reemplazo a mano del `<script>` por el `<link>` en cada `<head>` —después de
+Font Awesome, nunca antes— y la verificación.
+
+**Y tres cosas que no estaban en el plan pero salieron de hacerlo.** La
+primera: `scripts/tailwind/README.md` **no existía**, aunque el `<head>` de
+las cinco páginas del 29/11 lo citaba como el lugar donde está escrito cómo
+regenerar una hoja. Ahora existe, con el cómo, el dónde vive el tema, la zona
+prohibida y las cinco trampas del método. La segunda: el comentario que el
+propio reemplazo deja escrito en el `<head>` **rompía el script**, porque
+decía `tailwind.config` y el recorte por llaves lo tomaba por el objeto de
+configuración; `/aike` compiló la primera vez (cuando el CDN todavía estaba) y
+no volvió a compilar nunca más. Se arregló en el script —saca los comentarios
+antes de buscar el config— y también en los nueve comentarios. La tercera, del
+mismo palo y más sutil: ese comentario nombraba la clase `text-lg`, y el
+escáner de Tailwind **lee los comentarios**, así que `privacidad.css` y
+`terminos.css` llevaban una regla `.text-lg` que esas páginas no usan. Ahora
+ningún comentario nombra una clase, y la prueba de que quedó bien es que las
+cinco hojas del 29/11 recompilan **byte a byte iguales** a lo que estaba en
+`main`: el script es idempotente.
+
+**El `Cache-Control` que había quedado anotado como barato también se hizo**,
+y midiéndolo en producción apareció algo que no se sabía. `public/_headers` le
+pide ahora `public, max-age=3600, must-revalidate` a `/assets/css/*` —una hora
+y no más, porque los archivos no llevan hash en el nombre y un caché largo
+serviría estilos viejos después de regenerar—. **Pero producción devuelve
+`max-age=14400`**, y lo devuelve también en `/robots.txt`, que no tiene
+ninguna regla escrita: o sea que el **Browser Cache TTL del panel de
+Cloudflare está reescribiendo el `max-age` de todo el dominio**. La regla del
+repo es la correcta y queda lista, pero hoy no manda ella. Eso además explica
+algo viejo: la caché de 600 segundos que `_headers` le pide al widget de
+Quimey "para que los cambios lleguen rápido" **nunca funcionó**, son cuatro
+horas igual que el resto. Va a "Para Marcelo" porque se arregla con un clic en
+el panel ("Respect Existing Headers") y afecta a todo el dominio, checkout
+incluido.
+
+**Qué se mide como resultado esperado.** Lo mismo que el 29/11 y por la misma
+razón: es Core Web Vitals puro, y los datos de campo de Search Console se
+mueven en 28 días, así que no hay número que verificar el mismo día. Lo que sí
+se puede afirmar es el mecanismo: `/aike` —la única de las cuatro que está en
+el sitemap— deja de descargar y ejecutar ~400 KB de JavaScript antes de
+pintar, que es exactamente lo que Google mide para LCP. Las otras tres no
+están en el sitemap, así que ahí la mejora es para el usuario y no para el
+buscador: `/manual-prestador` es la página que lee un prestador nuevo y
+`/guias` es una landing de venta, las dos pesadas y las dos bastante visitadas
+desde el footer. **Conviene volver a mirar LCP de la home y de `/aike` en
+Search Console alrededor del 27/12.**
+
+**Verificado en producción después del deploy.** Las cuatro páginas sirven su
+`<link>` y ninguna trae ya el `<script>` del CDN; el checkout sí lo trae, como
+tiene que ser. Las nueve hojas de `/assets/css/` sirven **200 con
+`text/css`**. El sitemap sigue en **326 URLs**. IndexNow sobre `/aike`:
+**Yandex 200 OK, Bing 403 por undécima vez**, a la espera del token XML de
+Marcelo (pendiente 11).
+
+**Mantenimiento de la corrida (pendientes 13 y 15).** 132 fichas publicables
+contra 132 descriptions escritas: **cero fichas nuevas del admin** desde el
+28/11. Cero `slugPt` duplicados o faltantes, cero URLs de ficha que
+desaparecerían, cero títulos a los que la tabla de acentos les cambiaría algo.
+37 fichas sin portugués, todas las ya anotadas como de valor bajo o colgadas
+de una decisión de catálogo. Siguen marcados los dos de prioridad baja de
+siempre (el `-2` de `rota-galesa-represa-futaleufu-trevelin-2` y el
+"cabalgatas" en español del slug pt de `cabalgatas-familiares`), los dos
+duplicados de carga del admin (`alojamiento` del Hotel Gema y
+`navegacion-rio-grande-full-day` de MerakiSur) y los tres nombres de prestador
+sucios, los tres ya publicados limpios por el código.
+
+**Qué quedó pendiente.** Del pendiente 10 queda sólo **comprimir las imágenes
+de las guías de `public/guias-de-viaje/`**, que es la mitad de rendimiento que
+no se tocó nunca. Se anotaron tres hallazgos menores del barrido en el
+pendiente **10b**: `/guias` renderiza **cero `h1`**, `/aike` y
+`/billetera-turista` siguen siendo callejones sin salida (0 y 1 enlace), y las
+clases `border-white/12` y `border-white/8` **no existen en Tailwind v3** y
+nunca pintaron nada, ni con el CDN ni ahora. Arriba de la cola sigue
+**Caviahue–Copahue (3b)**, esperando que Marcelo diga si Neuquén se queda, y
+los **tres solapamientos de All patagonia** del 28/11, que tienen tres
+traducciones al portugués colgadas de esa decisión. Sin depender de nadie
+quedan el `faq-es.json` del pendiente 9, el detalle semántico del `isPartOf`
+del 27/11 y el `h1` de `/guias`.

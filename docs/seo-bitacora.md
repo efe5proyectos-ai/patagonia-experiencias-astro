@@ -1101,10 +1101,40 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    a lo que estaba en `main`**, que es la prueba de que el script es
    idempotente.
 
-   **Lo que queda vivo del pendiente 10** son las imágenes pesadas de las guías
-   de `public/guias-de-viaje/`, que es lo único de rendimiento que no se tocó
-   nunca, más los 451 KB que el checkout y las páginas de pago siguen cargando
-   y que **no se tocan**.
+   **EL TRAMO DE IMÁGENES ARRANCÓ EL 01/12/2026 POR LA GUÍA MÁS PESADA, Y EL
+   MÉTODO QUEDÓ EN UN SCRIPT.** La guía de Esquel–Trevelin cargaba **33,07 MB
+   en 25 fotos** y las cargaba **todas**, porque no usa `<img>` sino
+   `background-image` en estilos en línea: ahí no hay `loading="lazy"` que
+   contenga nada. Hoy sirve **3,83 MB en WebP** (−88%), medido contra
+   producción en **3,96 MB de página entera**. El método es
+   `node scripts/optimizar-imagenes.mjs <html>`: tiene dry run por defecto,
+   `--cap <regex>=<ancho>` para bajar cada imagen al ancho que **realmente se
+   muestra**, no toca el HTML y no borra los originales.
+
+   **Tres cosas del método que conviene no volver a descubrir:** *(a)* el
+   ancho de display manda más que la calidad — las cuatro miniaturas del
+   índice de estaciones se muestran a **100 px** (`flex: 0 0 100px`) y pesaban
+   de 1,7 a 2 MB cada una; bajadas a 300 px de fuente quedan en 8–24 KB, que es
+   el 99% menos; *(b)* el `og:image` y el `image` del JSON-LD **no van a
+   WebP**, porque WhatsApp y Facebook no lo previsualizan con fiabilidad: van a
+   un JPEG (acá, 47 KB contra el PNG de 1,17 MB que había, que encima era
+   demasiado pesado para que WhatsApp lo levantara); *(c)* el `url()` del CSS
+   y el `src` pueden llevar cache-buster (`...jpg?v=2`) y la extensión no
+   cierra la cadena — el script ya lo contempla, pero cualquier barrido escrito
+   a mano se come ese falso negativo (pasó con Península Valdés, que informaba
+   1 imagen cuando referencia 39).
+
+   **Lo que queda vivo del pendiente 10**, ya medido con el script el 01/12 y
+   en orden de impacto: **Península Valdés 5,94 MB → 3,48 MB** (39 imágenes;
+   ojo, esa guía sí usa `<img>` con `alt` y `loading="lazy"`, así que el
+   reemplazo no es el mismo: hay que cambiar el `src` y conviene mirar si vale
+   un `<picture>`), **la portada del valle del Chubut 1,94 MB → 0,52 MB** (3
+   imágenes) y **Trelew 2,22 MB → 0,83 MB** (9). Las otras cuatro del valle
+   —Gaiman, Dolavon, Rawson y 28 de Julio— **referencian una sola imagen
+   existente cada una (0,63 MB → 0,16 MB)**: el resto de sus fotos son las
+   **35 que faltan** anotadas en "Para Marcelo", así que ahí no hay casi nada
+   que comprimir hasta que estén los archivos. Siguen afuera los 451 KB que el
+   checkout y las páginas de pago cargan y que **no se tocan**.
 
    La mitad grave ya está resuelta (1/11): `/aike`, `/prestadores` y
    `/calendario-fauna/` servían su contenido sólo por JavaScript y ahora traen
@@ -1424,6 +1454,27 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **01/12/2026** — **La guía de Esquel–Trevelin pasó de 33 MB a 3,8 MB de
+  imágenes, y el método de compresión quedó en un script.** Un commit. Las 25
+  fotos de `public/guias-de-viaje/esquel-trevelin/imagenes/` —varias
+  fotografías guardadas como **PNG de 2 MB**— se sirven ahora en WebP calidad
+  80, redimensionadas al ancho real de display: **33,07 MB → 3,83 MB (−88%)**,
+  y la página entera medida en producción pesa **3,96 MB** contra los ~33,5 MB
+  de antes. La guía las cargaba todas en cada visita porque las pide como
+  `background-image` en estilos en línea, donde no existe el lazy loading. El
+  caso extremo son las cuatro miniaturas del índice de estaciones, que se
+  muestran a 100 px y pesaban de 1,7 a 2 MB: quedaron en 8–24 KB.
+  **`scripts/optimizar-imagenes.mjs`** hace el trabajo (dry run por defecto,
+  `--cap <regex>=<ancho>`, no toca el HTML, no borra los originales), el
+  `og:image` y el `image` del JSON-LD se mudaron a un **JPEG de 47 KB** (antes
+  un PNG de 1,17 MB, demasiado pesado para que WhatsApp lo previsualizara) y
+  **se precarga la portada**, que es el LCP de la página. **Verificado**:
+  render con Chromium a 1280 y 390 px antes y después —mismos 74 enlaces,
+  mismo `h1`, misma altura de página, cero recursos en 404— y comparación de
+  píxeles con diferencia media de **0,5 sobre 255**; en producción, las WebP
+  sirven 200 con `image/webp` y la página renderiza 25 imágenes y ningún 404.
+  Los originales quedan versionados por si hay que volver atrás.
 
 - **30/11/2026** — **El CDN de Tailwind salió de las cuatro páginas que le
   quedaban, y con eso el pendiente 10 cierra su tramo de rendimiento de
@@ -4852,3 +4903,71 @@ los **tres solapamientos de All patagonia** del 28/11, que tienen tres
 traducciones al portugués colgadas de esa decisión. Sin depender de nadie
 quedan el `faq-es.json` del pendiente 9, el detalle semántico del `isPartOf`
 del 27/11 y el `h1` de `/guias`.
+
+### 01/12/2026 — La guía de Esquel–Trevelin pesaba 33 MB de fotos
+
+**Qué se tocó.** Lo único que quedaba vivo del pendiente 10 sin depender de
+nadie: las imágenes de las guías de `public/guias-de-viaje/`, que es la mitad
+de rendimiento que no se había tocado nunca. Se empezó por la peor y por
+bastante: **Esquel–Trevelin cargaba 33,07 MB en 25 fotos**, y las cargaba
+todas, porque esa guía no usa `<img>` sino `background-image` en estilos en
+línea —ahí no hay `loading="lazy"` que contenga nada—. Hoy sirve **3,83 MB en
+WebP calidad 80**, redimensionadas al ancho que realmente se muestra. La
+página entera, medida contra producción después del deploy, pesa **3,96 MB**.
+
+**Por qué el ancho de display importa más que la calidad.** El caso que lo
+explica todo son las cuatro miniaturas del índice de estaciones: son PNG de
+1.024×1.024 que pesaban entre 221 KB y 2 MB, y el CSS las muestra a **100 px**
+(`flex: 0 0 100px`). Bajadas a 300 px de fuente quedan en 8–24 KB: entre un 96%
+y un 99% menos, sin que se note en pantalla. Por eso el script lleva
+`--cap <regex>=<ancho>` y no una sola calidad para todo.
+
+**Qué quedó escrito para la próxima.** `scripts/optimizar-imagenes.mjs`, con
+el mismo criterio que `compilar-tailwind.mjs`: dry run por defecto, **no toca
+el HTML** (el reemplazo de la extensión se hace aparte para verlo en el diff) y
+**no borra los originales**. Adentro quedaron las tres trampas: el `og:image` y
+el `image` del JSON-LD **no van a WebP** —WhatsApp y Facebook no lo
+previsualizan con fiabilidad— sino a un JPEG, acá de 47 KB contra el PNG de
+1,17 MB que había (que encima era demasiado pesado para que WhatsApp lo
+levantara); el ancho de display manda; y las referencias pueden llevar
+cache-buster (`...jpg?v=2`), que es un falso negativo fácil de comerse —pasó
+midiendo Península Valdés, que informaba 1 imagen cuando referencia 39—.
+Se agregó además el `preload` de la portada, que es el LCP de la página.
+
+**Qué se mide como resultado esperado.** Es Core Web Vitals puro, así que
+—como el 29 y el 30/11— no hay número que verificar el mismo día: los datos de
+campo de Search Console se mueven en 28 días. Lo que sí se puede afirmar es el
+mecanismo, y acá es más grande que en el tramo de Tailwind: la página dejó de
+transferir **29 MB por visita**, y la foto que pinta el LCP pasó de 1,17 MB a
+30 KB y además se precarga. **Conviene mirar LCP de
+`/guias-de-viaje/esquel-trevelin/` en Search Console alrededor del 29/12.**
+
+**Verificado antes de pushear y después del deploy.** Antes: render con
+Chromium a 1280 y 390 px con el sitio servido en local, antes y después del
+cambio —**74 enlaces, un solo `h1`, la misma altura de página (32.231 y 40.644
+px) y cero recursos en 404 en los dos casos**— y comparación de píxeles de las
+capturas completas, con diferencia media de **0,5 sobre 255** y menos del 1,2%
+de píxeles con diferencia mayor a 8, que es el ruido normal de una compresión
+con pérdida; se miró además a ojo la franja con más diferencia y está bien.
+`DATOS_LOCALES=1 npx astro build` compila, las 25 WebP llegan a `dist/` y la
+URL sigue en el sitemap. Después del deploy: las WebP sirven **200 con
+`image/webp`**, el JPEG del `og:image` sirve 200, y el render contra
+producción da **25 imágenes, 3,96 MB, 74 enlaces, un `h1` y ningún 404**.
+IndexNow: **Yandex 200 OK, Bing 403 por duodécima vez** (pendiente 11, a la
+espera del token XML de Marcelo).
+
+**Qué quedó pendiente.** El resto del tramo de imágenes, ya medido con el
+script y anotado en el pendiente 10 con número: **Península Valdés 5,94 → 3,48
+MB** (39 imágenes, pero esa guía usa `<img>` con `alt` y `loading="lazy"`, así
+que el reemplazo es distinto y no se improvisa), **la portada del valle 1,94 →
+0,52 MB** y **Trelew 2,22 → 0,83 MB**. Las otras cuatro del valle casi no
+tienen qué comprimir: sus fotos son las **35 que faltan** de "Para Marcelo".
+Arriba de la cola sigue **Caviahue–Copahue (3b)**, esperando que Marcelo diga
+si Neuquén se queda, y los **tres solapamientos de All patagonia** del 28/11.
+Sin depender de nadie quedan el `faq-es.json` del pendiente 9, el `isPartOf`
+del 27/11 y el `h1` de `/guias`.
+
+**Mantenimiento de la corrida (pendientes 13 y 15).** No se corrió el barrido
+de fichas: la corrida se fue entera en el tramo de imágenes y el 30/11 ya había
+dado cero fichas nuevas del admin. **Queda explícito para la próxima corrida
+hacerlo primero**, que es la regla del pendiente 13.

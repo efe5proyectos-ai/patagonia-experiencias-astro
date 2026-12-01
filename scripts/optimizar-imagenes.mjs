@@ -62,11 +62,13 @@ const html = fs.readFileSync(htmlPath, 'utf8');
 const dir = path.dirname(htmlPath);
 
 const refs = new Set();
+// Ojo: las referencias pueden llevar cache-buster (`...jpg?v=2`), asi que la
+// extension no siempre cierra la cadena.
 const patrones = [
-  /url\(\s*['"]?([^'")]+\.(?:png|jpe?g))['"]?\s*\)/gi,
-  /src\s*=\s*['"]([^'"]+\.(?:png|jpe?g))['"]/gi,
-  /content\s*=\s*['"]([^'"]+\.(?:png|jpe?g))['"]/gi,
-  /"image"\s*:\s*"([^"]+\.(?:png|jpe?g))"/gi,
+  /url\(\s*['"]?([^'")]+\.(?:png|jpe?g))(?:\?[^'")]*)?['"]?\s*\)/gi,
+  /src\s*=\s*['"]([^'"]+\.(?:png|jpe?g))(?:\?[^'"]*)?['"]/gi,
+  /content\s*=\s*['"]([^'"]+\.(?:png|jpe?g))(?:\?[^'"]*)?['"]/gi,
+  /"image"\s*:\s*"([^"]+\.(?:png|jpe?g))(?:\?[^"]*)?"/gi,
 ];
 for (const p of patrones) {
   let m;

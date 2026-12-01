@@ -8,11 +8,16 @@
 <title>Patagonia Secreta · Esquel & Trevelin 2026</title>
 <link rel="canonical" href="https://patagoniaexperiencias.com/guias-de-viaje/esquel-trevelin/">
 
+<!-- Imagen de portada: se precarga porque es el LCP de la pagina (fondo CSS del hero).
+     Las fotos de esta guia se sirven en WebP, generadas con scripts/optimizar-imagenes.mjs;
+     los originales siguen en imagenes/ por si hay que volver atras. -->
+<link rel="preload" as="image" href="imagenes/01_portada_futalaufquen_amanecer.webp" fetchpriority="high">
+
 <!-- Open Graph para WhatsApp/redes -->
 <meta property="og:title" content="Patagonia Secreta · Esquel & Trevelin 2026">
 <meta property="og:url" content="https://patagoniaexperiencias.com/guias-de-viaje/esquel-trevelin/">
 <meta property="og:description" content="La guia inteligente de los que viajan distinto. 18 anfitriones, 4 estaciones, 12 secretos lugareños.">
-<meta property="og:image" content="https://patagoniaexperiencias.com/guias-de-viaje/esquel-trevelin/imagenes/01_portada_futalaufquen_amanecer.png">
+<meta property="og:image" content="https://patagoniaexperiencias.com/guias-de-viaje/esquel-trevelin/imagenes/01_portada_futalaufquen_amanecer.jpg">
 <meta property="og:type" content="website">
 
 <!-- Tipografias -->
@@ -144,7 +149,7 @@ img { max-width: 100%; display: block; }
 .hero {
     height: 100vh;
     min-height: 600px;
-    background-image: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%), url('imagenes/01_portada_futalaufquen_amanecer.png');
+    background-image: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%), url('imagenes/01_portada_futalaufquen_amanecer.webp');
     background-size: cover;
     background-position: center;
     color: var(--blanco);
@@ -902,7 +907,7 @@ img { max-width: 100%; display: block; }
       },
       "headline": "Esquel y Trevelin: guía de viaje estación por estación",
       "description": "Guía de Esquel, Trevelin y el Parque Nacional Los Alerces ordenada por las cuatro estaciones: otoño en el bosque de lengas, esquí en La Hoya, los tulipanes de la primavera y el verano en los lagos.",
-      "image": "https://patagoniaexperiencias.com/guias-de-viaje/esquel-trevelin/imagenes/01_portada_futalaufquen_amanecer.png",
+      "image": "https://patagoniaexperiencias.com/guias-de-viaje/esquel-trevelin/imagenes/01_portada_futalaufquen_amanecer.jpg",
       "inLanguage": "es-AR",
       "datePublished": "2026-07-23",
       "dateModified": "2026-11-19",
@@ -1004,7 +1009,7 @@ img { max-width: 100%; display: block; }
         <p class="bloque-intro">Toca cualquier estacion para ir.</p>
         <div class="indice-grid">
             <a href="#otono" class="indice-card">
-                <div class="indice-img" style="background-image: url('imagenes/02_indice_otono.png')"></div>
+                <div class="indice-img" style="background-image: url('imagenes/02_indice_otono.webp')"></div>
                 <div class="indice-info">
                     <p class="indice-meses">Marzo - Mayo</p>
                     <p class="indice-nombre">OTOÑO</p>
@@ -1012,7 +1017,7 @@ img { max-width: 100%; display: block; }
                 </div>
             </a>
             <a href="#invierno" class="indice-card">
-                <div class="indice-img" style="background-image: url('imagenes/03_indice_invierno.png')"></div>
+                <div class="indice-img" style="background-image: url('imagenes/03_indice_invierno.webp')"></div>
                 <div class="indice-info">
                     <p class="indice-meses">Junio - Agosto</p>
                     <p class="indice-nombre">INVIERNO</p>
@@ -1020,7 +1025,7 @@ img { max-width: 100%; display: block; }
                 </div>
             </a>
             <a href="#primavera" class="indice-card">
-                <div class="indice-img" style="background-image: url('imagenes/04_indice_primavera.png')"></div>
+                <div class="indice-img" style="background-image: url('imagenes/04_indice_primavera.webp')"></div>
                 <div class="indice-info">
                     <p class="indice-meses">Sep - Noviembre</p>
                     <p class="indice-nombre">PRIMAVERA</p>
@@ -1028,7 +1033,7 @@ img { max-width: 100%; display: block; }
                 </div>
             </a>
             <a href="#verano" class="indice-card">
-                <div class="indice-img" style="background-image: url('imagenes/05_indice_verano.png')"></div>
+                <div class="indice-img" style="background-image: url('imagenes/05_indice_verano.webp')"></div>
                 <div class="indice-info">
                     <p class="indice-meses">Dic - Febrero</p>
                     <p class="indice-nombre">VERANO</p>
@@ -1138,7 +1143,7 @@ img { max-width: 100%; display: block; }
     <section id="otono" class="estacion" style="--color-acento: #C76F3D">
 
         <!-- Apertura full-bleed -->
-        <div class="apertura-est" style="background-image: url('imagenes/06_otono_apertura_lengas.png')">
+        <div class="apertura-est" style="background-image: url('imagenes/06_otono_apertura_lengas.webp')">
             <div class="apertura-overlay">
                 <p class="apertura-meses">MARZO - MAYO</p>
                 <h2 class="apertura-titulo">OTOÑO</h2>
@@ -1172,7 +1177,7 @@ img { max-width: 100%; display: block; }
             <div class="grid-actividades">
                 
         <article class="card-actividad">
-            <div class="card-img" style="background-image: url('imagenes/07_otono_alerce_abuelo.jpg')">
+            <div class="card-img" style="background-image: url('imagenes/07_otono_alerce_abuelo.webp')">
                 <span class="card-num">01</span>
             </div>
             <div class="card-body">
@@ -1189,7 +1194,7 @@ img { max-width: 100%; display: block; }
         </article>
         
         <article class="card-actividad">
-            <div class="card-img" style="background-image: url('imagenes/08_otono_trochita.jpg')">
+            <div class="card-img" style="background-image: url('imagenes/08_otono_trochita.webp')">
                 <span class="card-num">02</span>
             </div>
             <div class="card-body">
@@ -1206,7 +1211,7 @@ img { max-width: 100%; display: block; }
         </article>
         
         <article class="card-actividad">
-            <div class="card-img" style="background-image: url('imagenes/09_otono_caballos_estepa.jpg')">
+            <div class="card-img" style="background-image: url('imagenes/09_otono_caballos_estepa.webp')">
                 <span class="card-num">03</span>
             </div>
             <div class="card-body">
@@ -1223,7 +1228,7 @@ img { max-width: 100%; display: block; }
         </div>
 
         <!-- Postal full-bleed -->
-        <div class="postal" style="background-image: url('imagenes/10_otono_postal_trochita_alamos.png')">
+        <div class="postal" style="background-image: url('imagenes/10_otono_postal_trochita_alamos.webp')">
             <span class="postal-tag">OTOÑO · Marzo - Mayo</span>
         </div>
 
@@ -1376,7 +1381,7 @@ img { max-width: 100%; display: block; }
     <section id="invierno" class="estacion" style="--color-acento: #3D5A40">
 
         <!-- Apertura full-bleed -->
-        <div class="apertura-est" style="background-image: url('imagenes/12_invierno_apertura_esquiador.jpg')">
+        <div class="apertura-est" style="background-image: url('imagenes/12_invierno_apertura_esquiador.webp')">
             <div class="apertura-overlay">
                 <p class="apertura-meses">JUNIO - AGOSTO</p>
                 <h2 class="apertura-titulo">INVIERNO</h2>
@@ -1410,7 +1415,7 @@ img { max-width: 100%; display: block; }
             <div class="grid-actividades">
                 
         <article class="card-actividad">
-            <div class="card-img" style="background-image: url('imagenes/13_invierno_la_hoya_pistas.jpg')">
+            <div class="card-img" style="background-image: url('imagenes/13_invierno_la_hoya_pistas.webp')">
                 <span class="card-num">01</span>
             </div>
             <div class="card-body">
@@ -1424,7 +1429,7 @@ img { max-width: 100%; display: block; }
         </article>
         
         <article class="card-actividad">
-            <div class="card-img" style="background-image: url('imagenes/14_invierno_raquetas_bosque.jpg')">
+            <div class="card-img" style="background-image: url('imagenes/14_invierno_raquetas_bosque.webp')">
                 <span class="card-num">02</span>
             </div>
             <div class="card-body">
@@ -1438,7 +1443,7 @@ img { max-width: 100%; display: block; }
         </article>
         
         <article class="card-actividad">
-            <div class="card-img" style="background-image: url('imagenes/15_invierno_spa_termas.png')">
+            <div class="card-img" style="background-image: url('imagenes/15_invierno_spa_termas.webp')">
                 <span class="card-num">03</span>
             </div>
             <div class="card-body">
@@ -1455,7 +1460,7 @@ img { max-width: 100%; display: block; }
         </div>
 
         <!-- Postal full-bleed -->
-        <div class="postal" style="background-image: url('imagenes/16_invierno_postal_lahoya_amanecer.jpg')">
+        <div class="postal" style="background-image: url('imagenes/16_invierno_postal_lahoya_amanecer.webp')">
             <span class="postal-tag">INVIERNO · Junio - Agosto</span>
         </div>
 
@@ -1608,7 +1613,7 @@ img { max-width: 100%; display: block; }
     <section id="primavera" class="estacion" style="--color-acento: #3D5A40">
 
         <!-- Apertura full-bleed -->
-        <div class="apertura-est" style="background-image: url('imagenes/17_primavera_apertura_tulipanes.jpg')">
+        <div class="apertura-est" style="background-image: url('imagenes/17_primavera_apertura_tulipanes.webp')">
             <div class="apertura-overlay">
                 <p class="apertura-meses">SEPTIEMBRE - NOVIEMBRE</p>
                 <h2 class="apertura-titulo">PRIMAVERA</h2>
@@ -1642,7 +1647,7 @@ img { max-width: 100%; display: block; }
             <div class="grid-actividades">
                 
         <article class="card-actividad">
-            <div class="card-img" style="background-image: url('imagenes/18_primavera_festival_tulipanes.jpg')">
+            <div class="card-img" style="background-image: url('imagenes/18_primavera_festival_tulipanes.webp')">
                 <span class="card-num">01</span>
             </div>
             <div class="card-body">
@@ -1656,7 +1661,7 @@ img { max-width: 100%; display: block; }
         </article>
         
         <article class="card-actividad">
-            <div class="card-img" style="background-image: url('imagenes/19_primavera_cabalgata_estepa_florida.jpg')">
+            <div class="card-img" style="background-image: url('imagenes/19_primavera_cabalgata_estepa_florida.webp')">
                 <span class="card-num">02</span>
             </div>
             <div class="card-body">
@@ -1670,7 +1675,7 @@ img { max-width: 100%; display: block; }
         </article>
         
         <article class="card-actividad">
-            <div class="card-img" style="background-image: url('imagenes/20_primavera_vinedo_nant_y_fall.jpg')">
+            <div class="card-img" style="background-image: url('imagenes/20_primavera_vinedo_nant_y_fall.webp')">
                 <span class="card-num">03</span>
             </div>
             <div class="card-body">
@@ -1687,7 +1692,7 @@ img { max-width: 100%; display: block; }
         </div>
 
         <!-- Postal full-bleed -->
-        <div class="postal" style="background-image: url('imagenes/21_primavera_postal_dron_tulipanes.jpg')">
+        <div class="postal" style="background-image: url('imagenes/21_primavera_postal_dron_tulipanes.webp')">
             <span class="postal-tag">PRIMAVERA · Septiembre - Noviembre</span>
         </div>
 
@@ -1848,7 +1853,7 @@ img { max-width: 100%; display: block; }
     <section id="verano" class="estacion" style="--color-acento: #C76F3D">
 
         <!-- Apertura full-bleed -->
-        <div class="apertura-est" style="background-image: url('imagenes/22_verano_apertura_via_lactea.png')">
+        <div class="apertura-est" style="background-image: url('imagenes/22_verano_apertura_via_lactea.webp')">
             <div class="apertura-overlay">
                 <p class="apertura-meses">DICIEMBRE - FEBRERO</p>
                 <h2 class="apertura-titulo">VERANO</h2>
@@ -1882,7 +1887,7 @@ img { max-width: 100%; display: block; }
             <div class="grid-actividades">
                 
         <article class="card-actividad">
-            <div class="card-img" style="background-image: url('imagenes/23_verano_glaciar_torrecillas.png')">
+            <div class="card-img" style="background-image: url('imagenes/23_verano_glaciar_torrecillas.webp')">
                 <span class="card-num">01</span>
             </div>
             <div class="card-body">
@@ -1896,7 +1901,7 @@ img { max-width: 100%; display: block; }
         </article>
         
         <article class="card-actividad">
-            <div class="card-img" style="background-image: url('imagenes/24_verano_pesca_mosca.png')">
+            <div class="card-img" style="background-image: url('imagenes/24_verano_pesca_mosca.webp')">
                 <span class="card-num">02</span>
             </div>
             <div class="card-body">
@@ -1910,7 +1915,7 @@ img { max-width: 100%; display: block; }
         </article>
         
         <article class="card-actividad">
-            <div class="card-img" style="background-image: url('imagenes/25_verano_telescopio_estrellas.png')">
+            <div class="card-img" style="background-image: url('imagenes/25_verano_telescopio_estrellas.webp')">
                 <span class="card-num">03</span>
             </div>
             <div class="card-body">
@@ -1927,7 +1932,7 @@ img { max-width: 100%; display: block; }
         </div>
 
         <!-- Postal full-bleed -->
-        <div class="postal" style="background-image: url('imagenes/26_verano_postal_pescador_futaleufu.png')">
+        <div class="postal" style="background-image: url('imagenes/26_verano_postal_pescador_futaleufu.webp')">
             <span class="postal-tag">VERANO · Diciembre - Febrero</span>
         </div>
 

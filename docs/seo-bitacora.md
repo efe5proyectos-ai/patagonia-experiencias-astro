@@ -200,6 +200,27 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
   arregla con código: hacen falta las fotos.** Van en esa carpeta, con
   exactamente ese nombre. Mientras tanto, la `og:image` de las cuatro apunta a
   `valle-hero.jpg` para que al menos se compartan con una foto del valle.
+- **NUEVO (02/12) — `/que-hacer-patagonia/` muestra 36 tarjetas con la foto
+  rota, y `/calendario-fauna/` una.** Medido hoy renderizando las dos páginas
+  enteras, con scroll, contra producción y contra el repo: las dos arman la
+  foto de cada tarjeta con el `id` de la actividad
+  (`/assets/actividades/<id>.jpg` y `/assets/fauna/<id>.jpg`). En
+  `/que-hacer-patagonia/` hay **85 actividades y 49 fotos subidas**, así que
+  **36 dan 404**: `rappel`, `sandboard`, `kayak-rio`, `kite`, `surf`,
+  `pesca-embarcada`, `steelhead`, `cuatriciclos`, `mtb`, `cicloturismo`,
+  `circuito-bici`, `estancias`, `esquila`, `turismo-ancestral`, `bryn-gwyn`,
+  `bosques-petrificados`, `dinos-neuquen`, `ruta-galesa`, `museos-ciudad`,
+  `punta-cuevas`, `fiestas`, `cordero`, `cervecerias`, `chocolate`, `bodegas`,
+  `mariscos`, `playas-patagonicas`, `termas`, `astroturismo`,
+  `tren-fin-mundo`, `tren-patagonico`, `siete-lagos`, `circuito-chico`,
+  `ruta-azul`, `peninsula-valdes-area` y `dique-ameghino`. En
+  `/calendario-fauna/` falta una sola, `mara.jpg`. **Es el mismo caso que las
+  35 del valle y los 26 logos: hacen falta los archivos, no código.** Van en
+  `public/assets/actividades/` y `public/assets/fauna/` con exactamente ese
+  nombre y extensión `.jpg`. Pesa más que los otros dos casos porque
+  `/que-hacer-patagonia/` es, después de la home, la página con más enlaces
+  internos del sitio (328 renderizados) y la que recibe al que todavía no sabe
+  qué quiere hacer.
 - **26 de los 40 logos de prestadores de `/ecosistema` no existen.** Medido el
   18/11: la página pide `assets/logos/Logo 01.png` a `Logo 40.png` y en el repo
   sólo están 01–09 y 12–16, así que **26 imágenes dan 404** y se ven como
@@ -947,6 +968,15 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    de las dos páginas y mover el `publisher` a la `Organization`, el mismo
    molde que ya usan las ocho guías de `public/guias-de-viaje/`. Cinco minutos,
    cero riesgo, valor bajo: va después de lo que mueve la aguja.
+   **HECHO el 02/12/2026.** Las dos páginas declaran hoy el nodo `WebSite` con
+   el `@id` `.../#sitio` —el mismo que ya usaban la home y las ocho guías, así
+   que el identificador del sitio es uno solo en todo el dominio— con su
+   `publisher` colgando de la `Organization` del mismo `@graph`, y el
+   `isPartOf` del `WebPage` apunta ahí. **Ojo con el detalle de los `@id`:** la
+   home y las guías llaman `#organizacion` a la `Organization` y estas dos la
+   llaman `#org`; el `publisher` del `WebSite` nuevo tiene que apuntar al que
+   existe en **ese** grafo, o queda una referencia colgada. Con esto el
+   pendiente 8 queda sólo con el `priceValidUntil`, que depende de Marcelo.
 9. **Las fichas en español no tienen FAQ.** Las 84 en portugués traen `faq` en
    `traducciones-pt.json`; las 112 en español no tienen de dónde sacarlo.
    **Corrección del 07/11 al motivo:** este pendiente estaba justificado en
@@ -1124,11 +1154,25 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    a mano se come ese falso negativo (pasó con Península Valdés, que informaba
    1 imagen cuando referencia 39).
 
+   **PENÍNSULA VALDÉS, HECHA EL 02/12/2026.** Las 39 fotos pasaron de **5,94
+   MB a 2,89 MB** en WebP (−51%), y la transferencia real medida con el render
+   bajó de **2,39 a 1,21 MB** a 1280 px y de **3,34 a 1,58 MB** a 390 px.
+   **Esta guía sí usa `<img>` con `alt` y `loading="lazy"`**, así que el
+   reemplazo fue del `src` y no hizo falta `<picture>`: una sola fuente WebP
+   alcanza, porque WebP lo sirve todo lo que importa hoy y los JPEG quedan en
+   el repo para revertir. **Lo nuevo del método, y es lo que conviene no volver
+   a discutir:** las imágenes de **ancho completo** (portadas, héroes de
+   estación y bandas) **no se bajan a 1.200 px**. Se miden con `deviceScaleFactor`
+   2 a 1.440 de ancho y se ven a 1.440 CSS px: con fuente de 1.200 quedan por
+   debajo del display. Acá se dejaron en **1.400 px**, que es su ancho nativo o
+   casi, y las que sí se bajaron fueron las que van dentro de una columna —las
+   tarjetas de estación a **900 px** (se ven a 528 en escritorio y 390 en
+   teléfono) y las galerías a **750 px** (356 y 296)—. La diferencia entre las
+   dos decisiones son 415 KB y vale pagarlos: el ancho de display manda, pero
+   hacia arriba también.
+
    **Lo que queda vivo del pendiente 10**, ya medido con el script el 01/12 y
-   en orden de impacto: **Península Valdés 5,94 MB → 3,48 MB** (39 imágenes;
-   ojo, esa guía sí usa `<img>` con `alt` y `loading="lazy"`, así que el
-   reemplazo no es el mismo: hay que cambiar el `src` y conviene mirar si vale
-   un `<picture>`), **la portada del valle del Chubut 1,94 MB → 0,52 MB** (3
+   en orden de impacto: **la portada del valle del Chubut 1,94 MB → 0,52 MB** (3
    imágenes) y **Trelew 2,22 MB → 0,83 MB** (9). Las otras cuatro del valle
    —Gaiman, Dolavon, Rawson y 28 de Julio— **referencian una sola imagen
    existente cada una (0,63 MB → 0,16 MB)**: el resto de sus fotos son las
@@ -4971,3 +5015,95 @@ del 27/11 y el `h1` de `/guias`.
 de fichas: la corrida se fue entera en el tramo de imágenes y el 30/11 ya había
 dado cero fichas nuevas del admin. **Queda explícito para la próxima corrida
 hacerlo primero**, que es la regla del pendiente 13.
+
+### 02/12/2026 — Península Valdés baja a la mitad, y el `isPartOf` de las dos páginas índice
+
+**Mantenimiento primero, como pedía la bitácora del 01/12.** El barrido
+(`node scripts/barrido-mantenimiento.mjs`) dio **132 tours publicables y 132
+meta descriptions escritas**, cero fichas nuevas del admin, cero títulos que la
+tabla `ACENTOS` cambiaría, cero `slugPt` duplicados o faltantes y **cero URLs
+de ficha que desaparecerían en el próximo deploy**. Siguen los tres de siempre
+sin consecuencia —el `-2` de la ruta galesa con peonías, el
+`cabalgatas-familiares-esquel` en español y los tres nombres de prestador
+sucios en el admin, que el código ya publica limpios—. O sea: **el admin no
+publicó nada desde el 28/11** y los pendientes 13 y 15 quedan al día.
+
+**Qué se tocó, lo principal.** La segunda guía del tramo de imágenes del
+pendiente 10: **Península Valdés, de 5,94 MB a 2,89 MB en 39 fotos** (−51%).
+Lo que de verdad se mide es la transferencia, porque esta guía sí usa `<img>`
+con `loading="lazy"` y no se baja todo: el render completo con scroll pasó de
+**2,39 a 1,21 MB a 1280 px** y de **3,34 a 1,58 MB a 390 px**. Contra
+producción, después del deploy, da 1,37 y 1,77 MB —la diferencia con el local
+es el JavaScript de terceros, no las fotos—.
+
+**La lección nueva del método, y es la que corrige al 01/12: el ancho de
+display manda también hacia arriba.** En Esquel–Trevelin todo entró con el
+máximo por defecto de 1.200 px. Acá eso habría sido un error en las imágenes de
+**ancho completo**: medidas con Chromium a 1.440 de ancho y `deviceScaleFactor`
+2, las portadas, los cinco héroes de estación y las tres bandas se muestran a
+**1.440 CSS px**, así que una fuente de 1.200 queda *por debajo* del display.
+Se dejaron en **1.400 px**, que es su ancho nativo o casi. Las que sí se
+bajaron son las que viven dentro de una columna: las tarjetas de estación a
+**900 px** (se ven a 528 en escritorio y 390 en teléfono, o sea 1,7× y 2,3×) y
+las galerías a **750 px** (356 y 296, o sea 2,1× y 2,5×). La diferencia entre
+las dos decisiones son 415 KB y conviene pagarlos.
+
+**El `og:image` otra vez aparte.** `00-portada.jpg` hacía triple función —el
+`<img>` de la portada, el `og:image` y el `"image"` del JSON-LD— y pesaba 465
+KB. La portada visible es hoy WebP; el `og:image` y el JSON-LD apuntan a
+**`00-portada-og.jpg`, un JPEG de 154 KB a 1.080 px**, porque WhatsApp y
+Facebook no previsualizan WebP con fiabilidad. **Trampa del script para la
+próxima:** `optimizar-imagenes.mjs` lee también los `content=` y los
+`"image":`, así que si se lo vuelve a correr sobre esta guía va a generar un
+`00-portada-og.webp` que no usa nadie; se borra y listo.
+
+**Lo segundo que se tocó, barato y anotado desde el 27/11:** el `isPartOf` del
+`WebPage` de `/que-hacer-patagonia/` y de `/calendario-fauna/` apuntaba a la
+`Organization`. Las dos declaran hoy un nodo `WebSite` con el `@id`
+`.../#sitio` —el mismo de la home y las ocho guías— y el `isPartOf` apunta ahí.
+Con eso el pendiente 8 queda sólo con el `priceValidUntil`, que es de Marcelo.
+
+**Qué se mide como resultado esperado.** Core Web Vitals, igual que el 29, el
+30 y el 01: no hay número que verificar el mismo día, los datos de campo de
+Search Console se mueven en 28 días. Lo afirmable es el mecanismo: la página
+dejó de transferir **1,2 MB en escritorio y 1,8 MB en teléfono por visita**, la
+foto que pinta el LCP pasó de 465 KB a 270 KB y además se precarga.
+**Conviene mirar LCP de `/guias-de-viaje/peninsula-valdes/` en Search Console
+alrededor del 30/12.** Lo del `isPartOf` no mueve ninguna métrica y no hay que
+esperar que lo haga: es higiene del grafo.
+
+**Verificado antes de pushear y después del deploy.** Antes: render con
+Chromium a 1280 y 390 px con el sitio servido en local, antes y después del
+cambio — **168 enlaces, un solo `h1`, 39 imágenes, cero rotas, cero recursos en
+404 y la misma altura de página (44.587 y 58.803 px) en los dos casos** — y
+comparación de píxeles de las capturas completas, con diferencia media de
+**0,19 sobre 255** y menos del 0,35% de píxeles con diferencia mayor a 8; se
+miró a ojo la franja con más diferencia (la banda del gigante y el pingüino) y
+está bien. Se midió además el `deviceScaleFactor` 2 para confirmar los anchos
+de display, que es lo que decidió los caps. `DATOS_LOCALES=1 npx astro build`
+compila, las 39 WebP y el JPEG social llegan a `dist/` y la URL sigue en el
+sitemap. Después del deploy: las WebP sirven **200 con `image/webp`**, el JPEG
+del `og:image` sirve 200, y el render contra producción da **39 imágenes, 168
+enlaces, un `h1` y ningún 404**. IndexNow: **Yandex 202/200 OK en las tres
+tandas, Bing 403 por decimotercera vez** (pendiente 11, a la espera del token
+XML de Marcelo).
+
+**Hallazgo nuevo, y va a "Para Marcelo": `/que-hacer-patagonia/` muestra 36
+tarjetas con la foto rota.** Salió de renderizar la página entera para
+verificar el `isPartOf`. Las dos páginas índice arman la foto de cada tarjeta
+con el `id` de la actividad (`/assets/actividades/<id>.jpg`), y hay **85
+actividades contra 49 fotos subidas**, así que 36 dan 404 en producción —se
+verificó con `curl`, no sólo en el render—. En `/calendario-fauna/` falta una
+sola, `mara.jpg`. Es el mismo caso que las 35 fotos del valle y los 26 logos de
+`/ecosistema`: hacen falta los archivos, no código. **Pesa más que esos dos**,
+porque `/que-hacer-patagonia/` renderiza 328 enlaces y es la página que recibe
+al que todavía no sabe qué quiere hacer. La lista completa de nombres quedó en
+"Para Marcelo".
+
+**Qué quedó pendiente.** Del tramo de imágenes quedan **la portada del valle
+(1,94 → 0,52 MB, 3 imágenes)** y **Trelew (2,22 → 0,83 MB, 9)**, las dos
+chicas; las otras cuatro del valle no tienen casi nada que comprimir hasta que
+lleguen las 35 fotos. Arriba de la cola siguen **Caviahue–Copahue (3b)**,
+esperando que Marcelo diga si Neuquén se queda, y los **tres solapamientos de
+All patagonia** del 28/11. Sin depender de nadie quedan el `faq-es.json` del
+pendiente 9 y el `h1` de `/guias` del 10b.

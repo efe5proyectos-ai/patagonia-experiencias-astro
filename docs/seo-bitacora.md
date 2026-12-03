@@ -71,6 +71,21 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
 
 ## Para Marcelo
 
+- **Dos cosas chicas del 03/12, las dos de una respuesta tuya y cero
+  trabajo mío.** *(a)* **Cuatro fotos del valle del Chubut están subidas y no
+  las usa ninguna página**: `trelew-eisteddfod.jpg`, `trelew-mef-2.jpg`,
+  `trelew-mef-3.jpg` y `trelew-mef-4.jpg`, 735 KB en total, en
+  `public/guias-de-viaje/valle-del-chubut/img/`. O las sumamos a la guía de
+  Trelew (hoy muestra 9 y hay lugar) o las borro. No las toco sin que me
+  digas. *(b)* **La landing `/guias` no tiene ningún `h1`** y resulta que no
+  se puede arreglar sin tocar el diseño: la página no tiene ningún título
+  escrito, lo pinta todo el JavaScript desde la pila de fotos hacia el
+  checkout. El `h1` natural sería el nombre de la guía arriba de las fotos,
+  pero es agregar un encabezado visible a una página de venta, y la página
+  ni siquiera está en el sitemap. Decime si lo querés y lo hago en cinco
+  minutos; si no, lo dejo cerrado.
+
+
 - **Un ajuste del panel de Cloudflare le está pisando las cabeceras de caché
   al sitio, y hay que cambiarlo ahí, no en el código.** Medido el 30/11: toda
   respuesta del dominio sale con `Cache-Control: public, max-age=14400,
@@ -1171,13 +1186,58 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    dos decisiones son 415 KB y vale pagarlos: el ancho de display manda, pero
    hacia arriba también.
 
-   **Lo que queda vivo del pendiente 10**, ya medido con el script el 01/12 y
-   en orden de impacto: **la portada del valle del Chubut 1,94 MB → 0,52 MB** (3
-   imágenes) y **Trelew 2,22 MB → 0,83 MB** (9). Las otras cuatro del valle
-   —Gaiman, Dolavon, Rawson y 28 de Julio— **referencian una sola imagen
-   existente cada una (0,63 MB → 0,16 MB)**: el resto de sus fotos son las
-   **35 que faltan** anotadas en "Para Marcelo", así que ahí no hay casi nada
-   que comprimir hasta que estén los archivos. Siguen afuera los 451 KB que el
+   **EL MICROSITIO DEL VALLE Y LAS DOS LANDINGS DE DESTINO, HECHOS EL
+   03/12/2026, Y CON ESO EL TRAMO DE IMÁGENES SE QUEDA SIN NADA GRANDE.**
+   Cuatro páginas en una corrida, las cuatro verificadas igual que las dos
+   guías anteriores. *(a)* **La portada del valle: 1,94 MB → 0,64 MB** en 3
+   fotos, con las dos de ancho completo (`valle-hero` y `valle-hendre-otono`)
+   en **1.400 px** —se muestran a 1.440— y `trelew-hero` también en 1.400,
+   porque la portada lo usa en tarjeta a 1.086. *(b)* **Trelew: 2,22 MB →
+   0,86 MB** en 9, con el héroe a 1.400 y las ocho de columna a 1.200 (se ven
+   a 668 y 338 css). *(c)* **`/esquel-trevelin`: 1,41 MB → 0,60 MB** y
+   *(d)* **`/valle-del-chubut`: 0,96 MB → 0,45 MB**, las dos landings de
+   destino en español que hacen `hreflang` con las guías de `/pt-br/`: sus
+   tarjetas se muestran a 334/340 px y bajan de 1.200 a **750**, el mismo
+   criterio de galería que Valdés; el héroe del valle se queda en su nativo de
+   1.200 porque se muestra a 1.440 (bajarlo sería empeorarlo). Transferencia
+   medida contra producción después del deploy: **0,84 MB** la portada del
+   valle, **1,20 MB** Trelew, **0,95 MB** Esquel–Trevelin y **0,88 MB** el
+   valle, contra 2,37 / 2,21 / 1,75 / 1,38 antes en local.
+
+   **Tres lecciones nuevas del método, las tres del 03/12:**
+   *(a)* **Las dos landings de destino no se arreglan sólo en el `src`.** El
+   contenido vive en un objeto de datos adentro del HTML (`"imagen"`,
+   `"heroImage"`) y el JavaScript lo vuelve a pintar encima: si se cambia sólo
+   el `src` estático, el render sigue pidiendo el JPEG y no cambia nada. Es el
+   pendiente 9b aplicado a imágenes, y el chequeo que lo detecta es contar
+   `img.currentSrc` que terminen en `.webp` después del render, no leer el HTML.
+   *(b)* **La anotación del 01/12 sobre las otras cuatro páginas del valle
+   —Gaiman, Dolavon, Rawson y 28 de Julio, "0,63 MB → 0,16 MB"— estaba mal y
+   queda cerrada sin trabajo.** Esa imagen única que referencian es
+   `valle-hero.jpg`, y no la muestran: la usan sólo como `og:image` y como
+   `"image"` del JSON-LD, que **no van a WebP** por la regla del 01/12. Lo que
+   sí se hizo ahí es mejor: las seis páginas del valle pasaron a un JPEG social
+   propio de 1.080 px (`valle-hero-og.jpg` 157 KB y `trelew-hero-og.jpg`
+   149 KB) en vez del de 648/548 KB que servían, que era demasiado pesado para
+   que WhatsApp lo levantara. O sea que las cuatro no tenían nada que comprimir
+   y sí tenían la foto social rota de hecho.
+   *(c)* **Correr el script después de cambiar el HTML genera un `-og.webp`
+   que no usa nadie**, porque ya no quedan JPEG visibles y el único que
+   encuentra es el social. Se borra y listo; es la misma trampa anotada el
+   02/12.
+
+   **Lo que queda vivo del pendiente 10 después del 03/12, y es poco:** las
+   cuatro páginas de localidad del valle **no tienen nada que comprimir hasta
+   que lleguen las 35 fotos** anotadas en "Para Marcelo";
+   `guia-peninsula-valdes-lite.html` (8 fotos, 1,05 MB) y
+   `peninsula-valle.html` (38 fotos, 5,81 MB) **están fuera del sitemap y la
+   segunda responde 301**, así que no valen una corrida; y `/puerto-madryn`,
+   `/que-hacer-patagonia/`, `/calendario-fauna/` y la home **referencian una
+   sola imagen local cada una** (el social de 0,09 MB) y no tienen fotos
+   propias que pesen. El barrido que lo midió es correr
+   `node scripts/optimizar-imagenes.mjs` en seco sobre los 49 HTML de
+   `public/` y leer la última línea de cada uno: ahí está la foto del tramo
+   entero y no hay que volver a inventarlo. Siguen afuera los 451 KB que el
    checkout y las páginas de pago cargan y que **no se tocan**.
 
    La mitad grave ya está resuelta (1/11): `/aike`, `/prestadores` y
@@ -1196,7 +1256,23 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    digital, está fuera del sitemap y no la enlaza nadie salvo
    `/guias-de-viaje/`, así que el daño real es chico, pero una página sin `h1`
    no le dice a Google de qué es; el arreglo es convertir en `h1` el título
-   grande que ya tiene escrito arriba, sin tocar el diseño. *(b)* **`/aike` y
+   grande que ya tiene escrito arriba, sin tocar el diseño.
+   **CORRECCIÓN DEL 03/12/2026, y por eso no se hizo: ese título grande no
+   existe.** Se leyó el archivo entero. El `<body>` estático de `guias.html`
+   tiene cabecera, un `#loader`, un `<main id="app">` vacío y el pie; **todo
+   el contenido lo inyecta el JavaScript** desde `render(guia)`, que arranca
+   con la pila de imágenes y sigue derecho al bloque de checkout. No hay
+   ningún texto de título escrito en la página que se pueda promover a `h1`:
+   el único nombre de la guía que aparece es el `document.title`, que el
+   script arma con `guia.region`. O sea que el arreglo **no es cambiar una
+   etiqueta, es agregar un encabezado visible que hoy no está**, arriba de una
+   landing de conversión que calcula `precioFinal` a partir de `precioLista`
+   y `descuentoPct` y cuyo formulario cobra. **Eso es tocar el diseño de una
+   página de venta por una página que ni siquiera está en el sitemap, así que
+   queda para Marcelo**: si quiere, el `h1` natural es el nombre de la guía
+   (`Guía de <región>`) arriba de la pila de fotos, y es una línea en
+   `render()`. Mientras no lo decida él, este punto **no se vuelve a mirar
+   cada corrida**: ya está diagnosticado. *(b)* **`/aike` y
    `/billetera-turista` renderizan 0 y 1 enlace.** Ya están anotadas en "Para
    Marcelo" como callejones sin salida junto con `/cuotas` y
    `/sumar-gastronomia`: el arreglo de las cuatro es el footer compartido y es
@@ -1208,6 +1284,19 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    de Tailwind —se midió idéntico antes y después— y se arregla escribiendo
    `border-white/10` o la sintaxis de valor arbitrario; es cosmético y no toca
    SEO.
+
+   *(d)* **Sumado el 03/12: cuatro fotos del valle del Chubut están subidas y
+   no las usa nadie.** `trelew-eisteddfod.jpg` (182 KB), `trelew-mef-2.jpg`
+   (179 KB), `trelew-mef-3.jpg` (251 KB) y `trelew-mef-4.jpg` (122 KB) viven
+   en `public/guias-de-viaje/valle-del-chubut/img/` y **ningún HTML, `.astro`,
+   `.js` ni JSON del repo las referencia**: son 735 KB de peso muerto que
+   Cloudflare publica y nadie pide. No se borraron porque pueden ser las fotos
+   que la guía de Trelew iba a usar y quedaron a mitad de camino —y porque
+   borrar archivos del repo no es reversible con un `git checkout` de una
+   corrida—. **Decisión de Marcelo:** o se usan en la guía de Trelew (que hoy
+   muestra 9 fotos y tiene lugar para más) o se borran. El cruce que las
+   encontró es `grep -rl <nombre> public/ src/` sobre cada archivo de una
+   carpeta de imágenes, y conviene correrlo cada vez que se toca una carpeta.
 
 11. **Bing rechaza IndexNow.** Yandex acepta las URLs (200 OK); Bing y el
     endpoint compartido devuelven 403 `UserForbiddedToAccessSite` aunque la
@@ -5107,3 +5196,96 @@ lleguen las 35 fotos. Arriba de la cola siguen **Caviahue–Copahue (3b)**,
 esperando que Marcelo diga si Neuquén se queda, y los **tres solapamientos de
 All patagonia** del 28/11. Sin depender de nadie quedan el `faq-es.json` del
 pendiente 9 y el `h1` de `/guias` del 10b.
+
+---
+
+### Corrida del 03/12/2026 — se cierra el tramo de imágenes del pendiente 10
+
+**Mantenimiento primero, como siempre.** `node scripts/barrido-mantenimiento.mjs`
+dio **132 tours publicables y 132 meta descriptions escritas**, cero fichas
+nuevas del admin, cero títulos que la tabla `ACENTOS` cambiaría, cero `slugPt`
+duplicados o faltantes y **cero URLs de ficha que desaparecerían en el próximo
+deploy**. Siguen los tres de siempre sin consecuencia (el `-2` de la ruta
+galesa con peonías, el `cabalgatas-familiares-esquel` y los tres nombres de
+prestador sucios en el admin, que el código ya publica limpios). **El admin no
+publica nada desde el 28/11**, así que los pendientes 13 y 15 quedan al día.
+El cruce de portugués cuenta hoy 37 fichas sin pt y ninguna es de valor alto
+sin que antes Marcelo decida los solapamientos de All Patagonia.
+
+**Qué se tocó: cuatro páginas, dos commits, y con eso el tramo de imágenes del
+pendiente 10 se queda sin nada grande.** Primero el micrositio del valle del
+Chubut, que era lo que quedaba anotado: **la portada de 1,94 a 0,64 MB** (3
+fotos) y **Trelew de 2,22 a 0,86 MB** (9). Después, midiendo con el script en
+seco los 49 HTML de `public/` para ver qué quedaba de verdad, aparecieron dos
+páginas del sitemap que la bitácora no tenía anotadas y que pesaban más que
+casi todo lo que quedaba: **`/esquel-trevelin` de 1,41 a 0,60 MB** y
+**`/valle-del-chubut` de 0,96 a 0,45 MB**. Las dos son las landings de destino
+en español que hacen `hreflang` con las guías de `/pt-br/`, así que no son
+páginas de relleno: son la mitad española de dos de los ocho pares que
+sostienen el portugués.
+
+**Y de paso se arregló la foto social de las seis páginas del valle.** Las
+seis servían como `og:image` un JPEG de 648 y 548 KB —el mismo archivo grande
+de la portada—, que es demasiado pesado para que WhatsApp lo previsualice.
+Ahora apuntan a `valle-hero-og.jpg` (157 KB) y `trelew-hero-og.jpg` (149 KB),
+los dos a 1.080 px y en JPEG, que es la regla del 01/12. Esto corrige de paso
+la anotación del 01/12 que decía que las cuatro páginas de localidad tenían
+"0,63 MB → 0,16 MB para comprimir": no tenían nada que comprimir (esa imagen
+no la muestran, la usan de social) y sí tenían el social roto de hecho.
+
+**Qué se mide como resultado esperado.** Core Web Vitals, igual que las cinco
+corridas anteriores: no hay número que verificar el mismo día, los datos de
+campo de Search Console se mueven en 28 días. Lo afirmable es el mecanismo,
+medido contra producción después del deploy: **la portada del valle transfiere
+hoy 0,84 MB, Trelew 1,20, Esquel–Trevelin 0,95 y el valle 0,88**, contra 2,37
+/ 2,21 / 1,75 / 1,38 antes. Son **unos 2,3 MB menos por visita repartidos en
+cuatro páginas**, y en las dos del valle además el héroe que pinta el LCP se
+precarga. **Conviene mirar LCP de `/guias-de-viaje/valle-del-chubut/trelew/` y
+de `/esquel-trevelin` en Search Console alrededor del 31/12.** Lo del
+`og:image` no mueve ninguna métrica de Google: mueve el clic cuando alguien
+comparte la guía por WhatsApp, que es como se comparte en esta región.
+
+**Verificado antes de pushear y después del deploy.** Antes: render con
+Chromium a 1280 y 390 px con el sitio servido en local, antes y después de
+cada cambio — **mismos enlaces (25, 24, 23 y 21), un solo `h1` en las cuatro,
+mismas imágenes, misma altura de página y ningún 404 nuevo** — y comparación
+de píxeles de las capturas completas, con diferencia media de **0,21 a 0,59
+sobre 255**; se miró a ojo la franja con más diferencia en la portada del
+valle (el puente Hendre en otoño, que es follaje puro y por eso es la que más
+diferencia da) y una tarjeta de Esquel a 390 px, y las dos están bien.
+`DATOS_LOCALES=1 npx astro build` compila las dos veces y los `.webp` llegan a
+`dist/`. Después del deploy: las WebP sirven **200 con `image/webp`**, los dos
+JPEG sociales sirven 200, y el render contra producción da **webp en las 6
+imágenes de cada landing, cero rotas y cero 404** (la portada del valle sigue
+con sus 7–8 roturas de siempre, que son las fotos de localidad que faltan).
+IndexNow: **Yandex 200 OK en las tres tandas, Bing 403 por decimocuarta vez**
+(pendiente 11, a la espera del token XML de Marcelo).
+
+**Dos hallazgos nuevos, los dos escritos arriba.** *(a)* **Las dos landings de
+destino no se arreglan sólo en el `src`**: el contenido vive en un objeto de
+datos adentro del HTML (`"imagen"`, `"heroImage"`) y el JavaScript lo vuelve a
+pintar encima, así que hay que cambiar las dos referencias o el render sigue
+pidiendo el JPEG. El chequeo que lo detecta es contar `img.currentSrc` que
+terminen en `.webp` **después** del render. *(b)* **Cuatro fotos del valle
+están subidas y no las usa nadie** (735 KB): van a "Para Marcelo".
+
+**Y una corrección a un pendiente viejo: el `h1` de `/guias` no es lo que esta
+bitácora decía.** El 30/11 quedó anotado como "convertir en `h1` el título
+grande que ya tiene escrito arriba". Se leyó el archivo: **ese título no
+existe**. La página no tiene nada escrito salvo cabecera y pie; todo lo pinta
+el JavaScript, y el único nombre de la guía es el `document.title`. Agregar un
+`h1` ahí es **agregar un encabezado visible nuevo a una landing de venta que
+cobra**, por una página que ni siquiera está en el sitemap: queda para
+Marcelo y no se vuelve a mirar cada corrida.
+
+**Qué quedó pendiente.** Arriba de la cola siguen las mismas dos decisiones de
+catálogo que no son mías: **Caviahue–Copahue (3b)**, esperando que Marcelo
+diga si Neuquén se queda, y los **tres solapamientos de All Patagonia** del
+28/11. Sin depender de nadie queda poco y de valor bajo: el `faq-es.json` del
+pendiente 9 (que la propia bitácora bajó de prioridad el 07/11, cuando Google
+dio de baja el resultado enriquecido de FAQ) y el mantenimiento de siempre.
+**La recomendación para la corrida que viene es mirar el pendiente 5 por el
+lado de la profundidad en portugués** —una página informativa de tema, no de
+destino, del tipo "quanto custa viajar pela Patagônia" o "roteiro de 7 dias"—,
+que es lo único que queda sobre la mesa que mueve Brasil sin depender de
+Marcelo.

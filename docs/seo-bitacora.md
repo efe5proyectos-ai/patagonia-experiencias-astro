@@ -817,7 +817,45 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    distintos, así que `conSlugsUnicos` no los agrupa— y las dos se publican con
    URL limpia y compiten de verdad en español, hoy, sin que nada en el código
    lo marque. Revisarlos fue lo que pedía la bitácora del 15/11.
-5. **`/pt-br/` casi no tiene contenido informativo. — CERRADO el 16/11/2026.**
+5. **`/pt-br/` casi no tiene contenido informativo. — CERRADO el 16/11/2026
+   en cobertura; REABIERTO Y VUELTO A CERRAR el 04/12/2026 por el lado de la
+   profundidad.**
+
+   **Lo del 04/12: la primera página de tema de `/pt-br/`.** El 16/11 este
+   pendiente quedó cerrado en *cobertura* (los cuatro destinos grandes, el
+   país, el calendario de fauna y la gastronómica) y dejó escrito que, si se
+   reabría, no era por cobertura sino por **profundidad**: páginas de
+   sub-destino o informacionales de tema, del tipo "quanto custa viajar pela
+   Patagônia" o "roteiro de 7 dias". El 03/12 la recomendación de la corrida
+   siguiente fue justamente ésa. **Se hizo el roteiro**, publicado en
+   `/pt-br/roteiro-patagonia-argentina/`.
+
+   **Por qué el roteiro y no "quanto custa".** "roteiro Patagônia argentina",
+   "roteiro 7 dias Patagônia" y "quantos dias na Patagônia" son de las
+   consultas más grandes del brasileño que todavía no eligió destino, y la
+   página se escribe entera sin tocar un solo precio. "Quanto custa" obliga a
+   escribir números que se vuelven viejos solos, que hay que mantener y que
+   además rozan la fórmula de venta: queda anotada abajo como opción, pero la
+   recomendación es no hacerla mientras no haya alguien que la actualice.
+
+   **Cómo se evitó que se pelee con la página de país.** El riesgo real era
+   canibalizar `/pt-br/o-que-fazer-na-patagonia-argentina/`, que ya tenía una
+   sección `#roteiros` con 7/10/15/20 días resumidos en cuatro párrafos. Se
+   resolvió como hub → spoke: **la de país se queda con la intención "o que
+   fazer / qué regiones hay"** y su sección de roteiros ahora enlaza hacia la
+   nueva; **la nueva se queda con "roteiro dia a dia / quantos dias"** y
+   desarrolla 29 días uno por uno. **No se repite ni un párrafo entre las
+   dos** — eso se verificó a mano, no es una suposición.
+
+   **Lo que queda de este pendiente, si alguna vez se reabre otra vez:**
+   páginas de sub-destino (Puerto Pirámides, Gaiman, El Chaltén propio) y la
+   de costos, con la advertencia de arriba. Antes de escribir otra conviene
+   ver en Search Console, cuando esté conectado, qué consultas traen ya las
+   nueve que hay.
+
+   *(Lo de abajo es el detalle del cierre del 16/11, que sigue valiendo.)*
+
+   **Detalle del 16/11/2026.**
    Las ocho páginas informativas en portugués están publicadas y las ocho
    tienen su par en español con `hreflang` recíproco: calendario de fauna
    (07/11), Puerto Madryn (08/11), la puerta de entrada general (09/11),
@@ -1334,6 +1372,21 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     reintentos en tres días con el mismo error ya son evidencia suficiente.
     Yandex aceptó las tres tandas del día (200 OK).
 
+11b. **El roteiro no tiene par en español todavía.** La página publicada el
+    04/12 (`/pt-br/roteiro-patagonia-argentina/`) **no declara `hreflang`**, y
+    eso es a propósito: el layout sólo lo emite cuando existen las dos
+    lenguas, y declarar un par que no existe es peor que no declarar nada. Es
+    la única de las nueve informativas en portugués sin par. **El par sería
+    `/itinerario-patagonia/` en Astro** (no en `public/`: el molde del
+    pendiente 5 dice que la versión nueva va en Astro para no duplicar HTML de
+    200 KB), con los mismos cuatro roteiros escritos para el lector argentino,
+    que es otro lector: ya sabe las distancias, no necesita que le expliquen
+    los aeropuertos de Buenos Aires y busca "itinerario Patagonia 7 días" con
+    mucho menos volumen que el brasileño. **Prioridad media-baja:** la página
+    pt funciona perfecta sin el par, y el valor del par es para el mercado
+    español, que es el que ya está mejor cubierto. Trabajo estimado: una
+    corrida.
+
 12. **Seis guías con la description corta.** El recorte nuevo cierra en fin de
     oración, y en 6 de las 60 guías la primera oración del cuerpo es muy corta
     y la segunda no entra en los 157 caracteres: quedan entre 81 y 109. No es
@@ -1587,6 +1640,26 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **04/12/2026** — **`/pt-br/` estrenó su primera página de tema: el roteiro
+  día por día.** Un commit, una página nueva y tres archivos tocados para
+  enlazarla. `/pt-br/roteiro-patagonia-argentina/` abre **cuatro roteiros
+  completos** —7 días en la costa de Chubut, 7 en la cordillera, 10 con las
+  dos y 15 en el clásico Madryn / Perito Moreno / El Chaltén / Ushuaia—, con
+  **29 días desarrollados uno por uno**, los seis errores de planificación que
+  arruinan un viaje, los vuelos y las distancias que importan, y **8 FAQ** con
+  las preguntas largas del brasileño ("quantos dias", "qual o melhor roteiro
+  de 7 dias", "dá para ver o Perito Moreno e as baleias na mesma viagem",
+  "vale a pena incluir Bariloche"). Datos estructurados: `Article` + `FAQPage`
+  + `BreadcrumbList` de tres niveles. **Enlaza 47 fichas pt**, todas sacadas
+  de las traducciones reales (`obtenerExperienciasPt`), así que una ficha sin
+  página en portugués no se enlaza y la que se traduzca mañana aparece sola.
+  **Enlazada desde cuatro lados:** la portada de `/pt-br/` con tarjeta propia,
+  el pie de las 105 páginas en portugués, y dos veces desde la página de país.
+  **Sin par en español a propósito** (ver pendiente 11b). Verificado en
+  producción: 200, un solo `h1`, los 47 enlaces a fichas responden 200, cero
+  errores de consola, cero desborde horizontal a 390 px y el sitemap pasó de
+  326 a **327 URLs**.
 
 - **01/12/2026** — **La guía de Esquel–Trevelin pasó de 33 MB a 3,8 MB de
   imágenes, y el método de compresión quedó en un script.** Un commit. Las 25
@@ -5289,3 +5362,94 @@ lado de la profundidad en portugués** —una página informativa de tema, no de
 destino, del tipo "quanto custa viajar pela Patagônia" o "roteiro de 7 dias"—,
 que es lo único que queda sobre la mesa que mueve Brasil sin depender de
 Marcelo.
+
+### Corrida del 04/12/2026 — la primera página de tema de `/pt-br/`
+
+**Mantenimiento primero, como siempre.** `node scripts/barrido-mantenimiento.mjs`
+dio **132 tours publicables y 132 meta descriptions escritas**, cero fichas
+nuevas del admin, cero `slugPt` duplicados o faltantes, cero títulos que la
+tabla `ACENTOS` cambiaría y **cero URLs de ficha que desaparecerían en el
+próximo deploy**. Siguen los tres de siempre sin consecuencia (el `-2` de la
+ruta galesa con peonías, el `cabalgatas-familiares-esquel` y los tres nombres
+de prestador sucios en el admin). **El admin no publica nada desde el 28/11**,
+así que los pendientes 13 y 15 quedan al día. El cruce de portugués cuenta hoy
+**37 fichas sin pt** y ninguna es de valor alto sin que antes Marcelo decida
+los solapamientos de All Patagonia.
+
+**Qué se hizo: lo que recomendó la corrida del 03/12.** Esa corrida cerró el
+tramo de imágenes del pendiente 10 y dejó escrito que lo único que quedaba
+sobre la mesa que moviera Brasil sin depender de Marcelo era el pendiente 5
+por el lado de la profundidad: una página informativa **de tema**, no de
+destino. Se hizo el roteiro, que es la de más volumen de las dos opciones que
+el pendiente nombraba. **Se publicó `/pt-br/roteiro-patagonia-argentina/`**,
+la novena informativa en portugués y la primera que no es ni destino ni
+calendario.
+
+**Por qué el roteiro y no "quanto custa viajar pela Patagônia".** Las dos
+estaban anotadas desde el 16/11. El roteiro gana por dos razones y conviene
+dejarlas escritas para la corrida que mire esto de nuevo: *(a)* "roteiro
+Patagônia argentina" y "roteiro 7 dias" son consultas de alguien que todavía
+no eligió destino, que es exactamente el visitante que las ocho páginas
+anteriores no capturaban porque todas asumen el destino ya elegido; *(b)* la
+página se escribe entera **sin tocar un solo precio**, mientras que la de
+costos obliga a números que envejecen solos, que nadie va a mantener y que
+además rozan la fórmula de venta. La de costos queda anotada en el pendiente
+5 con esa advertencia.
+
+**Lo que había que cuidar, y cómo se cuidó: la canibalización.** La página de
+país `/pt-br/o-que-fazer-na-patagonia-argentina/` ya tenía una sección
+`#roteiros` con 7/10/15/20 días. Publicar una página de roteiros al lado sin
+hacer nada habría puesto a las dos a pelear por la misma consulta. Se resolvió
+como **hub → spoke**: la de país se queda con la intención "o que fazer / qué
+regiones hay" y su sección de roteiros ahora **enlaza hacia la nueva**; la
+nueva se queda con "roteiro dia a dia / quantos dias" y desarrolla los 29 días
+uno por uno. **No se repite ni un párrafo entre las dos**, y eso se verificó
+leyéndolas, no se supuso. El `BreadcrumbList` de la nueva declara a la de país
+como nivel 2, que es la señal explícita de cuál es el hub.
+
+**Enlazado interno, que en esta página es la mitad del trabajo.** La nueva
+recibe enlace desde la portada de `/pt-br/` (tarjeta propia, arriba de las de
+destino), desde el **pie de las 105 páginas en portugués** (una línea en
+`BaseLayout.astro`, dentro del bloque pt del footer) y dos veces desde la
+página de país. Y reparte hacia abajo: **47 fichas pt** sacadas de las
+traducciones reales y las ocho informativas en portugués. Es la primera página
+pt que reparte autoridad hacia las ocho guías a la vez.
+
+**Qué se mide como resultado esperado.** Impresiones nuevas en Search Console
+para consultas de planificación en portugués —"roteiro patagônia argentina",
+"roteiro 7 dias patagônia", "quantos dias na patagônia", "roteiro patagônia 15
+dias"—, que hoy el sitio no tiene porque no había página que las respondiera.
+El molde dice que una informativa pt tarda de tres a seis semanas en empezar a
+aparecer: **conviene mirarlo alrededor del 15/01/2027**. El segundo efecto, más
+lento y más difícil de atribuir, es el enlace del pie: las ocho informativas pt
+ganan un enlace interno más desde 105 páginas. Lo que **no** hay que esperar es
+movimiento en las fichas de venta: esta página es de arriba del embudo y su
+trabajo es traer al que todavía no sabe a dónde va.
+
+**Verificado antes de pushear y después del deploy.** Antes:
+`DATOS_LOCALES=1 npx astro build` compila, la página se genera, el JSON-LD
+parsea (`Article`, `FAQPage`, `BreadcrumbList`), el `<head>` **no** emite
+`link rel=alternate` —que es lo correcto sin par en español—, el título queda
+en 57 caracteres y la meta description en 149, y los **46 slugs** que la
+página referencia existen todos en `traducciones-pt.json` con `slugPt` y
+`descricao`. Render con Chromium a 1280 y 390 px: **un solo `h1`**, 9 `h2`, 31
+`h3`, las cuatro anclas del índice resuelven, **cero errores de consola** y
+**cero desborde horizontal** en celular. Después del deploy: la URL responde
+**200**, los **47 enlaces a fichas responden 200** (en producción hay uno más
+que en el build local, que genera menos fichas), el sitemap pasó de 326 a
+**327 URLs**, y los enlaces entrantes se confirmaron uno por uno —2 desde la
+portada pt, 3 desde la de país, 1 desde una guía de destino y 1 desde una
+ficha cualquiera—. IndexNow: **Yandex 202 y 200 OK, Bing 403 por
+decimoquinta vez** (pendiente 11, a la espera del token XML de Marcelo).
+
+**Qué quedó pendiente.** El par en español del roteiro, que es el pendiente
+**11b** nuevo: la página no declara `hreflang` a propósito, porque declarar un
+par que no existe es peor que no declarar nada, y es la única de las nueve
+informativas pt sin par. Prioridad media-baja —el valor del par es para el
+mercado español, que ya es el mejor cubierto—. Arriba de la cola siguen las
+mismas dos decisiones que no son mías: **Caviahue–Copahue (3b)** y los **tres
+solapamientos de All Patagonia** del 28/11. **La recomendación para la corrida
+que viene**, si Marcelo no contestó todavía, es el par en español del roteiro
+(11b), que es trabajo de una corrida y deja las nueve informativas emparejadas;
+y si se quiere seguir por el lado de Brasil, la siguiente de tema por volumen
+es una de sub-destino —Puerto Pirámides o El Chaltén propio—, no la de costos.

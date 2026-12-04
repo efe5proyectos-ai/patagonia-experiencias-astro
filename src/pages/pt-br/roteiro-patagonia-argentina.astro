@@ -1,0 +1,486 @@
+---
+// ─────────────────────────────────────────────────────────────
+// ROTEIRO DIA A DIA EN PT-BR — "ROTEIRO DA PATAGÔNIA ARGENTINA"
+//
+// Novena página informativa de /pt-br/ y la primera que NO es de destino
+// ni de calendario: es de TEMA. Sale del pendiente 5 de la bitácora, que
+// quedó cerrado el 16/11 en cobertura (los cuatro destinos grandes + país
+// + fauna + gastronomía) y recomendaba, si se reabría, ir por profundidad.
+//
+// Por qué ésta y no otra: "roteiro Patagônia argentina", "roteiro 7 dias
+// Patagônia" y "quantos dias na Patagônia" son de las consultas más
+// grandes del brasileño que todavía no eligió destino, y hasta hoy esa
+// búsqueda entraba por /pt-br/o-que-fazer-na-patagonia-argentina/, que
+// las responde en cuatro párrafos de resumen y no día por día.
+//
+// Para que las dos páginas no se peleen: la de país se queda con la
+// intención "o que fazer / que regiões existem" y su sección #roteiros
+// ahora enlaza hacia acá; ésta se queda con la intención "roteiro dia a
+// dia / quantos dias" y desarrolla cada día. Es hub → spoke, no calco:
+// ni un párrafo repetido entre las dos.
+//
+// Los enlaces a paseos salen de las traducciones reales
+// (obtenerExperienciasPt): una ficha sin página pt no se enlaza, y la que
+// se traduzca mañana aparece sola.
+//
+// Sin par en español todavía: la página no declara hreflang (el layout
+// sólo lo emite cuando hay los dos), así que queda autocanónica y no
+// inventa una relación que no existe. El par /itinerario-patagonia/ queda
+// anotado en Pendientes.
+//
+// No toca precios, ni el botón de reserva, ni el checkout.
+// ─────────────────────────────────────────────────────────────
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { obtenerExperienciasPt } from '../../lib/traducciones.js';
+
+const exps = await obtenerExperienciasPt();
+const porSlugEs = new Map(exps.map((e) => [e.slugEs, e]));
+
+// Un paseo se enlaza por el slug español de su ficha (la clave de
+// traducciones-pt.json). Si no tiene página en portugués, no se enlaza.
+const paseos = (...slugs) => slugs.map((s) => porSlugEs.get(s)).filter(Boolean);
+
+const ROTEIRO_7_COSTA = [
+  {
+    dia: 'Dia 1',
+    titulo: 'Chegada a Trelew ou Puerto Madryn',
+    texto:
+      'O voo doméstico pousa em Trelew (REL) ou em Puerto Madryn (PMY). De Trelew a Madryn são 65 km de asfalto, cerca de 50 minutos. Deixe a tarde livre: a orla de Madryn se caminha inteira, o Ecocentro explica o golfo antes de você entrar nele e o jantar de primeira noite é frutos do mar do golfo Nuevo.',
+    fichas: paseos('abelino-puerto-madryn'),
+  },
+  {
+    dia: 'Dia 2',
+    titulo: 'Península Valdés, dia inteiro',
+    texto:
+      'O passeio mais importante da região e o que não se pode deixar para o fim: são cerca de 400 km de circuito dentro da península, com Puerto Pirámides, Punta Delgada, Caleta Valdés e Punta Norte. Elefantes e lobos-marinhos o ano inteiro, baleias-franca de junho a dezembro e orcas na arrebentação de Punta Norte em março e abril. Saia com transporte e guia: dentro da reserva há trechos longos de estrada de terra sem combustível nem sinal de celular.',
+    fichas: paseos('peninsula-valdes', 'solo-ballenas-tour-y-traslados-a-peninsula-valdes', 'peninsula-valdes-sussanich-turismo'),
+  },
+  {
+    dia: 'Dia 3',
+    titulo: 'Punta Tombo e os pinguins',
+    texto:
+      'A maior colônia continental de pinguins-de-magalhães da América do Sul fica 180 km ao sul de Madryn, e os pinguins estão em terra de setembro a abril. Se a sua viagem cai entre maio e agosto a colônia está vazia: troque este dia pela manhã em El Doradillo, onde de junho a dezembro as baleias passam a poucos metros da areia e se veem da praia, sem barco.',
+    fichas: paseos('punta-tombo', 'pinguinera-punta-tombo', 'doradillo', 'el-doradillo-avistaje-costero-ballena-franca-austral'),
+  },
+  {
+    dia: 'Dia 4',
+    titulo: 'O vale galês: Trelew, Gaiman e Dolavon',
+    texto:
+      'O contraponto cultural à fauna, e o melhor programa para o dia em que o vento não deixa navegar. Em Trelew está o Museu Paleontológico Egidio Feruglio, com os dinossauros patagônicos; em Gaiman se toma o chá galês nas casas de chá de família, no único lugar das Américas onde ainda se fala galês no dia a dia; e em Dolavon ficam os canais de irrigação de 1880 e o velho moinho.',
+    fichas: paseos('valle-inferior', 'tour-valle-inferior-rio-chubut', 'el-viejo-molino-de-dolavon'),
+  },
+  {
+    dia: 'Dia 5',
+    titulo: 'Punta Loma, city tour e Playa Unión',
+    texto:
+      'Punta Loma fica a 17 km de Madryn e tem lobos-marinhos o ano inteiro — é a saída curta para uma manhã. À tarde, Playa Unión e o porto de Rawson, onde de dezembro a março saem os barcos para ver os golfinhos-de-bico-curto e onde se come onde comem os pescadores.',
+    fichas: paseos('punta-loma-con-city-tour', 'cantina-marcelino'),
+  },
+  {
+    dia: 'Dia 6',
+    titulo: 'O dia de reserva (e por que ele existe)',
+    texto:
+      'Guarde um dia sem programa fechado. O vento da costa de Chubut cancela navegações com pouca antecedência, e um roteiro de sete dias com sete passeios marcados é um roteiro que perde o principal se o vento soprar no dia errado. Se nada caiu, este é o dia do mergulho batismal no golfo, da Finca Caballo Blanco ou de voltar a Valdés com outra luz.',
+    fichas: paseos('finca-caballo-blanco', 'blest-cerveceria'),
+  },
+  {
+    dia: 'Dia 7',
+    titulo: 'Volta',
+    texto:
+      'Voo de Trelew ou Madryn para Buenos Aires. Se o voo é de tarde, cabe a manhã no Museu Feruglio ou uma última caminhada por El Doradillo.',
+    fichas: [],
+  },
+];
+
+const ROTEIRO_7_CORDILHEIRA = [
+  {
+    dia: 'Dia 1',
+    titulo: 'Chegada a Esquel',
+    texto:
+      'O voo pousa em Esquel (EQS). A cidade é pequena e se resolve a pé, e o passeio panorâmico da tarde serve para entender onde você está: a estepe termina e começa a floresta andina. Em outubro e novembro os campos ainda estão com água do degelo.',
+    fichas: paseos('panoramicas-de-esquel', 'panoramicas-de-esquel-con-degustacion-de-yerba-mate'),
+  },
+  {
+    dia: 'Dia 2',
+    titulo: 'Parque Nacional Los Alerces, dia inteiro',
+    texto:
+      'Patrimônio Mundial da UNESCO desde 2017, e o motivo pelo qual esta região existe no mapa. O alerzal milenar se alcança por navegação entre lagos de água transparente: são árvores de mais de dois mil anos, que estavam ali antes do Império Romano. Reserve a navegação com antecedência no verão — os barcos lotam.',
+    fichas: paseos('parque-nacional-los-alerces-full-day', 'bosque-de-alerces-milenarios-glaxiar', 'safari-lacustre-bosque-de-alerces-milenarios-glaxiar', 'parque-nacional-los-alerces-full-day-merakisur'),
+  },
+  {
+    dia: 'Dia 3',
+    titulo: 'Trevelin e a Rota Galesa',
+    texto:
+      'A 25 km de Esquel, Trevelin é a outra ponta da história galesa: o moinho Andes de 1918, as cascatas de Nant y Fall, a represa de Futaleufú e os vinhedos mais austrais em produção. Em outubro estão os campos de tulipas e em dezembro as peônias — duas janelas de duas semanas cada uma, que vale conferir antes de fechar as datas.',
+    fichas: paseos('trevelin-full-day', 'ruta-galesa-trevelin', 'ruta-galesa-con-complejo-hidroelectrico-futaleufu', 'trevelin-full-day-limits-adventure'),
+  },
+  {
+    dia: 'Dia 4',
+    titulo: 'La Trochita de manhã, cavalgada de tarde',
+    texto:
+      'O trem a vapor de bitola estreita que sai de Esquel é de 1945 e continua rodando com as locomotivas originais; a saída curta até Nahuel Pan leva a manhã. À tarde, cavalgada ou bicicleta pelos arredores — a Laguna La Zeta fica dentro da cidade e é também o melhor lugar da região para observar pássaros.',
+    fichas: paseos('cabalgatas-en-esquel', 'alquiler-de-bicicletas', 'bird-watching-half-day'),
+  },
+  {
+    dia: 'Dia 5',
+    titulo: 'Piedra Parada ou o Valle de Cholila',
+    texto:
+      'Dois dias inteiros muito diferentes, e dá para fazer só um. Piedra Parada é uma chaminé vulcânica de 210 metros sobre o cânion La Buitrera, um dos melhores lugares de escalada esportiva da América do Sul mesmo para quem só vai olhar. O Valle de Cholila é a Ruta 40 em direção ao norte, o Museu Leleque e a cabana onde Butch Cassidy e Sundance Kid se esconderam em 1901.',
+    fichas: paseos('piedra-parada', 'piedra-parada-merakisur', 'valle-de-cholila', 'valle-de-cholila-limits-adventure'),
+  },
+  {
+    dia: 'Dia 6',
+    titulo: 'Rio, lago ou céu escuro',
+    texto:
+      'O dia que quase nenhum roteiro brasileiro inclui. Rafting no Río Corcovado, na fronteira com o Chile; o Lago Baggilt em Trevelin; ou o astroturismo em Lago Rosario, onde a ausência total de luz artificial deixa a Via Láctea visível a olho nu. No inverno, este dia e o anterior viram La Hoya: a estação fica a 13 km de Esquel e a neve dura até setembro.',
+    fichas: paseos('rafting-en-corcovado', 'lago-bagillt', 'astroturismo-en-lago-rosario-lodge', 'canopy-tour', 'combo-2-dias-de-esqui-o-snowboard-con-traslado'),
+  },
+  {
+    dia: 'Dia 7',
+    titulo: 'Volta',
+    texto:
+      'Voo de Esquel, que tem menos frequências que a costa: confirme o horário antes de montar o último dia, porque uma saída de manhã cedo come o dia 6 inteiro.',
+    fichas: [],
+  },
+];
+
+const ROTEIRO_10 = [
+  {
+    dia: 'Dias 1 a 4',
+    titulo: 'A costa: Madryn, Valdés, Punta Tombo e o vale galês',
+    texto:
+      'Os quatro primeiros dias do roteiro de sete da costa, sem o dia de reserva: chegada e Ecocentro, Península Valdés inteira, Punta Tombo (ou El Doradillo, conforme o mês) e o vale galês de Trelew, Gaiman e Dolavon.',
+    fichas: paseos('peninsula-valdes', 'punta-tombo', 'valle-inferior'),
+  },
+  {
+    dia: 'Dia 5',
+    titulo: 'A travessia até a cordilheira',
+    texto:
+      'São cerca de 600 km de estepe entre Madryn e Esquel, e é um dia inteiro de estrada — ônibus noturno, carro ou o voo que faz escala em Buenos Aires. Não tente encaixar um passeio neste dia. Na metade do caminho fica o Dique Florentino Ameghino, que é a única parada que vale a pena fazer com calma.',
+    fichas: paseos('dique-florentino-ameghino-lugar-de-ensueno'),
+  },
+  {
+    dia: 'Dias 6 a 9',
+    titulo: 'A cordilheira: Los Alerces, Trevelin e um dia de aventura',
+    texto:
+      'Parque Nacional Los Alerces com a navegação ao alerzal, Trevelin e a Rota Galesa, La Trochita, e um dia para Piedra Parada, Cholila, rafting ou o céu de Lago Rosario. No inverno, dois destes dias viram esqui em La Hoya.',
+    fichas: paseos('parque-nacional-los-alerces-full-day', 'trevelin-full-day', 'piedra-parada', 'cabalgatas-en-esquel'),
+  },
+  {
+    dia: 'Dia 10',
+    titulo: 'Volta de Esquel',
+    texto:
+      'Este é o roteiro de melhor custo-benefício da Patagônia argentina para dez dias: duas paisagens que não se parecem em nada, tudo dentro da mesma província, um só deslocamento longo e nenhum voo doméstico extra se você fechar entrando por uma ponta e saindo pela outra.',
+    fichas: [],
+  },
+];
+
+const ROTEIRO_15 = [
+  {
+    dia: 'Dias 1 a 4',
+    titulo: 'Puerto Madryn e Península Valdés',
+    texto:
+      'Chegada por Trelew ou Madryn, Península Valdés inteira, Punta Tombo ou El Doradillo conforme o mês, e o vale galês. Quatro dias é o mínimo para a costa sem sair correndo.',
+    fichas: paseos('peninsula-valdes', 'punta-tombo', 'doradillo'),
+  },
+  {
+    dia: 'Dia 5',
+    titulo: 'Voo para El Calafate',
+    texto:
+      'São mais de 1.500 km: não existe estrada que valha a pena. A maioria das combinações passa por Buenos Aires, e é por isso que este dia não rende passeio nenhum. Confirme de qual aeroporto porteño sai a conexão: trocar entre Aeroparque e Ezeiza leva cerca de uma hora de carro.',
+    fichas: [],
+  },
+  {
+    dia: 'Dias 6 e 7',
+    titulo: 'O glaciar Perito Moreno',
+    texto:
+      'Um dos poucos glaciares do mundo que não recuou, e o único que se vê de passarelas a poucos metros da frente de gelo, com blocos caindo de 70 metros de altura. Um dia para as passarelas com safári náutico; o outro para o minitrekking sobre o gelo ou para o lado tranquilo do lago. El Calafate é a base e tem voo direto para Ushuaia.',
+    fichas: paseos('glaciar-perito-moreno-con-safari-nautico', 'tour-alternativo-al-glaciar-moreno'),
+  },
+  {
+    dia: 'Dias 8 a 10',
+    titulo: 'El Chaltén e o Fitz Roy',
+    texto:
+      'A 220 km ao norte de El Calafate, cerca de três horas de estrada asfaltada. É a capital argentina do trekking e a parte mais barata deste roteiro: as duas grandes caminhadas de dia inteiro — a Laguna de los Tres, aos pés do Fitz Roy, e a Laguna Torre — saem do próprio povoado, se fazem sem guia e sem pagar entrada. Reserve um dos três dias para o clima: o Fitz Roy fica encoberto mais dias do que aberto.',
+    fichas: [],
+  },
+  {
+    dia: 'Dia 11',
+    titulo: 'Volta a El Calafate e voo para Ushuaia',
+    texto:
+      'Por terra Ushuaia só se alcança atravessando o Chile duas vezes, com duas fronteiras e a balsa do estreito de Magalhães. O voo de El Calafate resolve em pouco mais de uma hora.',
+    fichas: [],
+  },
+  {
+    dia: 'Dias 12 a 14',
+    titulo: 'Ushuaia, o Parque Nacional e o canal Beagle',
+    texto:
+      'Um dia para o Parque Nacional Tierra del Fuego, onde a Ruta 3 termina 3.079 km depois de Buenos Aires, com a opção do Trem do Fim do Mundo. Um dia para o canal Beagle: as ilhas de lobos-marinhos, o farol Les Éclaireurs e, no verão, os pinguins da Isla Martillo em barco pequeno. E um dia para escolher entre a trilha da Laguna Esmeralda, os lagos Escondido e Fagnano pelo Paso Garibaldi, ou a centolla recém-pescada de Puerto Almanza.',
+    fichas: paseos('parque-nacional-tierra-del-fuego', 'parque-nacional-tierra-del-fuego-y-tren-del-fin-del-mundo-opcional', 'avistaje-de-pinguinos-en-barco-pequeno', 'trekking-laguna-esmeralda', 'lagos-escondido-y-fagnano', 'puerto-almanza-ruta-de-la-centolla-y-avistaje-de-pinguinos-en-barco-pequeno'),
+  },
+  {
+    dia: 'Dia 15',
+    titulo: 'Volta de Ushuaia',
+    texto:
+      'Este é o roteiro que a maioria dos brasileiros procura na primeira viagem, e quinze dias é o mínimo honesto para ele: são três voos domésticos e mais de 2.000 km entre o primeiro e o último ponto. Com dez dias, corte uma das três pontas em vez de apertar as três.',
+    fichas: [],
+  },
+];
+
+const ERROS = [
+  {
+    titulo: 'Juntar baleias, glaciares e o fim do mundo em uma semana',
+    texto:
+      'É o erro número um. De Puerto Madryn a Ushuaia há mais de 2.000 km e cada troca de região custa um voo doméstico ou um dia inteiro de estrada. Com sete dias, uma região. Com dez, duas que sejam vizinhas.',
+  },
+  {
+    titulo: 'Escolher as datas antes de saber o que se vê em cada mês',
+    texto:
+      'A Patagônia não tem um melhor mês: tem janelas. Baleias de junho a dezembro, pinguins de setembro a abril, orcas em março e abril, trilhas de altura de novembro a março, neve de junho a setembro. Acertar o mês é a diferença entre ver o que você veio ver e olhar um golfo vazio.',
+  },
+  {
+    titulo: 'Marcar passeio em todos os dias',
+    texto:
+      'O vento cancela navegações com pouca antecedência, e na cordilheira a chuva fecha trilhas. Um dia livre por semana de viagem não é desperdício: é o seguro do passeio principal.',
+  },
+  {
+    titulo: 'Não conferir de qual aeroporto de Buenos Aires sai a conexão',
+    texto:
+      'Os voos domésticos do sul saem tanto de Aeroparque quanto de Ezeiza. Trocar entre os dois leva cerca de uma hora de carro, e mais em hora de pico — conexões curtas entre aeroportos diferentes se perdem.',
+  },
+  {
+    titulo: 'Alugar carro para a costa de Chubut',
+    texto:
+      'Dentro da Península Valdés e no caminho de Punta Tombo há trechos longos de estrada de terra sem combustível nem sinal de celular, e os passeios já incluem transporte e guia. O carro compensa na cordilheira e em El Chaltén, não na costa.',
+  },
+  {
+    titulo: 'Deixar o passeio mais importante para o último dia',
+    texto:
+      'Se Península Valdés ou o Perito Moreno caírem no último dia e o tempo virar, não há remarcação possível. O principal vai no começo, sempre.',
+  },
+];
+
+const alternos = null; // Todavía no hay par en español: ver nota de arriba.
+const url = 'https://patagoniaexperiencias.com/pt-br/roteiro-patagonia-argentina/';
+
+const faq = [
+  {
+    p: 'Quantos dias são necessários para um roteiro na Patagônia argentina?',
+    r: 'Para uma região só, de cinco a sete dias. Para duas regiões vizinhas — a costa e a cordilheira de Chubut, por exemplo — dez dias. Para o roteiro clássico de Puerto Madryn, El Calafate com El Chaltén e Ushuaia, no mínimo quinze: são três voos domésticos e mais de 2.000 km entre a primeira e a última parada. Com menos tempo do que isso, corte uma ponta em vez de apertar as três.',
+  },
+  {
+    p: 'Qual é o melhor roteiro de 7 dias na Patagônia argentina?',
+    r: 'Com uma semana vale escolher um bloco só. A costa de Chubut é o roteiro de fauna: Península Valdés, Punta Tombo, El Doradillo e o vale galês de Trelew e Gaiman, tudo a menos de 200 km da base, em Puerto Madryn. A cordilheira é o roteiro de floresta e lago: Parque Nacional Los Alerces, Trevelin, La Trochita e Piedra Parada, com base em Esquel. Os dois têm aeroporto próprio e nenhum deslocamento longo pelo meio.',
+  },
+  {
+    p: 'Dá para ver o Perito Moreno e as baleias na mesma viagem?',
+    r: 'Dá, mas exige duas coisas: no mínimo dez dias e o mês certo. As baleias estão em Puerto Madryn de junho a dezembro e o Perito Moreno se visita o ano inteiro, então a sobreposição existe de junho a dezembro — com a ressalva de que em pleno inverno os dias são curtos no sul. Entre os dois pontos há mais de 1.500 km e um voo doméstico que quase sempre passa por Buenos Aires.',
+  },
+  {
+    p: 'Qual é o roteiro mais barato da Patagônia argentina?',
+    r: 'A costa e a cordilheira de Chubut, juntas ou separadas. São os destinos mais acessíveis da Patagônia, ficam na mesma província e não exigem voo doméstico extra se você entrar por uma ponta e sair pela outra. El Calafate e Ushuaia são os destinos mais caros, e cada um deles soma um voo. Viajar em março, abril ou setembro reduz bastante hospedagem e passagens em relação a janeiro.',
+  },
+  {
+    p: 'Em que ordem fazer o roteiro clássico: Ushuaia primeiro ou por último?',
+    r: 'A ordem mais usada é de norte para sul — Puerto Madryn, El Calafate com El Chaltén e Ushuaia por último — porque El Calafate tem voo direto para Ushuaia e isso elimina uma volta a Buenos Aires. O inverso funciona igual. O que não funciona é intercalar: cada ida e volta ao norte custa um dia de viagem.',
+  },
+  {
+    p: 'Preciso de carro alugado para seguir estes roteiros?',
+    r: 'Na costa de Chubut, não: os passeios à Península Valdés, a Punta Tombo e a Punta Loma já incluem transporte e guia, e dentro das reservas há estrada de terra sem combustível nem sinal de celular. Na cordilheira de Chubut o carro rende, porque os lagos e as portarias do Parque Nacional Los Alerces ficam espalhados. Em El Chaltén não precisa: as trilhas saem do povoado a pé.',
+  },
+  {
+    p: 'Quantos dias ficar em Puerto Madryn e na Península Valdés?',
+    r: 'Três dias é o mínimo e quatro é o confortável: um dia inteiro para a Península Valdés, um para Punta Tombo ou El Doradillo conforme o mês, um para o vale galês de Trelew, Gaiman e Dolavon, e um de reserva para o caso de o vento cancelar a navegação. Com dois dias você vê Valdés e mais nada.',
+  },
+  {
+    p: 'Vale a pena incluir Bariloche no roteiro da Patagônia argentina?',
+    r: 'Vale se você tiver vinte dias ou mais, ou se Bariloche for a porta de entrada em vez de Buenos Aires. De Bariloche a Esquel são cerca de 300 km pela Ruta 40, pela Comarca Andina e El Bolsón, e esse trecho é um roteiro em si. Em uma viagem de dez ou quinze dias, somar Bariloche costuma custar justamente o dia que faltava no destino principal.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Roteiro da Patagônia argentina dia a dia: 7, 10 e 15 dias',
+    description:
+      'Roteiros dia a dia pela Patagônia argentina: uma semana na costa de Chubut ou na cordilheira, dez dias com as duas, e quinze dias no clássico de Puerto Madryn, El Calafate, El Chaltén e Ushuaia.',
+    inLanguage: 'pt-BR',
+    mainEntityOfPage: url,
+    author: { '@type': 'Organization', name: 'Patagonia Experiencias' },
+    publisher: { '@type': 'Organization', name: 'Patagonia Experiencias', url: 'https://patagoniaexperiencias.com' },
+    about: { '@type': 'TouristDestination', name: 'Patagônia argentina' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'pt-BR',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Patagônia argentina', item: 'https://patagoniaexperiencias.com/pt-br/' },
+      { '@type': 'ListItem', position: 2, name: 'O que fazer na Patagônia argentina', item: 'https://patagoniaexperiencias.com/pt-br/o-que-fazer-na-patagonia-argentina/' },
+      { '@type': 'ListItem', position: 3, name: 'Roteiro da Patagônia argentina', item: url },
+    ],
+  },
+];
+
+const BLOCOS = [
+  {
+    id: 'sete-costa',
+    etiqueta: '7 dias · Opção A',
+    titulo: 'Uma semana na costa de Chubut',
+    resumo:
+      'O roteiro de fauna, e o mais fácil de operar: tudo a menos de 200 km da base em Puerto Madryn, com aeroporto em Trelew e em Madryn e nenhum deslocamento longo pelo meio.',
+    dias: ROTEIRO_7_COSTA,
+    guia: { href: '/pt-br/o-que-fazer-em-puerto-madryn/', texto: 'Guia completo de Puerto Madryn e Península Valdés' },
+  },
+  {
+    id: 'sete-cordilheira',
+    etiqueta: '7 dias · Opção B',
+    titulo: 'Uma semana na cordilheira de Chubut',
+    resumo:
+      'Floresta andina, lagos de água transparente e alerces de dois mil anos, com base em Esquel. É a Patagônia que quase nenhum roteiro brasileiro inclui, e a mais barata da cordilheira.',
+    dias: ROTEIRO_7_CORDILHEIRA,
+    guia: { href: '/pt-br/o-que-fazer-em-esquel-e-trevelin/', texto: 'Guia completo de Esquel, Trevelin e Los Alerces' },
+  },
+  {
+    id: 'dez',
+    etiqueta: '10 dias',
+    titulo: 'Costa e cordilheira de Chubut',
+    resumo:
+      'As duas opções de sete dias em uma viagem, com um dia de travessia pelo meio. Duas paisagens que não se parecem em nada, dentro da mesma província e sem voo doméstico extra.',
+    dias: ROTEIRO_10,
+    guia: { href: '/pt-br/o-que-fazer-em-trelew-e-gaiman/', texto: 'Guia do vale galês: Trelew, Gaiman e Dolavon' },
+  },
+  {
+    id: 'quinze',
+    etiqueta: '15 dias',
+    titulo: 'O clássico de três pontas',
+    resumo:
+      'Puerto Madryn, El Calafate com El Chaltén e Ushuaia: o roteiro que a maioria procura na primeira viagem. Três voos domésticos e mais de 2.000 km entre a primeira e a última parada.',
+    dias: ROTEIRO_15,
+    guia: { href: '/pt-br/o-que-fazer-em-ushuaia/', texto: 'Guia completo de Ushuaia e da Terra do Fogo' },
+  },
+];
+---
+<BaseLayout
+  titulo="Roteiro da Patagônia argentina dia a dia: 7, 10 e 15 dias"
+  descripcion="Roteiros dia a dia pela Patagônia argentina: 7 dias na costa ou na cordilheira de Chubut, 10 com as duas e 15 no clássico Madryn, Calafate e Ushuaia."
+  idioma="pt"
+  alternos={alternos}
+  schema={schema}
+>
+  <main>
+    <section class="bg-brand-oxford text-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <p class="text-brand-fuchsia text-xs font-black uppercase tracking-[0.3em] mb-4"><i class="fa-solid fa-route mr-2"></i>Argentina · Patagônia</p>
+        <h1 class="font-sans font-extrabold text-3xl sm:text-5xl leading-tight">Roteiro da Patagônia argentina, dia a dia</h1>
+        <p class="text-white/75 text-lg max-w-3xl mt-5">Quatro roteiros fechados, com o que fazer em cada dia e por que naquela ordem: uma semana na costa de Chubut, uma semana na cordilheira, dez dias com as duas e quinze dias no clássico de Madryn, Perito Moreno, El Chaltén e Ushuaia.</p>
+        <div class="flex flex-wrap gap-3 mt-7">
+          {BLOCOS.map((b) => (
+            <a href={`#${b.id}`} class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white font-bold text-xs uppercase tracking-widest px-5 py-3 rounded-full hover:bg-white/20 transition-all"><i class="fa-solid fa-calendar-day"></i> {b.etiqueta}</a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <h2 class="font-sans font-extrabold text-2xl sm:text-3xl text-brand-oxford mb-5">As três regras que decidem o roteiro</h2>
+      <div class="space-y-4 text-slate-700 leading-relaxed">
+        <p><strong>Uma: conte um dia inteiro perdido em cada troca de região.</strong> A Patagônia argentina ocupa quase um milhão de quilômetros quadrados e não tem nada parecido com uma estrada rápida. De Puerto Madryn a Esquel são 600 km de estepe; de Madryn a El Calafate, mais de 1.500 e um voo que costuma passar por Buenos Aires. A regra prática é não montar mais de uma troca de região por semana de viagem.</p>
+        <p><strong>Duas: o mês escolhe o roteiro, não o contrário.</strong> Baleias em Puerto Madryn de junho a dezembro, pinguins em Punta Tombo de setembro a abril, orcas em Punta Norte em março e abril, trilhas de altura em El Chaltén de novembro a março e neve em La Hoya de junho a setembro. Antes de fechar as datas, confira mês por mês no <a href="/pt-br/melhor-epoca-fauna-patagonia/" class="text-brand-fuchsia font-semibold hover:underline">calendário da fauna</a>.</p>
+        <p><strong>Três: o passeio principal vai no começo e um dia fica livre.</strong> O vento da costa cancela navegações com pouca antecedência e na cordilheira a chuva fecha trilhas. Se a Península Valdés ou o Perito Moreno caírem no último dia e o tempo virar, não existe remarcação.</p>
+      </div>
+      <p class="text-slate-600 mt-6">Se você ainda não escolheu a região, comece pelo guia de <a href="/pt-br/o-que-fazer-na-patagonia-argentina/" class="text-brand-fuchsia font-semibold hover:underline">o que fazer na Patagônia argentina</a>, que compara as regiões uma por uma. Se já escolheu, os roteiros abaixo estão prontos.</p>
+    </section>
+
+    {BLOCOS.map((b) => (
+      <section id={b.id} class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <div class="flex flex-wrap items-center gap-3 mb-2">
+          <p class="text-brand-fuchsia text-[11px] font-bold uppercase tracking-widest">{b.etiqueta}</p>
+        </div>
+        <h2 class="font-sans font-extrabold text-2xl sm:text-3xl text-brand-oxford mb-3">{b.titulo}</h2>
+        <p class="text-slate-600 mb-7 max-w-3xl">{b.resumo}</p>
+        <div class="space-y-5">
+          {b.dias.map((d) => (
+            <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+              <p class="text-brand-fuchsia text-[11px] font-bold uppercase tracking-widest mb-2">{d.dia}</p>
+              <h3 class="font-sans font-extrabold text-xl text-brand-oxford mb-3">{d.titulo}</h3>
+              <p class="text-slate-600 leading-relaxed">{d.texto}</p>
+              {d.fichas.length > 0 && (
+                <div class="mt-5 pt-5 border-t border-slate-100">
+                  <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2">Passeios deste dia</p>
+                  <ul class="space-y-1.5">
+                    {d.fichas.map((p) => (
+                      <li>
+                        <a href={`/pt-br/experiencias/${p.slug}/`} class="text-brand-fuchsia font-semibold text-sm hover:underline inline-flex items-start gap-2">
+                          <i class="fa-solid fa-arrow-right text-[10px] mt-1.5"></i><span>{p.titulo}{p.duracion ? ` · ${p.duracion}` : ''}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+        {b.guia && (
+          <p class="mt-6">
+            <a href={b.guia.href} class="text-brand-fuchsia font-bold text-sm hover:underline inline-flex items-center gap-2"><i class="fa-solid fa-book-open text-[11px]"></i>{b.guia.texto}</a>
+          </p>
+        )}
+      </section>
+    ))}
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <h2 class="font-sans font-extrabold text-2xl sm:text-3xl text-brand-oxford mb-5">E se você tiver 20 dias ou mais</h2>
+      <div class="space-y-4 text-slate-700 leading-relaxed">
+        <p>Ao clássico de três pontas se somam Esquel, Trevelin e o Parque Nacional Los Alerces — que é o único jeito de ver a cordilheira de Chubut sem tirá-la de uma viagem curta — e, se a entrada for por Bariloche, a Comarca Andina e El Bolsón pela Ruta 40. Com vinte dias também começam a fazer sentido as travessias de lago para o Chile e o cruzamento por terra de El Calafate para Puerto Natales e Torres del Paine, que leva cerca de cinco horas.</p>
+        <p>Duas advertências para quem monta uma viagem longa: Argentina e Chile não deixam passar alimentos frescos na fronteira, e cada travessia soma meio dia ao roteiro. E quanto mais pontas, mais voos domésticos — vale conferir quais trechos têm voo direto antes de fixar a ordem das cidades.</p>
+      </div>
+    </section>
+
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <h2 class="font-sans font-extrabold text-2xl sm:text-3xl text-brand-oxford mb-2">Os seis erros que arruínam um roteiro</h2>
+      <p class="text-slate-600 mb-7 max-w-3xl">Todos eles são de planejamento, não de viagem: se aparecem, já é tarde.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {ERROS.map((e) => (
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <h3 class="font-sans font-bold text-lg text-brand-oxford mb-2">{e.titulo}</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">{e.texto}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <h2 class="font-sans font-extrabold text-2xl sm:text-3xl text-brand-oxford mb-5">Os voos e as distâncias de cada roteiro</h2>
+      <div class="space-y-4 text-slate-700 leading-relaxed">
+        <p>Do Brasil a conexão habitual é por <strong>Buenos Aires</strong>, e de lá sai o voo doméstico: <strong>Trelew (REL)</strong> ou <strong>Puerto Madryn (PMY)</strong> para a costa de Chubut, <strong>Esquel (EQS)</strong> para a cordilheira, <strong>El Calafate (FTE)</strong> para os glaciares e <strong>Ushuaia (USH)</strong> para a Terra do Fogo. Esquel tem menos frequências que os outros três: confirme o horário antes de fechar o último dia do roteiro.</p>
+        <p>As distâncias que importam: <strong>Trelew a Puerto Madryn, 65 km</strong>; <strong>Madryn a Punta Tombo, 180 km</strong>; <strong>Madryn a Esquel, cerca de 600 km</strong>; <strong>El Calafate a El Chaltén, 220 km</strong> de asfalto; e <strong>El Calafate a Ushuaia</strong>, que por terra exige atravessar o Chile duas vezes e por isso se faz de avião.</p>
+        <p>Sobre carro alugado, a regra muda por região: na costa de Chubut os passeios já vêm com transporte e guia e é o jeito recomendado, porque dentro das reservas há estrada de terra sem combustível nem sinal; na cordilheira o carro rende, pelos lagos e pelas portarias do parque; e em El Chaltén não precisa, porque as trilhas saem do povoado a pé.</p>
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 pb-12">
+      <h2 class="font-sans font-extrabold text-2xl text-brand-oxford mb-4">Perguntas frequentes</h2>
+      <div class="space-y-3">
+        {faq.map((f) => (
+          <details class="bg-white border border-slate-200 rounded-2xl p-5">
+            <summary class="font-sans font-bold text-brand-oxford cursor-pointer">{f.p}</summary>
+            <p class="mt-3 text-slate-600 leading-relaxed">{f.r}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 pb-16 text-center">
+      <a href="/pt-br/experiencias/" class="inline-flex items-center gap-2 bg-brand-fuchsia text-white font-bold text-sm uppercase tracking-widest px-7 py-3.5 rounded-full shadow-lg shadow-brand-fuchsia/30 hover:bg-brand-fuchsiaDark transition-all"><i class="fa-solid fa-compass"></i> Ver todos os passeios</a>
+      <p class="text-slate-500 text-sm mt-5">Para fechar as datas, veja a <a href="/pt-br/melhor-epoca-fauna-patagonia/" class="text-brand-fuchsia font-semibold hover:underline">melhor época para ver baleias, pinguins e orcas</a>. Para escolher onde comer no caminho, <a href="/pt-br/o-que-comer-na-patagonia/" class="text-brand-fuchsia font-semibold hover:underline">o que comer na Patagônia</a>. E se o destino for El Calafate, o <a href="/pt-br/o-que-fazer-em-el-calafate/" class="text-brand-fuchsia font-semibold hover:underline">guia dos glaciares</a>.</p>
+    </section>
+  </main>
+</BaseLayout>

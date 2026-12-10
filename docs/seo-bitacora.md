@@ -1372,20 +1372,21 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     reintentos en tres días con el mismo error ya son evidencia suficiente.
     Yandex aceptó las tres tandas del día (200 OK).
 
-11b. **El roteiro no tiene par en español todavía.** La página publicada el
-    04/12 (`/pt-br/roteiro-patagonia-argentina/`) **no declara `hreflang`**, y
-    eso es a propósito: el layout sólo lo emite cuando existen las dos
-    lenguas, y declarar un par que no existe es peor que no declarar nada. Es
-    la única de las nueve informativas en portugués sin par. **El par sería
-    `/itinerario-patagonia/` en Astro** (no en `public/`: el molde del
-    pendiente 5 dice que la versión nueva va en Astro para no duplicar HTML de
-    200 KB), con los mismos cuatro roteiros escritos para el lector argentino,
-    que es otro lector: ya sabe las distancias, no necesita que le expliquen
-    los aeropuertos de Buenos Aires y busca "itinerario Patagonia 7 días" con
-    mucho menos volumen que el brasileño. **Prioridad media-baja:** la página
-    pt funciona perfecta sin el par, y el valor del par es para el mercado
-    español, que es el que ya está mejor cubierto. Trabajo estimado: una
-    corrida.
+11b. **El roteiro no tiene par en español. — CERRADO el 10/12/2026.** Se
+    publicó `/itinerario-patagonia/` en Astro y el `hreflang` es-AR / pt-BR /
+    x-default quedó recíproco en los dos lados, verificado en producción. Con
+    eso **las nueve informativas en portugués tienen par** y no queda ninguna
+    sin `hreflang`. El detalle está en "Hecho" y en el "Registro" del 10/12.
+    **Lo que dejó escrito como molde, y vale para el próximo par:** la página
+    en español **no se traduce de la portuguesa**, se escribe para el lector
+    argentino, que es otro lector —ya sabe las distancias, baja en auto por la
+    Ruta 3, viaja en fines de semana largos y en vacaciones de invierno, y
+    tiene tarifa de residente en los parques nacionales—. De ahí salieron las
+    tres secciones que la portuguesa no tiene (itinerario de 4 días, el bloque
+    de auto / micro / avión, y la variante de invierno), y por eso la española
+    tiene cinco itinerarios y la portuguesa cuatro. Un par de `hreflang` no
+    obliga a un calco: obliga a que las dos páginas respondan la misma
+    pregunta en su idioma.
 
 12. **Seis guías con la description corta.** El recorte nuevo cierra en fin de
     oración, y en 6 de las 60 guías la primera oración del cuerpo es muy corta
@@ -1527,6 +1528,22 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     que marque hay que contrastarlo con un `curl` antes de tocarlo. El script
     son 20 líneas y no quedó en el repo.
 
+13b. **MANTENIMIENTO NUEVO — números del catálogo escritos a mano en páginas
+    de `public/` que envejecen solos.** Encontrado el 10/12 al tocar
+    `/que-hacer-patagonia/`: el botón del final decía "VER LAS **121**
+    EXPERIENCIAS DEL CATÁLOGO" y el catálogo publica hoy 132. Se arregló en la
+    misma corrida **sacando el número** en vez de actualizarlo, que es el
+    arreglo que no hay que repetir nunca más. **Lo que queda por revisar, sin
+    urgencia:** el "85 actividades en 93 destinos" que aparece en cinco
+    páginas (`patagonia-experiencias.html`, `calendario-fauna`,
+    `que-comer-patagonia` y dos veces en `que-hacer-patagonia`) **no es el
+    catálogo sino el índice de actividades escrito a mano de esa página**, así
+    que hoy es correcto; lo mismo las seis cuentas por provincia y el "Las 19
+    excursiones con prestador habilitado". Si alguna corrida suma actividades
+    a ese índice, hay que tocar los cinco lugares. **Regla para adelante: un
+    número del catálogo escrito a mano en `public/` es un error que todavía no
+    se nota.** Valor bajo, costo casi cero.
+
 14. **MANTENIMIENTO — `gastronomia-es.json` es una copia, no la fuente.** La
     guía gastronómica en portugués (11/11) lee los 34 platos, productos y
     experiencias de `src/data/gastronomia-es.json`, que es la copia exacta del
@@ -1640,6 +1657,32 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **10/12/2026** — **El roteiro portugués dejó de ser la única informativa sin
+  par: se publicó `/itinerario-patagonia/`.** Un commit, una página nueva y
+  tres archivos tocados. La página abre **cinco itinerarios día por día** —4
+  días de fin de semana largo en la costa de Chubut, 7 en la costa, 7 en la
+  cordillera, 10 con las dos y 15 en el clásico Madryn / Perito Moreno / El
+  Chaltén / Ushuaia—, con **26 bloques de día** desarrollados uno por uno, los
+  seis errores de planificación, el bloque de **auto / micro / avión** con los
+  kilómetros reales desde Buenos Aires, la **variante de vacaciones de
+  invierno** y **8 preguntas frecuentes** con las consultas largas del
+  argentino ("cuántos días hacen falta", "qué itinerario para un finde largo",
+  "se puede hacer la Patagonia en auto desde Buenos Aires", "qué itinerario
+  sirve para las vacaciones de invierno"). Datos estructurados: `Article` +
+  `FAQPage` + `BreadcrumbList` de tres niveles. **Enlaza 54 fichas en
+  español**, todas por slug publicado, así que una ficha despublicada en el
+  admin desaparece del enlace y no deja un 404 adentro. **`hreflang` es-AR /
+  pt-BR / x-default recíproco** con `/pt-br/roteiro-patagonia-argentina/`,
+  verificado en los dos lados en producción. Enlazada desde el **pie en
+  español de `BaseLayout`** (todas las páginas Astro en español: fichas,
+  listado, revista y guías de destino) y desde un **bloque estático nuevo en
+  `/que-hacer-patagonia/`**. Verificado en producción: **200**, los **78
+  enlaces internos de la página responden 200**, un solo `h1`, 10 `h2`, 35
+  `h3`, las cinco anclas del índice resuelven, cero errores de consola y cero
+  desborde horizontal a 390 px. El sitemap pasó de **327 a 328 URLs**.
+  IndexNow: Yandex 202 y 200 OK en las tres URLs, **Bing 403 por
+  decimosexta vez** (pendiente 11).
 
 - **04/12/2026** — **`/pt-br/` estrenó su primera página de tema: el roteiro
   día por día.** Un commit, una página nueva y tres archivos tocados para
@@ -5453,3 +5496,113 @@ que viene**, si Marcelo no contestó todavía, es el par en español del roteiro
 (11b), que es trabajo de una corrida y deja las nueve informativas emparejadas;
 y si se quiere seguir por el lado de Brasil, la siguiente de tema por volumen
 es una de sub-destino —Puerto Pirámides o El Chaltén propio—, no la de costos.
+
+### Corrida del 10/12/2026 — el par en español del roteiro, y las nueve informativas pt quedan emparejadas
+
+**Antes que nada, un dato de la tarea en sí: entre el 04/12 y el 10/12 no
+corrió ninguna madrugada.** El último commit anterior a esta corrida es el de
+la bitácora del 04/12, así que se perdieron cinco noches. No rompió nada —el
+sitio y el admin siguieron igual— pero conviene que Marcelo mire si la tarea
+automática quedó pausada, porque la cola de pendientes se mueve sola sólo si
+la tarea corre.
+
+**Mantenimiento primero, como siempre.** `node scripts/barrido-mantenimiento.mjs`
+dio **132 tours publicables y 132 meta descriptions escritas**, cero fichas
+nuevas del admin, cero `slugPt` duplicados o faltantes, cero títulos que la
+tabla `ACENTOS` cambiaría y **cero URLs de ficha que desaparecerían en el
+próximo deploy**. Siguen los tres de siempre sin consecuencia (el `-2` de la
+ruta galesa con peonías, el `cabalgatas-familiares-esquel` y los tres nombres
+de prestador sucios en el admin). **El admin no publica nada desde el 28/11**,
+así que los pendientes 13 y 15 quedan al día. El cruce de portugués cuenta
+**37 fichas sin pt** y ninguna es de valor alto sin que antes Marcelo decida
+los solapamientos de All Patagonia.
+
+**Qué se hizo: el pendiente 11b, que era exactamente lo que recomendaba la
+corrida del 04/12.** Se publicó **`/itinerario-patagonia/`**, el par en
+español del roteiro. Con eso el `hreflang` es-AR / pt-BR / x-default quedó
+recíproco en los dos lados y **las nueve informativas en portugués tienen
+par**: no queda ninguna declarando a medias ni ninguna autocanónica por falta
+de hermana.
+
+**Por qué no es una traducción, que es la decisión de fondo de esta corrida.**
+Un par de `hreflang` no pide un calco: pide que las dos páginas respondan la
+misma pregunta, cada una en su idioma y para su lector. Y el lector es otro.
+El brasileño del roteiro llega sin saber dónde queda Madryn, necesita que le
+expliquen que Buenos Aires tiene dos aeropuertos y arma el viaje de quince
+días una vez en la vida. El argentino ya sabe las distancias, muchas veces
+baja en su propio auto por la Ruta 3, viaja en **fines de semana largos** y en
+**vacaciones de invierno**, y tiene **tarifa de residente** en los parques
+nacionales. De ahí salieron las tres secciones que la española tiene y la
+portuguesa no: el **itinerario de 4 días** para un finde largo —que es la
+consulta más argentina de todas y que la portuguesa ni plantea, porque el
+brasileño no cruza el continente por cuatro días—, el bloque de **auto /
+micro / avión** con los kilómetros reales desde Buenos Aires (1.350 a Madryn
+por la Ruta 3, 1.950 a Esquel sumando la Ruta 25, más de 2.700 a El Calafate)
+y la **variante de vacaciones de invierno** con La Hoya y Los Alerces nevado.
+Por eso la española tiene cinco itinerarios y la portuguesa cuatro, y por eso
+no hay un párrafo traducido entre las dos.
+
+**Canibalización, que era el riesgo real.** El 04/12 el roteiro tuvo que
+resolverlo contra la página de país, que ya tenía una sección `#roteiros`.
+Acá el riesgo era con `/que-hacer-patagonia/`, el índice en español. Se
+verificó leyéndolo, no se supuso: **ese índice no tiene ninguna sección de
+itinerarios** —es actividades por categoría y por provincia— así que las dos
+intenciones están limpias: él responde "qué actividades hay" y la nueva "en
+qué orden y en cuántos días". Se enlazan, no compiten, y el `BreadcrumbList`
+de la nueva declara al índice como nivel 2.
+
+**Enlazado interno.** La nueva recibe enlace del **pie en español de
+`BaseLayout`** —o sea todas las páginas Astro en español: las 133 fichas, el
+listado, la revista y las dos guías de destino— y de un **bloque estático
+nuevo al final de `/que-hacer-patagonia/`**, escrito en el HTML y no pintado
+por JavaScript, que es la lección del pendiente 9b. Y reparte hacia abajo:
+**54 fichas en español**, el calendario de fauna, la gastronómica, las cuatro
+guías de destino, `/cuotas` y el listado de experiencias. Los 78 enlaces
+internos de la página responden 200, uno por uno.
+
+**Un arreglo chico que salió al paso.** El botón del final de
+`/que-hacer-patagonia/` decía "VER LAS **121** EXPERIENCIAS DEL CATÁLOGO" y
+el catálogo publica 132. Se sacó el número en vez de actualizarlo, que es el
+arreglo que no vuelve a envejecer. Quedó anotado como pendiente **13b** con
+el repaso de los otros números escritos a mano, que hoy son correctos.
+
+**Qué se mide como resultado esperado.** Dos cosas distintas y conviene no
+mezclarlas. *(a)* Impresiones nuevas en Search Console para consultas de
+planificación en español —"itinerario Patagonia 7 días", "cuántos días para
+Península Valdés", "Patagonia en auto desde Buenos Aires", "finde largo en
+Puerto Madryn", "Patagonia en vacaciones de invierno"—, que hoy el sitio no
+tiene porque no había página que las respondiera; el molde dice de tres a
+seis semanas, así que **conviene mirarlo alrededor del 20/01/2027**. *(b)* Un
+efecto más chico y más rápido sobre el **roteiro portugués**: desde hoy
+declara `hreflang` y Google deja de tratarlo como página suelta, lo que suele
+mejorar cómo se reparte entre las dos versiones el tráfico de un brasileño
+que busca en español o de un argentino que cae en la pt. Lo que **no** hay
+que esperar es movimiento en las fichas de venta: esta página es de arriba
+del embudo.
+
+**Verificado antes de pushear y después del deploy.** Antes:
+`DATOS_LOCALES=1 npx astro build` compila, la página se genera, el JSON-LD
+parsea (`Article`, `FAQPage`, `BreadcrumbList`), el título queda en 72
+caracteres y la meta description en 152. Render con Chromium a 1280 y 390 px:
+**un solo `h1`**, 10 `h2`, 35 `h3`, las **cinco anclas** del índice resuelven,
+**cero errores de consola** y **cero desborde horizontal** en celular.
+Después del deploy: la URL responde **200**, los **78 enlaces internos
+responden 200**, el `hreflang` es recíproco leído desde las dos páginas en
+producción, los enlaces entrantes se confirmaron uno por uno —desde
+`/que-hacer-patagonia/`, `/que-hacer-en-ushuaia/`, `/experiencias/`,
+`/guias/` y una ficha cualquiera— y el sitemap pasó de 327 a **328 URLs**.
+IndexNow para las tres URLs tocadas: **Yandex 202 y 200 OK, Bing 403 por
+decimosexta vez** (pendiente 11, a la espera del token XML de Marcelo).
+
+**Qué quedó pendiente.** Arriba de la cola siguen las mismas dos decisiones
+que no son mías: **Caviahue–Copahue (3b)** y los **tres solapamientos de All
+Patagonia** del 28/11, más las dos cosas chicas del 03/12 que están en "Para
+Marcelo". **La recomendación para la corrida que viene**, si Marcelo no
+contestó: seguir por profundidad del lado de Brasil con una informativa pt de
+sub-destino —**Puerto Pirámides o El Chaltén propio**, que son las dos de más
+volumen que no tienen página—, y no la de costos, que obliga a números que
+envejecen solos. La otra opción, del lado español, es que
+`/itinerario-patagonia/` abrió un formato nuevo que el español no tenía: una
+segunda página de tema en español —"cuándo ir a la Patagonia" mes por mes—
+podría colgar del mismo hub, pero conviene esperar a ver si la de itinerarios
+levanta antes de abrir otra.

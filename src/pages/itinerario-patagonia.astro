@@ -1,0 +1,539 @@
+---
+// ─────────────────────────────────────────────────────────────
+// ITINERARIO DÍA POR DÍA EN ESPAÑOL — "ITINERARIO POR LA PATAGONIA"
+//
+// Pendiente 11b de la bitácora, abierto el 04/12 al publicar
+// /pt-br/roteiro-patagonia-argentina/: esa página quedó siendo la única de
+// las nueve informativas en portugués SIN par en español, y por eso sin
+// hreflang (el layout sólo lo emite cuando existen las dos lenguas).
+//
+// Esta página cierra las dos cosas: es la entrada en español a la búsqueda
+// de planificación y es el `alternos` del roteiro, que se actualiza en la
+// misma corrida.
+//
+// NO es una traducción de la portuguesa, y la diferencia no es de estilo
+// sino de lector. El brasileño llega sin saber las distancias, necesita que
+// le expliquen que hay dos aeropuertos en Buenos Aires y arma viajes de
+// quince días una vez en la vida. El argentino ya sabe dónde queda Madryn,
+// muchas veces baja en su propio auto por la Ruta 3, viaja en fines de
+// semana largos y en vacaciones de invierno, y tiene tarifa de residente en
+// los parques nacionales. De ahí salen las tres cosas que esta página tiene
+// y la portuguesa no: el itinerario de 4 días para un finde largo, el
+// bloque de auto / micro / avión con los kilómetros reales desde Buenos
+// Aires, y la variante de invierno de la cordillera.
+//
+// La capa de búsqueda que ataca: "itinerario Patagonia 7 días", "cuántos
+// días para Península Valdés", "qué hacer en la Patagonia en una semana",
+// "Patagonia en auto", "finde largo en Puerto Madryn", "itinerario Chubut",
+// "Patagonia en vacaciones de invierno", "cuántos días en El Calafate".
+//
+// Canibalización: /que-hacer-patagonia/ (en public/) es el índice de
+// actividades por categoría y provincia y NO tiene sección de itinerarios,
+// así que no hay solapamiento de intención: ésa responde "qué actividades
+// existen" y ésta "en qué orden y en cuántos días". Se enlazan entre sí.
+//
+// Los paseos se enlazan por slug publicado: si una ficha se despublica en
+// el admin, desaparece el enlace y no queda un 404 adentro de la página.
+//
+// No toca precios, ni el botón de reserva, ni el checkout. No hay un solo
+// número de plata en toda la página, a propósito: los montos envejecen
+// solos y nadie los mantiene.
+// ─────────────────────────────────────────────────────────────
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { obtenerExperiencias } from '../lib/contenido.js';
+import { conSlugsUnicos } from '../lib/slugs.js';
+import { conTitulosLegibles } from '../lib/titulos.js';
+
+const todas = conTitulosLegibles(conSlugsUnicos(await obtenerExperiencias()));
+const porSlug = new Map(todas.map((e) => [e.slug, e]));
+const paseos = (...slugs) => slugs.map((s) => porSlug.get(s)).filter(Boolean);
+
+const ITIN_4 = [
+  {
+    dia: 'Día 1',
+    titulo: 'Llegada a Trelew o Puerto Madryn, y la tarde en la costanera',
+    texto:
+      'El vuelo de cabotaje baja en Trelew (REL) o en Madryn (PMY) y entre las dos ciudades hay 65 km de asfalto, unos 50 minutos. Si bajás en Trelew y el finde arranca al mediodía, el Museo Egidio Feruglio queda a diez minutos del aeropuerto y se hace en dos horas. En Madryn, la tarde alcanza para la costanera entera y el Ecocentro, que explica el golfo antes de que lo navegues.',
+    fichas: paseos('abelino-puerto-madryn'),
+  },
+  {
+    dia: 'Día 2',
+    titulo: 'Península Valdés, día completo',
+    texto:
+      'El paseo que no se negocia, y va el primer día entero porque si el viento lo cancela todavía te queda el domingo para recuperarlo. Son unos 400 km de circuito adentro del área protegida: Puerto Pirámides, Punta Delgada, Caleta Valdés y Punta Norte. Elefantes y lobos marinos todo el año, ballena franca de junio a diciembre y orcas en la rompiente de Punta Norte en marzo y abril. Salí con transporte y guía: adentro hay tramos largos de ripio sin nafta ni señal.',
+    fichas: paseos('peninsula-valdes', 'peninsula-valdes-sussanich-turismo', 'solo-ballenas-tour-y-traslados-a-peninsula-valdes'),
+  },
+  {
+    dia: 'Día 3',
+    titulo: 'Punta Tombo o El Doradillo, según el mes',
+    texto:
+      'Las dos opciones son excluyentes por calendario y no por gusto. Los pingüinos de Punta Tombo están en tierra de septiembre a abril y la colonia queda 180 km al sur de Madryn. De junio a diciembre, en cambio, la mañana es El Doradillo: las ballenas pasan a pocos metros de la orilla y se ven desde la playa, sin barco y sin reservar nada. En mayo y agosto no hay ni una cosa ni la otra: ese día va al valle.',
+    fichas: paseos('punta-tombo', 'pinguinera-punta-tombo', 'doradillo', 'el-doradillo-avistaje-costero-ballena-franca-austral'),
+  },
+  {
+    dia: 'Día 4',
+    titulo: 'El valle galés de mañana y vuelta de tarde',
+    texto:
+      'Trelew, Gaiman y Dolavon se hacen en una mañana larga si el vuelo sale a la tarde: el té galés en una casa de familia de Gaiman, los canales de riego de 1880 y el viejo molino de Dolavon. La otra opción, si el vuelo es temprano, es Punta Loma —17 km de Madryn, lobos marinos todo el año— y el puerto de Rawson, donde de diciembre a marzo salen las lanchas de toninas.',
+    fichas: paseos('valle-inferior', 'tour-valle-inferior-rio-chubut', 'el-viejo-molino-de-dolavon', 'punta-loma-con-city-tour', 'cantina-marcelino'),
+  },
+];
+
+const ITIN_7_COSTA = [
+  {
+    dia: 'Día 1',
+    titulo: 'Llegada y Ecocentro',
+    texto:
+      'Trelew o Madryn, 65 km entre las dos. Tarde libre en la costanera de Madryn y Ecocentro, que vale la pena antes de ver el golfo y no después.',
+    fichas: paseos('abelino-puerto-madryn'),
+  },
+  {
+    dia: 'Día 2',
+    titulo: 'Península Valdés, día completo',
+    texto:
+      'Los 400 km del circuito, con Pirámides, Punta Delgada, Caleta Valdés y Punta Norte. Va segundo y no último por el viento: una navegación caída el martes se recupera el viernes, caída el viernes no se recupera.',
+    fichas: paseos('peninsula-valdes', 'peninsula-valdes-sussanich-turismo', 'solo-ballenas-tour-y-traslados-a-peninsula-valdes'),
+  },
+  {
+    dia: 'Día 3',
+    titulo: 'Punta Tombo y la estepa del sur',
+    texto:
+      'La colonia continental de pingüinos de Magallanes más grande de Sudamérica, 180 km al sur, con pingüinos en tierra de septiembre a abril. Entre mayo y agosto este día se cambia por El Doradillo o por el Dique Florentino Ameghino, 120 km al oeste por la Ruta 25.',
+    fichas: paseos('punta-tombo', 'pinguinera-punta-tombo', 'dique-florentino-ameghino-lugar-de-ensueno'),
+  },
+  {
+    dia: 'Día 4',
+    titulo: 'Trelew, Gaiman y Dolavon',
+    texto:
+      'El contrapeso cultural a cuatro días de fauna, y el mejor plan para el día en que el viento no deja navegar. El Feruglio con los dinosaurios patagónicos en Trelew, el té galés en Gaiman —el único lugar de América donde todavía se habla galés todos los días— y los canales de riego de 1880 en Dolavon.',
+    fichas: paseos('valle-inferior', 'tour-valle-inferior-rio-chubut', 'el-viejo-molino-de-dolavon'),
+  },
+  {
+    dia: 'Día 5',
+    titulo: 'Punta Loma de mañana, Playa Unión de tarde',
+    texto:
+      'Punta Loma está a 17 km de Madryn y tiene lobos marinos todo el año: es la salida corta de media mañana. A la tarde, Playa Unión y el puerto de Rawson, donde se come donde comen los pescadores y de diciembre a marzo salen las lanchas de toninas overas.',
+    fichas: paseos('punta-loma-con-city-tour', 'cantina-marcelino'),
+  },
+  {
+    dia: 'Día 6',
+    titulo: 'El día de reserva, y por qué existe',
+    texto:
+      'Un día sin plan cerrado. El viento de la costa de Chubut cancela navegaciones con poca antelación, y una semana con siete paseos reservados es una semana que pierde el principal si el viento sopla el día equivocado. Si no se cayó nada, este es el día del bautismo de buceo en el golfo, de la Finca Caballo Blanco o de volver a Valdés con otra luz.',
+    fichas: paseos('finca-caballo-blanco', 'blest-cerveceria'),
+  },
+  {
+    dia: 'Día 7',
+    titulo: 'Vuelta',
+    texto:
+      'Vuelo de Trelew o de Madryn. Si sale a la tarde entra una última mañana en el Feruglio o una caminata por El Doradillo.',
+    fichas: [],
+  },
+];
+
+const ITIN_7_CORDILLERA = [
+  {
+    dia: 'Día 1',
+    titulo: 'Llegada a Esquel',
+    texto:
+      'El vuelo baja en Esquel (EQS), que tiene bastante menos frecuencias que la costa: mirá el horario antes de armar el resto. La ciudad se resuelve a pie y el panorámico de la tarde sirve para entender dónde estás, en el punto exacto donde la estepa se termina y empieza el bosque andino.',
+    fichas: paseos('panoramicas-de-esquel', 'panoramicas-de-esquel-con-degustacion-de-yerba-mate', 'panoramicas-de-esquel-merakisur'),
+  },
+  {
+    dia: 'Día 2',
+    titulo: 'Parque Nacional Los Alerces, día completo',
+    texto:
+      'Patrimonio Mundial de la UNESCO desde 2017, y la razón por la que esta región existe en el mapa. Al alerzal milenario se llega navegando entre lagos de agua transparente: son árboles de más de dos mil años. Reservá la navegación con anticipación en enero y febrero, que se llena. La entrada al parque tiene tarifa de residente argentino y conviene sacarla online.',
+    fichas: paseos('parque-nacional-los-alerces-full-day', 'bosque-de-alerces-milenarios-glaxiar', 'safari-lacustre-bosque-de-alerces-milenarios-glaxiar', 'parque-nacional-los-alerces-full-day-merakisur'),
+  },
+  {
+    dia: 'Día 3',
+    titulo: 'Trevelin y la Ruta Galesa',
+    texto:
+      'A 25 km de Esquel, Trevelin es la otra punta de la historia galesa: el molino Andes de 1918, las cascadas de Nant y Fall, la represa de Futaleufú y los viñedos más australes en producción. En octubre están los tulipanes y en diciembre las peonías, dos ventanas de dos semanas cada una que conviene chequear antes de cerrar las fechas.',
+    fichas: paseos('trevelin-full-day', 'ruta-galesa-trevelin', 'ruta-galesa-con-complejo-hidroelectrico-futaleufu', 'trevelin-full-day-limits-adventure', 'ruta-galesa-half-day'),
+  },
+  {
+    dia: 'Día 4',
+    titulo: 'La Trochita de mañana, caballos o bici de tarde',
+    texto:
+      'El tren a vapor de trocha angosta sale de Esquel desde 1945 y sigue andando con las locomotoras originales; la salida corta a Nahuel Pan ocupa la mañana. A la tarde, cabalgata o bicicleta por los alrededores: la Laguna La Zeta queda dentro de la ciudad y es además el mejor lugar de la zona para ver aves.',
+    fichas: paseos('cabalgatas-en-esquel', 'cabalgatas-familiares', 'alquiler-de-bicicletas', 'bird-watching-half-day', 'observacion-de-aves-full-day'),
+  },
+  {
+    dia: 'Día 5',
+    titulo: 'Piedra Parada o el Valle de Cholila',
+    texto:
+      'Dos días enteros muy distintos, y con una semana se hace uno. Piedra Parada es una chimenea volcánica de 210 metros sobre el cañadón La Buitrera, uno de los mejores lugares de escalada deportiva de Sudamérica incluso para el que sólo va a mirar. El Valle de Cholila es la Ruta 40 hacia el norte, el Museo Leleque y la cabaña donde Butch Cassidy y Sundance Kid se escondieron en 1901.',
+    fichas: paseos('piedra-parada', 'piedra-parada-merakisur', 'valle-de-cholila', 'valle-de-cholila-limits-adventure'),
+  },
+  {
+    dia: 'Día 6',
+    titulo: 'Río, lago o cielo oscuro',
+    texto:
+      'El día que casi ningún itinerario incluye. Rafting en el río Corcovado, sobre la frontera con Chile; el lago Baggilt en Trevelin; el turismo ancestral en Sierra Colorada y Lago Rosario con la comunidad mapuche-tehuelche; o el astroturismo en Lago Rosario, donde la ausencia total de luz artificial deja la Vía Láctea a ojo desnudo. También acá entran los trekkings grandes: el glaciar Torrecillas, las Lagunas Gemelas o los Balcones del Susana.',
+    fichas: paseos('rafting-en-corcovado', 'lago-bagillt', 'astroturismo-en-lago-rosario-lodge', 'turismo-ancestral-sierra-colorada-lago-rosario', 'trekking-glaciar-torrecillas-glaxiar', 'trekking-lagunas-gemelas', 'trekking-balcones-del-susana', 'canopy-tour'),
+  },
+  {
+    dia: 'Día 7',
+    titulo: 'Vuelta de Esquel',
+    texto:
+      'Confirmá la hora del vuelo antes de armar el día 6: una salida temprano se come el día anterior entero, porque obliga a volver a dormir a Esquel en vez de cerrar el día donde terminó el paseo.',
+    fichas: [],
+  },
+];
+
+const ITIN_10 = [
+  {
+    dia: 'Días 1 a 4',
+    titulo: 'La costa: Madryn, Valdés, Tombo y el valle',
+    texto:
+      'Los cuatro primeros días del itinerario de siete de la costa, sin el día de reserva: llegada y Ecocentro, Península Valdés entera, Punta Tombo o El Doradillo según el mes, y el valle galés de Trelew, Gaiman y Dolavon.',
+    fichas: paseos('peninsula-valdes', 'punta-tombo', 'valle-inferior'),
+  },
+  {
+    dia: 'Día 5',
+    titulo: 'La travesía por la Ruta 25',
+    texto:
+      'Son unos 600 km de estepa entre Madryn y Esquel y es un día entero de ruta, en auto o en micro. No le encajes un paseo. La parada que sí vale es el Dique Florentino Ameghino, a 120 km de Trelew, y después Tecka, donde la Ruta 25 se cruza con la 40. Cargá nafta en cada pueblo que aparezca: entre Tecka y Esquel no hay mucho.',
+    fichas: paseos('dique-florentino-ameghino-lugar-de-ensueno'),
+  },
+  {
+    dia: 'Días 6 a 9',
+    titulo: 'La cordillera: Los Alerces, Trevelin y un día de aventura',
+    texto:
+      'Parque Nacional Los Alerces con la navegación al alerzal, Trevelin y la Ruta Galesa, La Trochita, y un día para Piedra Parada, Cholila, el rafting del Corcovado o el cielo de Lago Rosario. En invierno, dos de estos días se vuelven esquí en La Hoya.',
+    fichas: paseos('parque-nacional-los-alerces-full-day', 'trevelin-full-day', 'piedra-parada', 'cabalgatas-en-esquel'),
+  },
+  {
+    dia: 'Día 10',
+    titulo: 'Vuelta de Esquel',
+    texto:
+      'Este es el itinerario de mejor relación entre lo que ves y lo que te cuesta de toda la Patagonia argentina: dos paisajes que no se parecen en nada, todo dentro de la misma provincia, un solo traslado largo y ningún vuelo de cabotaje extra si entrás por una punta y salís por la otra. En auto propio es el mismo recorrido al revés, cerrando el círculo por la Ruta 25 y la Ruta 3.',
+    fichas: [],
+  },
+];
+
+const ITIN_15 = [
+  {
+    dia: 'Días 1 a 4',
+    titulo: 'Puerto Madryn y Península Valdés',
+    texto:
+      'Llegada por Trelew o Madryn, Península Valdés entera, Punta Tombo o El Doradillo según el mes, y el valle galés. Cuatro días es el mínimo para la costa sin ir corriendo.',
+    fichas: paseos('peninsula-valdes', 'punta-tombo', 'doradillo'),
+  },
+  {
+    dia: 'Día 5',
+    titulo: 'Vuelo a El Calafate',
+    texto:
+      'Son más de 1.500 km y no hay ruta que valga la pena hacer: la Ruta 3 por Comodoro, Caleta y Río Gallegos son dos días largos de manejo. La mayoría de las combinaciones de cabotaje pasa por Buenos Aires, así que este día no rinde paseo. Mirá de qué aeropuerto porteño sale la conexión antes de comprar.',
+    fichas: [],
+  },
+  {
+    dia: 'Días 6 y 7',
+    titulo: 'El glaciar Perito Moreno',
+    texto:
+      'Uno de los pocos glaciares del mundo que no retrocedió, y el único que se ve desde pasarelas a pocos metros del frente, con bloques cayendo de 70 metros de altura. Un día para las pasarelas con safari náutico y otro para el minitrekking sobre el hielo o para el lado tranquilo del lago. El parque tiene tarifa de residente: llevá el DNI.',
+    fichas: paseos('glaciar-perito-moreno-con-safari-nautico', 'tour-alternativo-al-glaciar-moreno'),
+  },
+  {
+    dia: 'Días 8 a 10',
+    titulo: 'El Chaltén y el Fitz Roy',
+    texto:
+      'A 220 km al norte de El Calafate, unas tres horas de asfalto por la Ruta 40. Es la capital nacional del trekking y la parte más barata de todo el itinerario: las dos caminatas grandes de día completo —la Laguna de los Tres, al pie del Fitz Roy, y la Laguna Torre— salen del pueblo, se hacen sin guía y no se paga entrada. Guardá uno de los tres días para el clima: el Fitz Roy está tapado más días de los que está despejado.',
+    fichas: [],
+  },
+  {
+    dia: 'Día 11',
+    titulo: 'Vuelta a El Calafate y vuelo a Ushuaia',
+    texto:
+      'Por tierra a Ushuaia se llega cruzando Chile dos veces, con dos aduanas y la balsa del estrecho de Magallanes: es un día y medio largo. El vuelo de El Calafate lo resuelve en poco más de una hora y es el que ahorra la vuelta a Buenos Aires.',
+    fichas: [],
+  },
+  {
+    dia: 'Días 12 a 14',
+    titulo: 'Ushuaia, el Parque Nacional y el canal Beagle',
+    texto:
+      'Un día para el Parque Nacional Tierra del Fuego, donde la Ruta 3 termina 3.079 km después de Buenos Aires, con la opción del Tren del Fin del Mundo. Un día para el canal Beagle: las islas de lobos marinos, el faro Les Éclaireurs y, en verano, los pingüinos de la isla Martillo en barco chico. Y un día para elegir entre la laguna Esmeralda, los lagos Escondido y Fagnano por el paso Garibaldi, o la centolla recién sacada de Puerto Almanza.',
+    fichas: paseos('parque-nacional-tierra-del-fuego', 'parque-nacional-tierra-del-fuego-y-tren-del-fin-del-mundo-opcional', 'avistaje-de-pinguinos-en-barco-pequeno', 'trekking-laguna-esmeralda', 'lagos-escondido-y-fagnano', 'puerto-almanza-ruta-de-la-centolla-y-avistaje-de-pinguinos-en-barco-pequeno', 'sabores-del-beagle'),
+  },
+  {
+    dia: 'Día 15',
+    titulo: 'Vuelta de Ushuaia',
+    texto:
+      'Quince días es el mínimo honesto para este itinerario: son tres vuelos de cabotaje y más de 2.000 km entre la primera y la última parada. Si tenés diez, cortá una de las tres puntas en vez de apretar las tres.',
+    fichas: [],
+  },
+];
+
+const ERRORES = [
+  {
+    titulo: 'Querer juntar ballenas, glaciares y fin del mundo en una semana',
+    texto:
+      'Es el error número uno y el más caro. De Puerto Madryn a Ushuaia hay más de 2.000 km y cada cambio de región cuesta un vuelo de cabotaje o un día entero de ruta. Con siete días, una región. Con diez, dos que sean vecinas.',
+  },
+  {
+    titulo: 'Elegir las fechas antes de saber qué se ve cada mes',
+    texto:
+      'La Patagonia no tiene un mejor mes: tiene ventanas. Ballenas de junio a diciembre, pingüinos de septiembre a abril, orcas en marzo y abril, trekkings de altura de noviembre a marzo, nieve de junio a septiembre. Acertarle al mes es la diferencia entre ver lo que fuiste a ver y mirar un golfo vacío.',
+  },
+  {
+    titulo: 'Subestimar los 600 km de estepa entre la costa y la cordillera',
+    texto:
+      'La Ruta 25 entre Trelew y Esquel es asfalto bueno pero son cinco o seis horas largas, con pueblos espaciados y poca estación de servicio. En auto se hace en un día sin apuro; lo que no se puede es hacerla y encima pretender un paseo el mismo día.',
+  },
+  {
+    titulo: 'Reservar alojamiento en Madryn tarde en temporada de ballenas',
+    texto:
+      'De septiembre a noviembre Madryn y Puerto Pirámides se llenan, y Pirámides tiene muy pocas plazas. Si viajás en un fin de semana largo de esa ventana, el alojamiento se reserva antes que los paseos.',
+  },
+  {
+    titulo: 'No sacar la entrada de los parques nacionales antes de salir',
+    texto:
+      'Los Alerces, Tierra del Fuego y Los Glaciares cobran aparte del paseo, tienen tarifa diferenciada para residentes argentinos y conviene sacarla online el día anterior. Llevá el DNI: sin documento no hay tarifa de residente.',
+  },
+  {
+    titulo: 'Dejar el paseo más importante para el último día',
+    texto:
+      'Si Península Valdés o el Perito Moreno caen el último día y el tiempo se da vuelta, no hay reprogramación posible. El principal va al principio, siempre, y un día de la semana queda libre.',
+  },
+];
+
+const alternos = {
+  es: 'https://patagoniaexperiencias.com/itinerario-patagonia/',
+  pt: 'https://patagoniaexperiencias.com/pt-br/roteiro-patagonia-argentina/',
+};
+const url = alternos.es;
+
+const faq = [
+  {
+    p: '¿Cuántos días hacen falta para un viaje a la Patagonia argentina?',
+    r: 'Para una sola región, de cinco a siete días. Para un fin de semana largo de cuatro, la costa de Chubut es la única que cierra bien, porque tiene dos aeropuertos y todo a menos de 200 km de Puerto Madryn. Para dos regiones vecinas —la costa y la cordillera de Chubut— diez días. Y para el clásico de Puerto Madryn, El Calafate con El Chaltén y Ushuaia, quince como mínimo: son tres vuelos de cabotaje y más de 2.000 km entre la primera y la última parada.',
+  },
+  {
+    p: '¿Qué itinerario conviene para un fin de semana largo?',
+    r: 'La costa de Chubut, sin dudarlo. Con cuatro días entran Península Valdés completa, Punta Tombo o El Doradillo según el mes, y una mañana en el valle galés de Gaiman y Dolavon, todo con base en Puerto Madryn y sin ningún traslado largo. La cordillera también se puede, pero Esquel tiene menos vuelos y perdés medio día en cada punta. Lo que no cierra en cuatro días es El Calafate o Ushuaia: el vuelo come un día entero de ida y otro de vuelta.',
+  },
+  {
+    p: '¿Se puede hacer la Patagonia en auto desde Buenos Aires?',
+    r: 'A la costa de Chubut, sí y es habitual: son unos 1.350 km de Ruta 3 hasta Puerto Madryn, que se hacen en dos días tranquilos o en uno muy largo. A la cordillera de Chubut son unos 1.950 km sumando la Ruta 25 desde Trelew. A El Calafate son más de 2.700 km y a Ushuaia hay que cruzar Chile dos veces con la balsa del estrecho de Magallanes: para esas dos el auto deja de tener sentido salvo que el viaje mismo sea el plan. Dentro de Chubut el auto rinde en la cordillera; en la costa no hace falta, porque los paseos ya incluyen transporte y guía.',
+  },
+  {
+    p: '¿Cuántos días quedarse en Puerto Madryn y Península Valdés?',
+    r: 'Tres días es el mínimo y cuatro es el cómodo: un día entero para Península Valdés, uno para Punta Tombo o El Doradillo según el mes, uno para el valle galés de Trelew, Gaiman y Dolavon, y uno de reserva por si el viento cancela la navegación. Con dos días ves Valdés y nada más.',
+  },
+  {
+    p: '¿Qué itinerario sirve para las vacaciones de invierno?',
+    r: 'La cordillera de Chubut. La Hoya está a 13 km de Esquel, la nieve dura hasta septiembre y los días de esquí se combinan con La Trochita, las caminatas con raquetas y el Parque Nacional Los Alerces nevado, que casi nadie ve así. En julio también se puede la costa, con una ventaja que poca gente usa: las ballenas ya están en el golfo desde junio y Madryn está vacío.',
+  },
+  {
+    p: '¿Se pueden ver el Perito Moreno y las ballenas en el mismo viaje?',
+    r: 'Sí, pero pide dos cosas: diez días como mínimo y el mes correcto. Las ballenas están en Puerto Madryn de junio a diciembre y el Perito Moreno se visita todo el año, así que la superposición existe de junio a diciembre, con la salvedad de que en pleno invierno los días son cortos en el sur. Entre los dos puntos hay más de 1.500 km y un vuelo que casi siempre pasa por Buenos Aires.',
+  },
+  {
+    p: '¿En qué orden hacer el itinerario de quince días?',
+    r: 'De norte a sur: Puerto Madryn, después El Calafate con El Chaltén y Ushuaia al final. El motivo es concreto: El Calafate tiene vuelo directo a Ushuaia y eso evita una vuelta a Buenos Aires en el medio. Al revés funciona igual. Lo que no funciona es intercalar, porque cada ida y vuelta al norte cuesta un día de viaje.',
+  },
+  {
+    p: '¿Vale la pena sumar Bariloche o El Bolsón al itinerario?',
+    r: 'Vale si tenés veinte días o más, o si Bariloche es la puerta de entrada en vez de Buenos Aires. De Bariloche a Esquel son unos 300 km por la Ruta 40, pasando por la Comarca Andina y El Bolsón, y ese tramo es un viaje en sí mismo. En diez o quince días, sumar Bariloche suele costar justo el día que faltaba en el destino principal.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Itinerario por la Patagonia argentina día por día: 4, 7, 10 y 15 días',
+    description:
+      'Itinerarios día por día por la Patagonia argentina: cuatro días de fin de semana largo en la costa de Chubut, una semana en la costa o en la cordillera, diez días con las dos y quince en el clásico de Madryn, El Calafate, El Chaltén y Ushuaia.',
+    inLanguage: 'es-AR',
+    mainEntityOfPage: url,
+    author: { '@type': 'Organization', name: 'Patagonia Experiencias' },
+    publisher: { '@type': 'Organization', name: 'Patagonia Experiencias', url: 'https://patagoniaexperiencias.com' },
+    about: { '@type': 'TouristDestination', name: 'Patagonia argentina' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'es-AR',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Patagonia Experiencias', item: 'https://patagoniaexperiencias.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Qué hacer en la Patagonia', item: 'https://patagoniaexperiencias.com/que-hacer-patagonia/' },
+      { '@type': 'ListItem', position: 3, name: 'Itinerario por la Patagonia', item: url },
+    ],
+  },
+];
+
+const BLOQUES = [
+  {
+    id: 'cuatro-dias',
+    etiqueta: '4 días · finde largo',
+    titulo: 'Un fin de semana largo en la costa de Chubut',
+    resumen:
+      'El único itinerario de cuatro días que cierra de verdad: dos aeropuertos a 65 km uno del otro, todo a menos de 200 km de la base en Puerto Madryn y ningún traslado largo en el medio.',
+    dias: ITIN_4,
+    guia: { href: '/puerto-madryn', texto: 'Guía de Puerto Madryn y Península Valdés' },
+  },
+  {
+    id: 'siete-costa',
+    etiqueta: '7 días · opción A',
+    titulo: 'Una semana en la costa de Chubut',
+    resumen:
+      'El itinerario de fauna, y el más fácil de operar. Lo mismo del finde largo con aire: entran Punta Loma, Playa Unión, el Dique Ameghino y —lo más importante— un día de reserva por el viento.',
+    dias: ITIN_7_COSTA,
+    guia: { href: '/guias-de-viaje/peninsula-valdes/', texto: 'Guía completa de Península Valdés' },
+  },
+  {
+    id: 'siete-cordillera',
+    etiqueta: '7 días · opción B',
+    titulo: 'Una semana en la cordillera de Chubut',
+    resumen:
+      'Bosque andino, lagos de agua transparente y alerces de dos mil años, con base en Esquel. Es la Patagonia que casi ningún itinerario armado incluye, y la que más cambia entre verano e invierno.',
+    dias: ITIN_7_CORDILLERA,
+    guia: { href: '/guias-de-viaje/esquel-trevelin/', texto: 'Guía completa de Esquel, Trevelin y Los Alerces' },
+  },
+  {
+    id: 'diez-dias',
+    etiqueta: '10 días',
+    titulo: 'Costa y cordillera de Chubut',
+    resumen:
+      'Las dos semanas anteriores en un solo viaje, con un día de travesía por la Ruta 25 en el medio. Dos paisajes que no se parecen en nada, dentro de la misma provincia y sin vuelo de cabotaje extra.',
+    dias: ITIN_10,
+    guia: { href: '/guias-de-viaje/valle-del-chubut/', texto: 'Guía del valle del Chubut: Trelew, Gaiman y Dolavon' },
+  },
+  {
+    id: 'quince-dias',
+    etiqueta: '15 días',
+    titulo: 'El clásico de tres puntas',
+    resumen:
+      'Puerto Madryn, El Calafate con El Chaltén y Ushuaia. Tres vuelos de cabotaje, más de 2.000 km entre la primera y la última parada, y el itinerario que la mayoría busca para el viaje grande.',
+    dias: ITIN_15,
+    guia: { href: '/que-hacer-en-ushuaia/', texto: 'Guía completa de Ushuaia y Tierra del Fuego' },
+  },
+];
+---
+<BaseLayout
+  titulo="Itinerario por la Patagonia: 4, 7, 10 y 15 días"
+  descripcion="Itinerarios día por día por la Patagonia argentina: 4 días de finde largo en la costa, 7 en la costa o la cordillera, 10 con las dos y 15 en el clásico."
+  idioma="es"
+  alternos={alternos}
+  schema={schema}
+>
+  <main>
+    <section class="bg-brand-oxford text-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <p class="text-brand-fuchsia text-xs font-black uppercase tracking-[0.3em] mb-4"><i class="fa-solid fa-route mr-2"></i>Patagonia argentina</p>
+        <h1 class="font-sans font-extrabold text-3xl sm:text-5xl leading-tight">Itinerario por la Patagonia, día por día</h1>
+        <p class="text-white/75 text-lg max-w-3xl mt-5">Cinco itinerarios cerrados, con qué hacer cada día y por qué en ese orden: un fin de semana largo en la costa de Chubut, una semana en la costa, una semana en la cordillera, diez días con las dos y quince días en el clásico de Madryn, Perito Moreno, El Chaltén y Ushuaia.</p>
+        <div class="flex flex-wrap gap-3 mt-7">
+          {BLOQUES.map((b) => (
+            <a href={`#${b.id}`} class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white font-bold text-xs uppercase tracking-widest px-5 py-3 rounded-full hover:bg-white/20 transition-all"><i class="fa-solid fa-calendar-day"></i> {b.etiqueta}</a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <h2 class="font-sans font-extrabold text-2xl sm:text-3xl text-brand-oxford mb-5">Las tres reglas que deciden el itinerario</h2>
+      <div class="space-y-4 text-slate-700 leading-relaxed">
+        <p><strong>Una: un cambio de región por semana de viaje, no más.</strong> La Patagonia argentina ocupa casi un millón de kilómetros cuadrados y no tiene nada parecido a una autopista. De Puerto Madryn a Esquel son 600 km de estepa por la Ruta 25; de Madryn a El Calafate, más de 1.500 y un vuelo que casi siempre pasa por Buenos Aires. Cada cambio de región se paga con un día entero, en auto o en avión.</p>
+        <p><strong>Dos: el mes elige el itinerario, no al revés.</strong> Ballenas en Puerto Madryn de junio a diciembre, pingüinos en Punta Tombo de septiembre a abril, orcas en Punta Norte en marzo y abril, trekkings de altura en El Chaltén de noviembre a marzo y nieve en La Hoya de junio a septiembre. Antes de cerrar las fechas, chequeá mes por mes en el <a href="/calendario-fauna/" class="text-brand-fuchsia font-semibold hover:underline">calendario de fauna</a>.</p>
+        <p><strong>Tres: el paseo principal va al principio y un día queda libre.</strong> El viento de la costa cancela navegaciones con poca antelación y en la cordillera la lluvia cierra senderos. Si Península Valdés o el Perito Moreno caen el último día y el tiempo se da vuelta, no hay reprogramación.</p>
+      </div>
+      <p class="text-slate-600 mt-6">Si todavía no elegiste la región, arrancá por el índice de <a href="/que-hacer-patagonia/" class="text-brand-fuchsia font-semibold hover:underline">qué hacer en la Patagonia</a>, que ordena las actividades por categoría y por provincia. Si ya la elegiste, los cinco itinerarios de abajo están armados.</p>
+    </section>
+
+    {BLOQUES.map((b) => (
+      <section id={b.id} class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <p class="text-brand-fuchsia text-[11px] font-bold uppercase tracking-widest mb-2">{b.etiqueta}</p>
+        <h2 class="font-sans font-extrabold text-2xl sm:text-3xl text-brand-oxford mb-3">{b.titulo}</h2>
+        <p class="text-slate-600 mb-7 max-w-3xl">{b.resumen}</p>
+        <div class="space-y-5">
+          {b.dias.map((d) => (
+            <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+              <p class="text-brand-fuchsia text-[11px] font-bold uppercase tracking-widest mb-2">{d.dia}</p>
+              <h3 class="font-sans font-extrabold text-xl text-brand-oxford mb-3">{d.titulo}</h3>
+              <p class="text-slate-600 leading-relaxed">{d.texto}</p>
+              {d.fichas.length > 0 && (
+                <div class="mt-5 pt-5 border-t border-slate-100">
+                  <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2">Paseos de este día</p>
+                  <ul class="space-y-1.5">
+                    {d.fichas.map((p) => (
+                      <li>
+                        <a href={`/experiencias/${p.slug}/`} class="text-brand-fuchsia font-semibold text-sm hover:underline inline-flex items-start gap-2">
+                          <i class="fa-solid fa-arrow-right text-[10px] mt-1.5"></i><span>{p.titulo}{p.duracion ? ` · ${p.duracion}` : ''}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+        {b.guia && (
+          <p class="mt-6">
+            <a href={b.guia.href} class="text-brand-fuchsia font-bold text-sm hover:underline inline-flex items-center gap-2"><i class="fa-solid fa-book-open text-[11px]"></i>{b.guia.texto}</a>
+          </p>
+        )}
+      </section>
+    ))}
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <h2 class="font-sans font-extrabold text-2xl sm:text-3xl text-brand-oxford mb-5">En auto, en micro o en avión</h2>
+      <div class="space-y-4 text-slate-700 leading-relaxed">
+        <p><strong>En auto.</strong> De Buenos Aires a Puerto Madryn son unos 1.350 km de Ruta 3, que se hacen en dos días tranquilos —durmiendo en Bahía Blanca o en Las Grutas— o en uno muy largo. A Esquel son unos 1.950 km sumando la Ruta 25 desde Trelew. A El Calafate pasan de 2.700 km y a Ushuaia hay que cruzar a Chile dos veces, con dos aduanas y la balsa del estrecho de Magallanes. Dentro de Chubut el auto rinde en la cordillera, porque los lagos y las portadas del Parque Nacional Los Alerces están desparramados; en la costa no hace falta, porque los paseos a Valdés, Punta Tombo y Punta Loma ya vienen con transporte y guía y adentro de las reservas hay ripio largo sin nafta ni señal.</p>
+        <p><strong>En micro.</strong> Es la opción que casi no se cuenta y funciona bien para la costa: hay servicios nocturnos directos a Trelew y a Puerto Madryn, y el tramo Trelew–Esquel por la Ruta 25 también tiene línea. El micro nocturno de Madryn a Esquel es, de hecho, la forma más barata de hacer el día 5 del itinerario de diez.</p>
+        <p><strong>En avión.</strong> Los aeropuertos son <strong>Trelew (REL)</strong> y <strong>Puerto Madryn (PMY)</strong> para la costa, <strong>Esquel (EQS)</strong> para la cordillera, <strong>El Calafate (FTE)</strong> para los glaciares y <strong>Ushuaia (USH)</strong> para Tierra del Fuego. Esquel tiene bastante menos frecuencias que los otros cuatro: mirá el horario antes de cerrar el primero y el último día. Y si el viaje incluye dos destinos del sur, fijate qué tramos tienen vuelo directo entre sí —El Calafate a Ushuaia lo tiene— antes de fijar el orden de las ciudades.</p>
+        <p>Dos cosas que valen para cualquiera de las tres: las entradas de Los Alerces, Tierra del Fuego y Los Glaciares se pagan aparte del paseo y tienen <strong>tarifa de residente argentino</strong>, así que el DNI va a mano; y si el viaje se arma con tiempo, se puede <a href="/cuotas" class="text-brand-fuchsia font-semibold hover:underline">pagar las experiencias en cuotas</a> en vez de todo junto.</p>
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <h2 class="font-sans font-extrabold text-2xl sm:text-3xl text-brand-oxford mb-5">Si viajás en vacaciones de invierno</h2>
+      <div class="space-y-4 text-slate-700 leading-relaxed">
+        <p>El itinerario de la cordillera cambia entero y mejora. La Hoya está a 13 km de Esquel, tiene una de las temporadas más largas del país —la nieve aguanta hasta septiembre— y es bastante más barata que los centros grandes. La semana se arma con dos o tres días de pista y el resto en lo que sólo existe en invierno: La Trochita con nieve a los costados, las caminatas con raquetas y el Parque Nacional Los Alerces nevado, que casi nadie ve así porque todo el mundo va en enero.</p>
+        <p>En la costa, julio es temporada baja de gente y plena temporada de ballenas: la franca austral entra al golfo Nuevo desde junio, y la combinación de Madryn vacío con ballenas en El Doradillo es el secreto peor guardado de la provincia. Lo que no funciona en invierno es Punta Tombo, porque los pingüinos no están, y los días son cortos en El Calafate y Ushuaia.</p>
+      </div>
+      <p class="mt-5">
+        <a href="/esquel-trevelin" class="text-brand-fuchsia font-bold text-sm hover:underline inline-flex items-center gap-2"><i class="fa-solid fa-snowflake text-[11px]"></i>Esquel, Trevelin y La Hoya en invierno</a>
+      </p>
+    </section>
+
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <h2 class="font-sans font-extrabold text-2xl sm:text-3xl text-brand-oxford mb-2">Los seis errores que arruinan un itinerario</h2>
+      <p class="text-slate-600 mb-7 max-w-3xl">Todos son de planificación y no de viaje: cuando aparecen, ya es tarde.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {ERRORES.map((e) => (
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <h3 class="font-sans font-bold text-lg text-brand-oxford mb-2">{e.titulo}</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">{e.texto}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 pb-12">
+      <h2 class="font-sans font-extrabold text-2xl text-brand-oxford mb-4">Preguntas frecuentes</h2>
+      <div class="space-y-3">
+        {faq.map((f) => (
+          <details class="bg-white border border-slate-200 rounded-2xl p-5">
+            <summary class="font-sans font-bold text-brand-oxford cursor-pointer">{f.p}</summary>
+            <p class="mt-3 text-slate-600 leading-relaxed">{f.r}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 pb-16 text-center">
+      <a href="/experiencias/" class="inline-flex items-center gap-2 bg-brand-fuchsia text-white font-bold text-sm uppercase tracking-widest px-7 py-3.5 rounded-full shadow-lg shadow-brand-fuchsia/30 hover:bg-brand-fuchsiaDark transition-all"><i class="fa-solid fa-compass"></i> Ver todas las experiencias</a>
+      <p class="text-slate-500 text-sm mt-5">Para cerrar las fechas, mirá el <a href="/calendario-fauna/" class="text-brand-fuchsia font-semibold hover:underline">calendario de fauna mes por mes</a>. Para elegir dónde comer en el camino, <a href="/que-comer-patagonia/" class="text-brand-fuchsia font-semibold hover:underline">qué comer en la Patagonia</a>. Y si el destino es El Calafate, la <a href="/que-hacer-en-el-calafate/" class="text-brand-fuchsia font-semibold hover:underline">guía de los glaciares</a>.</p>
+    </section>
+  </main>
+</BaseLayout>

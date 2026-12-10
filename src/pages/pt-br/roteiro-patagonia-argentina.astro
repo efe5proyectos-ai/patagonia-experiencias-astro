@@ -23,10 +23,12 @@
 // (obtenerExperienciasPt): una ficha sin página pt no se enlaza, y la que
 // se traduzca mañana aparece sola.
 //
-// Sin par en español todavía: la página no declara hreflang (el layout
-// sólo lo emite cuando hay los dos), así que queda autocanónica y no
-// inventa una relación que no existe. El par /itinerario-patagonia/ queda
-// anotado en Pendientes.
+// Par en español: /itinerario-patagonia/, publicado el 10/12/2026. Hasta
+// ese día la página no declaraba hreflang a propósito (el layout sólo lo
+// emite cuando existen las dos lenguas); desde entonces el par es recíproco.
+// El par NO es una traducción de esta página: está escrito para el lector
+// argentino, que ya sabe las distancias, baja en auto por la Ruta 3 y viaja
+// en findes largos y en vacaciones de invierno.
 //
 // No toca precios, ni el botón de reserva, ni el checkout.
 // ─────────────────────────────────────────────────────────────
@@ -260,8 +262,13 @@ const ERROS = [
   },
 ];
 
-const alternos = null; // Todavía no hay par en español: ver nota de arriba.
-const url = 'https://patagoniaexperiencias.com/pt-br/roteiro-patagonia-argentina/';
+// Par en español publicado el 10/12/2026 (pendiente 11b): con los dos lados
+// existiendo, el layout ya emite hreflang es-AR / pt-BR / x-default recíproco.
+const alternos = {
+  es: 'https://patagoniaexperiencias.com/itinerario-patagonia/',
+  pt: 'https://patagoniaexperiencias.com/pt-br/roteiro-patagonia-argentina/',
+};
+const url = alternos.pt;
 
 const faq = [
   {

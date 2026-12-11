@@ -53,7 +53,9 @@ Reglas de la bitácora:
 - 61 URLs en portugués en el sitemap (home, listado y 59 fichas traducidas).
 - hreflang es-AR / pt-BR recíproco y correcto en las fichas.
 
-Tamaño del sitio al 28/11/2026: **326 URLs** (321 el 27/11 + las cuatro
+Tamaño del sitio al 11/12/2026: **329 URLs** (328 el 10/12 + la página
+portuguesa de Puerto Pirámides).
+Detalle histórico al 28/11/2026: **326 URLs** (321 el 27/11 + las cuatro
 fichas nuevas de All patagonia —el Perito Moreno con safari náutico de El
 Calafate, el Parque Nacional Tierra del Fuego con tren, la navegación del
 Beagle en yate y el trekking a la Laguna Esmeralda— y la página pt del
@@ -819,7 +821,45 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    lo marque. Revisarlos fue lo que pedía la bitácora del 15/11.
 5. **`/pt-br/` casi no tiene contenido informativo. — CERRADO el 16/11/2026
    en cobertura; REABIERTO Y VUELTO A CERRAR el 04/12/2026 por el lado de la
-   profundidad.**
+   profundidad; y otra vez el 11/12/2026, ya con la primera de sub-destino.**
+
+   **Lo del 11/12: la primera página de sub-destino, y una decisión que vale
+   más que la página.** Se publicó
+   `/pt-br/avistagem-de-baleias-puerto-piramides/`, que era literalmente el
+   primer nombre de la lista que este pendiente venía arrastrando desde el
+   16/11 ("Puerto Pirámides, Gaiman, El Chaltén propio"). Se eligió Pirámides
+   y no El Chaltén por una razón de catálogo y no de volumen: **acá hay a
+   dónde derivar el clic** —una excursión que sale del propio Puerto
+   Pirámides (`excursao-peninsula-valdes-puerto-piramides`) y cuatro fichas pt
+   más de Valdés y ballenas— y en El Chaltén el catálogo todavía no vende
+   nada. Una página de sub-destino sin oferta propia es sólo embudo de arriba.
+
+   **Lo importante de la corrida no fue la página portuguesa sino lo que se
+   decidió NO publicar.** La página en español ya estaba escrita cuando, al
+   verificar canibalización contra producción, apareció
+   `/guias/puerto-piramides-el-pueblo-sonado-escondido-entre-acantilados-y-ballenas/`:
+   **una guía de la revista de 1.230 palabras sobre el mismo pueblo**, que ya
+   cubre el avistaje embarcado, el semisumergible, el kayak, Punta Pirámide,
+   dónde dormir, los 100 km por la RP-2 y la tasa de acceso. Publicar la
+   segunda página en español era **fabricar a mano el duplicado del
+   pendiente 2**, así que se tiró. El `hreflang` empareja la portuguesa con
+   esa guía, que es la página en español del pueblo.
+
+   **Y de ahí salió un mecanismo reusable que antes no existía:**
+   `src/data/pares-pt-guias.js` declara `slug de guía → URL en portugués` y
+   `src/pages/guias/[slug].astro` le pasa `alternos` al layout. **Las 60
+   guías de la revista nunca habían emitido `hreflang`**: cada una vivía como
+   página suelta. Ahora, cada vez que una página pt responda la misma
+   pregunta que una guía ya publicada, el par se declara en una línea en vez
+   de escribir una guía nueva en español. Sin par, `alternos` queda en `null`
+   y la guía sigue exactamente como antes: las otras 59 no cambiaron en nada.
+
+   **Lo que queda de este pendiente:** las otras de sub-destino —**El Chaltén
+   propio** (ojo: sin oferta en el catálogo, ver arriba) y **Gaiman**— y la de
+   costos, con la misma advertencia de siempre. Y antes de escribir cualquiera
+   de las dos, **el chequeo nuevo que esta corrida aprendió a los golpes:
+   buscar primero si la revista ya tiene una guía del mismo lugar**, porque
+   son 60 notas en español y ninguna estaba cruzada contra `/pt-br/`.
 
    **Lo del 04/12: la primera página de tema de `/pt-br/`.** El 16/11 este
    pendiente quedó cerrado en *cobertura* (los cuatro destinos grandes, el
@@ -921,6 +961,23 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    el 13/11**: se publicó `/que-hacer-en-ushuaia/` en español, en Astro, y las
    dos páginas se declaran mutuamente. Las seis páginas informativas en
    portugués tienen hoy su par en español.
+5b. **NUEVO — la guía de Puerto Pirámides de la revista no tiene la capa
+   práctica, y es un arreglo de admin, no de código.** Encontrado el 11/12 al
+   leerla entera para emparejarla con la portuguesa. La nota está bien escrita
+   y cubre el pueblo —avistaje embarcado, el semisumergible, kayak, Punta
+   Pirámide, dónde dormir, los 100 km por la RP-2, la tasa de acceso— pero
+   **no responde lo que se busca antes de reservar**: en qué mes conviene ir
+   (la temporada mes por mes), **cuánto dura la navegación** (una hora y
+   media), que el viento la cancela algunos días por temporada y conviene
+   dejar un día de reserva, y que hay **tarifa de residente** en la entrada al
+   área protegida. Son cuatro párrafos y dos o tres FAQ que **van al cuerpo de
+   esa guía desde el admin**, no en una página nueva: ésa es justamente la
+   decisión que se tomó el 11/12 para no duplicar. El material ya está escrito
+   y verificado —es el de la página portuguesa hermana— y se puede copiar de
+   `/pt-br/avistagem-de-baleias-puerto-piramides/` adaptándolo al lector
+   argentino. **Impacto esperado:** es la página en español del pueblo y hoy
+   deja afuera las consultas de planificación, que son las de más volumen.
+
 6. **Contenido pt-BR traducido a máquina.** Google Brasil premia el texto que
    suena nativo. Revisar las fichas con más impresiones y reescribirlas. Las 22
    del 02, 03 y 04/11 ya están escritas a mano; las 57 anteriores salieron del
@@ -1657,6 +1714,32 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **11/12/2026** — **Puerto Pirámides pasa a existir en portugués, y la guía
+  de la revista pasa a ser su par en español.** Un commit, una página nueva
+  (`/pt-br/avistagem-de-baleias-puerto-piramides/`) y seis archivos tocados.
+  La página abre la capa de sub-destino de `/pt-br/`: **seis bloques** (la
+  navegación, el circuito de la península desde el pueblo, Punta Pirámide y
+  los lobos, buceo/snorkel/kayak, qué es el pueblo fuera del barco y El
+  Doradillo sin embarcar), **la temporada mes a mes** en cuatro tarjetas,
+  **cómo chegar** desde Brasil y **ocho preguntas frecuentes** con las
+  consultas reales del brasileño ("onde sai a navegação", "quanto tempo dura",
+  "melhor mês", "Pirámides ou Puerto Madryn", "precisa pagar entrada", "pode
+  ser cancelada", "precisa falar espanhol"). Datos estructurados:
+  `TouristAttraction` + `FAQPage` + `BreadcrumbList`, los tres parsean.
+  **Enlaza 5 fichas pt** y recibe enlace del pie en portugués —o sea todas
+  las páginas pt—, de la tarjeta nueva de `/pt-br/` y del cuerpo de
+  `/pt-br/o-que-fazer-em-puerto-madryn/`. **La página en español que iba con
+  ella se descartó a propósito** (ver pendiente 5): ya existía la guía de la
+  revista, y publicar la segunda era duplicar. Mecanismo nuevo para eso:
+  `src/data/pares-pt-guias.js`, que le deja declarar a una guía de la revista
+  su par en portugués; la guía de Pirámides es la primera de las 60 que emite
+  `hreflang`. **Verificado en producción:** las dos URLs responden 200, el
+  `hreflang` es recíproco leído desde las dos, los **20 enlaces internos de
+  la portuguesa responden 200**, render a 1280 y 390 px con **un solo `h1`,
+  6 `h2`, 10 `h3`, las siete anclas resueltas, cero errores de consola y cero
+  desborde horizontal**, y el sitemap pasó de 328 a **329 URLs**. IndexNow:
+  **Yandex 200 OK, Bing 403 por decimoséptima vez** (pendiente 11).
 
 - **10/12/2026** — **El roteiro portugués dejó de ser la única informativa sin
   par: se publicó `/itinerario-patagonia/`.** Un commit, una página nueva y
@@ -5606,3 +5689,123 @@ envejecen solos. La otra opción, del lado español, es que
 segunda página de tema en español —"cuándo ir a la Patagonia" mes por mes—
 podría colgar del mismo hub, pero conviene esperar a ver si la de itinerarios
 levanta antes de abrir otra.
+
+### Corrida del 11/12/2026 — Puerto Pirámides en portugués, y la página en español que no se publicó
+
+**Mantenimiento primero.** `node scripts/barrido-mantenimiento.mjs` dio **132
+tours publicables y 132 meta descriptions escritas**, cero fichas nuevas del
+admin, cero `slugPt` duplicados o faltantes, cero títulos que la tabla
+`ACENTOS` cambiaría y **cero URLs de ficha que desaparecerían en el próximo
+deploy**. Siguen los tres de siempre sin consecuencia (el `-2` de la ruta
+galesa con peonías, el `cabalgatas-familiares-esquel` y los tres nombres de
+prestador sucios en el admin). **El admin no publica nada desde el 28/11**, así
+que los pendientes 13 y 15 quedan al día. El cruce de portugués cuenta **37
+fichas sin pt**, las mismas 37 del 10/12, y ninguna es de valor alto sin que
+antes Marcelo decida los solapamientos de All Patagonia.
+
+**Qué se hizo: el pendiente 5 en su capa de profundidad, que es lo que
+recomendaba la corrida del 10/12.** Se publicó
+`/pt-br/avistagem-de-baleias-puerto-piramides/`, la primera página de
+sub-destino de `/pt-br/`. Puerto Pirámides era el primer nombre de la lista
+que ese pendiente arrastraba desde el 16/11, y se eligió sobre El Chaltén por
+catálogo y no por volumen: desde Pirámides sale una excursión del propio
+pueblo y hay cuatro fichas pt más de Valdés y ballenas a las que derivar el
+clic, mientras que en El Chaltén el catálogo no vende nada. **Una página de
+sub-destino sin oferta propia es sólo embudo de arriba, y la lección del
+16/11 con El Calafate —se publicó con una sola ficha y el clic se fue casi
+todo al listado— ya estaba escrita acá.**
+
+**El hueco era real y medible.** Antes de esta corrida, "Puerto Pirámides"
+aparecía en todo el sitio **cuatro veces y siempre al pasar**: tres menciones
+dentro de la guía pt de Madryn y una en la app de reservas. Ninguna página de
+`/pt-br/` lo tenía como tema, y el pueblo es de donde sale la única navegación
+autorizada de ballenas del golfo Nuevo, que es la razón por la que el
+brasileño viene a Chubut.
+
+**La decisión de fondo de la corrida fue no publicar la página en español.**
+La había escrito completa —con las secciones propias del lector argentino: ir
+en auto propio con los kilómetros reales, la tarifa de residente en la entrada
+al área protegida y la ventana de julio con vacaciones de invierno— y estaba
+lista para pushear. Al verificar canibalización contra producción, como manda
+el método, apareció
+`/guias/puerto-piramides-el-pueblo-sonado-escondido-entre-acantilados-y-ballenas/`:
+**una guía de la revista de 1.230 palabras sobre el mismo pueblo**, que ya
+cubre el avistaje embarcado, el semisumergible, el kayak, Punta Pirámide, los
+eco-lodges y los campings, los 100 km por la RP-2 y la tasa de acceso.
+Publicar la segunda página en español era **fabricar a mano exactamente el
+duplicado que el pendiente 2 viene arrastrando desde el 31/10**: dos páginas
+del mismo lugar restándose posiciones. Se tiró la página y el `hreflang`
+empareja la portuguesa con la guía que ya rankea.
+
+**De ahí salió lo que probablemente sea lo más útil del día, y no estaba
+planeado.** Para poder emparejar una página pt con una guía de la revista hubo
+que darle a las guías algo que no tenían: `src/data/pares-pt-guias.js` declara
+`slug de guía → URL en portugués` y `src/pages/guias/[slug].astro` le pasa
+`alternos` al layout. **Las 60 guías de la revista nunca habían emitido
+`hreflang`** —cada una vivía como página suelta— y ninguna estaba cruzada
+contra `/pt-br/`. Desde hoy, cada vez que una página portuguesa responda la
+misma pregunta que una guía ya publicada, **el par se declara en una línea en
+vez de escribir una guía nueva en español**. Sin par declarado, `alternos`
+queda en `null` y la guía sale idéntica a antes: las otras 59 no cambiaron en
+nada, y eso se verificó.
+
+**Un efecto lateral que conviene anotar porque es gratis:** el pie en español
+del `BaseLayout` ahora enlaza la guía de Pirámides. Esa guía **recibía un solo
+enlace interno en todo el sitio** (desde `/puerto-madryn`) y ahora la enlazan
+todas las páginas Astro en español —las 133 fichas, el listado, la revista,
+las guías de destino y los itinerarios— más el cierre de
+`/itinerario-patagonia/`. Se fortaleció la página que ya existía en vez de
+abrirle una competidora.
+
+**Enlazado interno de la nueva.** Recibe del **pie en portugués** (o sea todas
+las páginas pt), de una **tarjeta nueva en `/pt-br/`** y del cuerpo de
+`/pt-br/o-que-fazer-em-puerto-madryn/`, donde se agregó en el HTML y no por
+JavaScript, que es la lección del pendiente 9b. Reparte hacia abajo a **5
+fichas pt** —la excursión que sale de Pirámides, la de Valdés desde Madryn, el
+tour de solo ballenas y las dos de El Doradillo—, al calendario de fauna, al
+roteiro, a la guía del valle y al listado.
+
+**Qué se mide como resultado esperado.** *(a)* Impresiones nuevas en Search
+Console para las consultas de Brasil del pueblo y de la navegación —"avistagem
+de baleias Puerto Pirámides", "Puerto Pirámides o que fazer", "quanto dura o
+passeio de baleias", "dormir em Puerto Pirámides ou Puerto Madryn", "como
+chegar a Puerto Pirámides"—, que hoy el sitio no tiene porque no había página
+que las respondiera. El molde dice de tres a seis semanas, así que **conviene
+mirarlo alrededor del 20/01/2027**, y en pleno enero, que es fuera de
+temporada de ballenas: el movimiento de verdad llega con junio. *(b)* Un
+efecto más chico sobre la **guía en español**, que desde hoy declara
+`hreflang` y pasó de un enlace interno a todos: ahí lo que se mira es si
+mejora su posición propia, no tráfico nuevo. Lo que **no** hay que esperar es
+movimiento inmediato en las fichas de venta: esta página es de media-arriba
+del embudo y además la temporada abre en junio.
+
+**Verificado antes de pushear y después del deploy.** Antes:
+`DATOS_LOCALES=1 npx astro build` compila, la página se genera, el JSON-LD
+parsea (`TouristAttraction`, `FAQPage`, `BreadcrumbList`), el título queda en
+40 caracteres y la meta description en 149. Después del deploy: las dos URLs
+responden **200**, el `hreflang` es **recíproco leído desde las dos páginas en
+producción**, los **20 enlaces internos de la portuguesa responden 200 uno por
+uno**, las **5 fichas pt enlazadas existen** (el helper descarta sola la que no
+tenga traducción, así que no hay riesgo de 404 adentro), render con Chromium a
+1280 y 390 px: **un solo `h1`, 6 `h2`, 10 `h3`, las siete anclas resueltas, 8
+FAQ, cero errores de consola y cero desborde horizontal en celular**,
+`barrido-render.mjs` sin nada "a revisar" y cero recursos 404 en las dos, y el
+sitemap pasó de 328 a **329 URLs**. IndexNow para las dos URLs: **Yandex 200
+OK, Bing 403 por decimoséptima vez** (pendiente 11, a la espera del token XML
+de Marcelo).
+
+**Qué quedó pendiente.** Lo nuevo es el **pendiente 5b**: a la guía de
+Pirámides en español le falta la capa práctica —temporada mes por mes, que la
+navegación dura una hora y media, que el viento la cancela algunos días y
+conviene dejar un día de reserva, y la tarifa de residente— y eso **va al
+cuerpo de esa guía desde el admin**, no en una página nueva; el texto ya está
+escrito y verificado en la hermana portuguesa. Arriba de la cola siguen las
+mismas dos decisiones que no son mías: **Caviahue–Copahue (3b)** y los **tres
+solapamientos de All Patagonia** del 28/11, más las dos cosas chicas del 03/12
+que están en "Para Marcelo". **La recomendación para la corrida que viene:**
+antes de escribir otra página de sub-destino, **cruzar las 60 guías de la
+revista contra `/pt-br/` y contra las informativas en español**, porque esta
+corrida descubrió de casualidad que ese cruce nunca se hizo y que ahí puede
+haber más de un par listo para declarar en una línea —y, peor, algún duplicado
+ya publicado que nadie vio. Es media corrida de medición y puede valer más que
+una página nueva.

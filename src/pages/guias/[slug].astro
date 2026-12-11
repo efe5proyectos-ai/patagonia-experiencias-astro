@@ -5,6 +5,7 @@ import { experienciasDeGuia } from '../../lib/geo.js';
 import { recortar, textoLimpio } from '../../lib/descripciones.js';
 import { conSlugsUnicos } from '../../lib/slugs.js';
 import { conTitulosLegibles } from '../../lib/titulos.js';
+import { parPtDeGuia } from '../../data/pares-pt-guias.js';
 
 export async function getStaticPaths() {
   const [guias, todas] = await Promise.all([obtenerGuias(), obtenerExperiencias()]);
@@ -17,6 +18,12 @@ export async function getStaticPaths() {
 
 const { guia, reservables } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
+
+// Si esta guía tiene una página hermana en portugués, declara hreflang
+// recíproco. Sin par, `alternos` queda en null y el layout no emite nada,
+// que es como venían las 60 guías hasta ahora.
+const parPt = parPtDeGuia(guia.slug);
+const alternos = parPt ? { es: url, pt: parPt } : null;
 
 // Description: saca el HTML y evita repetir el título si el cuerpo arranca con él
 let textoPlano = guia.cuerpo.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -41,7 +48,7 @@ const schema = [
     mainEntity: guia.faqs.map((f) => ({ '@type': 'Question', name: f.pregunta, acceptedAnswer: { '@type': 'Answer', text: f.respuesta } })) },
 ].filter(Boolean);
 ---
-<BaseLayout titulo={guia.titulo} descripcion={descripcion} imagen={guia.imagen} schema={schema} tipo="article">
+<BaseLayout titulo={guia.titulo} descripcion={descripcion} imagen={guia.imagen} schema={schema} tipo="article" alternos={alternos}>
   <main>
     {guia.imagen && (
       <div class="relative h-[45vh] min-h-[320px] overflow-hidden">

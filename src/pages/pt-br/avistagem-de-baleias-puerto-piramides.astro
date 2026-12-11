@@ -1,0 +1,308 @@
+---
+// ─────────────────────────────────────────────────────────────
+// PÁGINA DE SUB-DESTINO EN PT-BR — PUERTO PIRÁMIDES Y EL AVISTAJE EMBARCADO
+//
+// Pendiente 5 de la bitácora, en su capa de "profundidad": el 16/11 quedó
+// cerrada la cobertura de /pt-br/ (los cuatro destinos grandes, el país, la
+// fauna y la gastronomía) y quedó escrito que lo que seguía eran páginas de
+// sub-destino, con Puerto Pirámides a la cabeza. La corrida del 10/12 lo
+// volvió a recomendar.
+//
+// Por qué Pirámides y no El Chaltén, que es la otra de la lista: acá el
+// catálogo tiene a dónde derivar el clic —hay una excursión que sale desde
+// Puerto Pirámides y tres fichas pt de ballenas— y en El Chaltén no vende
+// nada todavía. Una página sin oferta propia es sólo embudo de arriba.
+//
+// Canibalización con /pt-br/o-que-fazer-em-puerto-madryn/: se verificó
+// leyéndola, no se supuso. Esa página nombra Pirámides tres veces al pasar
+// (el bloque de ballenas, el del circuito y el día 2 del roteiro) y no
+// responde ninguna de las preguntas de ésta: cómo se llega al pueblo, cómo
+// es la navegación, si conviene dormir ahí, qué más hay en el pueblo. Queda
+// hub → spoke: la de Madryn se queda con "o que fazer em Puerto Madryn" y
+// ésta con "avistagem de baleias / Puerto Pirámides".
+//
+// Su par en español NO es una página nueva: es la guía de la revista
+// /guias/puerto-piramides-el-pueblo-sonado-escondido-entre-acantilados-y-ballenas/,
+// que ya existía con 1.230 palabras sobre el mismo pueblo —avistaje embarcado,
+// el semisumergible, kayak, Punta Pirámide, dónde dormir, los 100 km por la
+// RP-2 y la tasa de acceso al área protegida—. Se encontró leyéndola en
+// producción en esta misma corrida, con la página en español ya escrita, y se
+// decidió tirarla: publicar una segunda página en español sobre Puerto
+// Pirámides era fabricar a mano el duplicado del pendiente 2 de la bitácora.
+// Así que el hreflang empareja la portuguesa con la guía que ya rankea, y la
+// capa práctica que a la guía le falta (temporada mes por mes, cuánto dura la
+// navegación, tarifa de residente) queda anotada para sumarla al cuerpo de
+// ESA guía desde el admin, no en una página nueva.
+//
+// Por eso tampoco es una traducción: el lector de la portuguesa llega por
+// avión con conexión en Buenos Aires, no sabe que el pueblo está dentro de la
+// reserva y pregunta si necesita hablar español. La guía en español es una
+// nota de revista para alguien que ya sabe dónde queda.
+//
+// Los paseos se enlazan por su traducción real: si una ficha no tiene
+// página en portugués, no se enlaza. No hay un solo número de plata en la
+// página: no toca precios, ni el botón de reserva, ni el checkout.
+// ─────────────────────────────────────────────────────────────
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { obtenerExperienciasPt } from '../../lib/traducciones.js';
+
+const exps = await obtenerExperienciasPt();
+const porSlugEs = new Map(exps.map((e) => [e.slugEs, e]));
+const paseos = (...slugs) => slugs.map((s) => porSlugEs.get(s)).filter(Boolean);
+
+const alternos = {
+  es: 'https://patagoniaexperiencias.com/guias/puerto-piramides-el-pueblo-sonado-escondido-entre-acantilados-y-ballenas/',
+  pt: 'https://patagoniaexperiencias.com/pt-br/avistagem-de-baleias-puerto-piramides/',
+};
+
+const TEMPORADA = [
+  {
+    meses: 'Junho e julho',
+    titulo: 'As primeiras chegam',
+    texto:
+      'As baleias-franca entram no Golfo Nuevo e no San José para parir e amamentar. São poucas no começo e muitas estão com filhotes recém-nascidos. O golfo está frio e calmo, o povoado quase vazio e a chance de dividir a embarcação com pouca gente é a maior do ano.',
+  },
+  {
+    meses: 'Agosto a outubro',
+    titulo: 'O auge',
+    texto:
+      'É a melhor janela para embarcar. Há mães com filhotes já crescidos, machos em grupos de cortejo e o comportamento que todo mundo vem ver — o salto inteiro fora da água e a cauda levantada ao vento. Setembro e outubro são os meses mais procurados: reserve a navegação com antecedência.',
+  },
+  {
+    meses: 'Novembro',
+    titulo: 'As últimas semanas',
+    texto:
+      'Ainda há baleias e muito menos fila que em outubro. Os filhotes já nadam longe da mãe e as primeiras famílias começam a sair do golfo. É o mês em que a temporada de baleias se sobrepõe à dos pinguins de Punta Tombo, e por isso o melhor para quem quer as duas coisas na mesma viagem.',
+  },
+  {
+    meses: 'Dezembro a maio',
+    titulo: 'Sem navegação de baleias',
+    texto:
+      'Ao longo de dezembro as baleias vão embora e a navegação de avistagem fecha a temporada. Puerto Pirámides segue aberto: mergulho e snorkel com lobos-marinhos no verão, kayak no golfo e, em março e abril, as orcas de Punta Norte do outro lado da península.',
+  },
+];
+
+const BLOQUES = [
+  {
+    id: 'navegacao',
+    etiqueta: 'Junho a dezembro',
+    titulo: 'A navegação de avistagem de baleias',
+    texto:
+      'Dura cerca de uma hora e meia e sai da praia do próprio povoado: não há cais, então os barcos são levados até a água por tratores e você embarca com a areia debaixo dos pés. Em alguns passeios de dia inteiro à Península Valdés a navegação é opcional e se paga à parte, no próprio Pirámides — vale confirmar isso antes de reservar. Dentro do golfo as baleias costumam se aproximar sozinhas da embarcação, que então desliga o motor: essa é a parte que ninguém esquece.',
+    fichas: paseos('solo-ballenas-tour-y-traslados-a-peninsula-valdes', 'peninsula-valdes-sussanich-turismo'),
+  },
+  {
+    id: 'peninsula',
+    etiqueta: 'Patrimônio da UNESCO',
+    titulo: 'O circuito da península, a partir do povoado',
+    texto:
+      'Puerto Pirámides é o único povoado dentro da Península Valdés, reserva de 3.600 km² e Patrimônio Mundial da UNESCO desde 1999. Quem dorme ali tem uma vantagem concreta: o passeio de dia inteiro pela reserva — Centro de Interpretação do istmo Carlos Ameghino, Isla de los Pájaros, Caleta Valdés com os elefantes-marinhos e Punta Norte — pode sair do próprio Pirámides, sem os 105 km de ida e volta até Puerto Madryn.',
+    fichas: paseos('peninsula-valdes-sussanich-turismo', 'peninsula-valdes'),
+  },
+  {
+    id: 'lobos',
+    etiqueta: 'Todo o ano',
+    titulo: 'Punta Pirámide e os lobos-marinhos',
+    texto:
+      'A poucos quilômetros do povoado, no alto das falésias, fica o mirante de Punta Pirámide, com uma colônia de lobos-marinhos que está ali o ano inteiro. É meia tarde de passeio, com vista de cima para o golfo, e é o plano que resolve o dia em que o vento não deixa navegar — que acontece com alguma frequência e não é mau tempo: é o Golfo Nuevo funcionando como sempre.',
+    fichas: [],
+  },
+  {
+    id: 'mar',
+    etiqueta: 'Dezembro a março',
+    titulo: 'Mergulho, snorkel e kayak no Golfo Nuevo',
+    texto:
+      'Puerto Pirámides é um dos lugares clássicos da Argentina para o batismo de mergulho: água protegida, pouca corrente e lobos-marinhos que se aproximam por curiosidade. No verão também saem snorkel com lobos e kayak pela costa do golfo, logo depois do nascer do sol, quando o vento ainda não levantou. É a outra metade do destino, a que não depende das baleias.',
+    fichas: [],
+  },
+  {
+    id: 'praia',
+    etiqueta: 'O povoado',
+    titulo: 'O que é Puerto Pirámides fora do barco',
+    texto:
+      'São algumas centenas de habitantes, duas ruas de areia compacta, restaurantes com peixe do dia e um morro de onde se vê o golfo inteiro ao pôr do sol. Não espere uma cidade: não há caixa eletrônico confiável, o sinal de celular é irregular e quase tudo fecha fora da temporada. Leve dinheiro em espécie e combine os horários antes, que é o conselho que mais se repete entre quem já foi.',
+    fichas: [],
+  },
+  {
+    id: 'sem-barco',
+    etiqueta: 'Sem embarcar',
+    titulo: 'Ver baleias sem pegar barco: El Doradillo',
+    texto:
+      'Se o mar cancelar a navegação, ou se você não quiser embarcar, a alternativa não é um consolo: em El Doradillo, a cerca de 15 km de Puerto Madryn, as baleias passam a poucos metros da areia na maré alta, entre junho e dezembro. Vê-se da praia, de graça, sem reserva e sem barco. É um dos pouquíssimos lugares do mundo onde isso é possível.',
+    fichas: paseos('doradillo', 'el-doradillo-avistaje-costero-ballena-franca-austral'),
+  },
+];
+
+const faq = [
+  {
+    p: 'Onde sai a navegação de baleias em Península Valdés?',
+    r: 'Sai de Puerto Pirámides, o único porto autorizado para a avistagem embarcada de baleias-franca no Golfo Nuevo. O povoado fica dentro da reserva da Península Valdés, a cerca de 105 km de Puerto Madryn pelas rodovias RP-2 e RP-3.',
+  },
+  {
+    p: 'Quanto tempo dura a avistagem de baleias?',
+    r: 'A navegação em si dura cerca de uma hora e meia. Com o traslado de ida e volta desde Puerto Madryn e as paradas da reserva, o dia inteiro leva entre oito e onze horas, dependendo do passeio.',
+  },
+  {
+    p: 'Qual é o melhor mês para ver baleias em Puerto Pirámides?',
+    r: 'Setembro e outubro são o auge: mães com filhotes crescidos, grupos de cortejo e saltos fora da água. A temporada vai de junho a dezembro. Novembro tem menos gente e coincide com a volta dos pinguins a Punta Tombo, o que o torna o melhor mês para juntar as duas coisas.',
+  },
+  {
+    p: 'É melhor dormir em Puerto Pirámides ou em Puerto Madryn?',
+    r: 'Madryn tem hotéis, restaurantes e todas as agências, e é de onde saem quase todos os passeios: para uma viagem de três ou quatro dias, resolve melhor. Pirámides tem poucas vagas e pouca estrutura, mas coloca você a dez minutos do barco — faz sentido para quem quer a primeira navegação do dia, quem vai mergulhar vários dias ou quem prefere dormir dentro da reserva.',
+  },
+  {
+    p: 'Precisa pagar entrada para entrar na Península Valdés?',
+    r: 'Sim. A entrada da área protegida se paga no posto de controle do istmo Carlos Ameghino, na entrada da reserva, e costuma não estar incluída no preço do passeio. A navegação de baleias também se paga à parte em vários passeios de dia inteiro. Confirme os dois pontos antes de reservar.',
+  },
+  {
+    p: 'A navegação pode ser cancelada?',
+    r: 'Pode, e acontece: o vento do Golfo Nuevo fecha a navegação alguns dias por temporada. Por isso convém deixar um dia de folga no roteiro e não marcar o voo de volta para o dia seguinte ao da única data disponível. Se cancelar, El Doradillo e o mirante de Punta Pirámide resolvem o dia.',
+  },
+  {
+    p: 'Como chegar a Puerto Pirámides saindo do Brasil?',
+    r: 'Não há voo direto. A conexão habitual é por Buenos Aires e de lá um voo doméstico até Puerto Madryn (PMY), a 10 km da cidade, ou Trelew (REL), a 65 km. De Madryn até Pirámides são cerca de 105 km de asfalto, que quase sempre se fazem dentro do próprio passeio, com transporte e guia.',
+  },
+  {
+    p: 'Precisa falar espanhol para fazer o passeio?',
+    r: 'Não. Os passeios são guiados em espanhol e muitos operadores atendem em português. Na Patagonia Experiencias você reserva online, do Brasil, e tem atendimento em português pelo WhatsApp antes e depois da compra.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TouristAttraction',
+    name: 'Avistagem de baleias em Puerto Pirámides',
+    description:
+      'Puerto Pirámides, dentro da Península Valdés, é o único porto autorizado para a avistagem embarcada de baleias-franca-austral no Golfo Nuevo. A temporada vai de junho a dezembro e a navegação dura cerca de uma hora e meia.',
+    url: alternos.pt,
+    inLanguage: 'pt-BR',
+    isAccessibleForFree: false,
+    geo: { '@type': 'GeoCoordinates', latitude: -42.5744, longitude: -64.2847 },
+    containedInPlace: { '@type': 'TouristDestination', name: 'Península Valdés, Chubut, Argentina' },
+    touristType: ['Famílias', 'Casais', 'Amantes da natureza'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'pt-BR',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Patagônia argentina', item: 'https://patagoniaexperiencias.com/pt-br/' },
+      { '@type': 'ListItem', position: 2, name: 'Puerto Madryn e Península Valdés', item: 'https://patagoniaexperiencias.com/pt-br/o-que-fazer-em-puerto-madryn/' },
+      { '@type': 'ListItem', position: 3, name: 'Avistagem de baleias em Puerto Pirámides', item: alternos.pt },
+    ],
+  },
+];
+---
+<BaseLayout
+  titulo="Avistagem de baleias em Puerto Pirámides"
+  descripcion="Avistagem de baleias em Puerto Pirámides: a temporada mês a mês, como chegar de Puerto Madryn, quanto dura a navegação e o que fazer no povoado."
+  idioma="pt"
+  alternos={alternos}
+  schema={schema}
+>
+  <main>
+    <section class="bg-brand-oxford text-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <p class="text-brand-fuchsia text-xs font-black uppercase tracking-[0.3em] mb-4"><i class="fa-solid fa-location-dot mr-2"></i>Península Valdés · Chubut</p>
+        <h1 class="font-sans font-extrabold text-3xl sm:text-5xl leading-tight">Avistagem de baleias em Puerto Pirámides</h1>
+        <p class="text-white/75 text-lg max-w-3xl mt-5">É o único porto autorizado da Península Valdés, e de junho a dezembro é de onde se sai para encontrar as baleias-franca-austral no Golfo Nuevo. Este guia responde o que se pergunta antes de reservar: em que mês ir, como se chega, quanto dura a navegação, se vale dormir no povoado e o que fazer ali nos outros dias.</p>
+        <div class="flex flex-wrap gap-3 mt-7">
+          <a href="#temporada" class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white font-bold text-xs uppercase tracking-widest px-5 py-3 rounded-full hover:bg-white/20 transition-all"><i class="fa-solid fa-calendar-days"></i> A temporada mês a mês</a>
+          <a href="/pt-br/o-que-fazer-em-puerto-madryn/" class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white font-bold text-xs uppercase tracking-widest px-5 py-3 rounded-full hover:bg-white/20 transition-all"><i class="fa-solid fa-map"></i> Guia de Puerto Madryn</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <h2 class="font-sans font-extrabold text-2xl sm:text-3xl text-brand-oxford mb-5">Por que tudo sai de Puerto Pirámides</h2>
+      <div class="space-y-4 text-slate-700 leading-relaxed">
+        <p>Puerto Pirámides é o <strong>único povoado dentro da Península Valdés</strong> e o único porto habilitado para a avistagem embarcada de baleias no Golfo Nuevo. Não é uma escolha comercial: é onde a geografia deixa. O golfo entra na terra como uma baía protegida do mar aberto, e é exatamente isso que as baleias-franca procuram para parir — água calma, rasa e quente o suficiente para um filhote recém-nascido.</p>
+        <p>O resultado é que as duas coisas acontecem no mesmo lugar: <strong>o animal vem até perto da costa e o barco só precisa atravessar alguns minutos de água</strong>. Em quase nenhum outro destino de baleias do mundo a navegação é tão curta e tão certa.</p>
+        <p>O povoado fica a cerca de <strong>105 km de Puerto Madryn</strong>, pelas rodovias RP-2 e RP-3, com a entrada da reserva no meio do caminho. Na prática, quase ninguém chega sozinho: o trecho vem incluído nos passeios de dia inteiro, com transporte e guia.</p>
+      </div>
+    </section>
+
+    <section id="temporada" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <h2 class="font-sans font-extrabold text-2xl sm:text-3xl text-brand-oxford mb-2">A temporada de baleias, mês a mês</h2>
+      <p class="text-slate-600 mb-7 max-w-3xl">Os meses são do hemisfério sul. Para escolher as datas pelos outros animais — pinguins, orcas, elefantes-marinhos —, o <a href="/pt-br/melhor-epoca-fauna-patagonia/" class="text-brand-fuchsia font-semibold hover:underline">calendário da fauna</a> traz 33 espécies mês a mês.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {TEMPORADA.map((t) => (
+          <div class="bg-white border border-slate-200 rounded-2xl p-6">
+            <p class="text-brand-fuchsia text-[11px] font-bold uppercase tracking-widest mb-2">{t.meses}</p>
+            <h3 class="font-sans font-bold text-lg text-brand-oxford mb-2">{t.titulo}</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">{t.texto}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <h2 class="font-sans font-extrabold text-2xl sm:text-3xl text-brand-oxford mb-2">O que se faz em Puerto Pirámides</h2>
+      <p class="text-slate-600 mb-7 max-w-3xl">Seis coisas, com os passeios em português que levam a cada uma.</p>
+      <div class="space-y-6">
+        {BLOQUES.map((b) => (
+          <article id={b.id} class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+            <p class="text-brand-fuchsia text-[11px] font-bold uppercase tracking-widest mb-2">{b.etiqueta}</p>
+            <h3 class="font-sans font-extrabold text-xl sm:text-2xl text-brand-oxford mb-3">{b.titulo}</h3>
+            <p class="text-slate-600 leading-relaxed">{b.texto}</p>
+            {b.fichas.length > 0 && (
+              <div class="mt-5 pt-5 border-t border-slate-100">
+                <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2">Passeios</p>
+                <ul class="space-y-1.5">
+                  {b.fichas.map((p) => (
+                    <li>
+                      <a href={`/pt-br/experiencias/${p.slug}/`} class="text-brand-fuchsia font-semibold text-sm hover:underline inline-flex items-start gap-2">
+                        <i class="fa-solid fa-arrow-right text-[10px] mt-1.5"></i><span>{p.titulo}{p.duracion ? ` · ${p.duracion}` : ''}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <h2 class="font-sans font-extrabold text-2xl sm:text-3xl text-brand-oxford mb-5">Dormir no povoado ou em Puerto Madryn</h2>
+      <div class="space-y-4 text-slate-700 leading-relaxed">
+        <p>Para quem vem do Brasil, <strong>Puerto Madryn é a base natural</strong>: tem os hotéis, os restaurantes, as agências, o aeroporto a 10 km e o ônibus de Buenos Aires. Numa viagem de três ou quatro dias, dormir em Madryn e sair de lá todos os dias é o que menos complica.</p>
+        <p><strong>Pirámides compensa em três casos.</strong> Quem quer a primeira navegação da manhã, que é quando o golfo está mais liso. Quem vai mergulhar mais de um dia. E quem prefere dormir dentro da reserva, com o céu sem luzes e o som do mar — é um lugar bonito de verdade, não é só logística. Em troca: poucas vagas, reserva com muita antecedência na temporada alta e uma estrutura de povoado pequeno.</p>
+        <p>O que <strong>não</strong> convém é chegar sem reserva na alta temporada esperando resolver no lugar. De setembro a novembro o povoado trabalha cheio, e são algumas centenas de habitantes atendendo o pico de visitantes do ano.</p>
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <h2 class="font-sans font-extrabold text-2xl sm:text-3xl text-brand-oxford mb-5">Como chegar</h2>
+      <div class="space-y-4 text-slate-700 leading-relaxed">
+        <p>Do Brasil não há voo direto. A conexão se faz em <strong>Buenos Aires</strong> e de lá sai o voo doméstico, para <strong>Puerto Madryn (PMY)</strong>, a 10 km da cidade, ou para <strong>Trelew (REL)</strong>, a 65 km, com mais frequências. De Buenos Aires também há ônibus-leito, cerca de 18 horas.</p>
+        <p>De Puerto Madryn até Puerto Pirámides são <strong>cerca de 105 km</strong>, asfaltados, com o posto de controle do <strong>istmo Carlos Ameghino</strong> no meio — é ali que se paga a entrada da área protegida, que normalmente não está incluída no passeio. O Centro de Interpretação fica no mesmo ponto e vale a parada: dali se veem os dois golfos ao mesmo tempo.</p>
+        <p>Dentro da reserva, boa parte dos caminhos até os outros mirantes é de <strong>terra</strong>, com distâncias longas e sem sinal de celular em vários trechos. É o principal motivo para ir com transporte e guia na primeira viagem, e não de carro alugado.</p>
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 pb-12">
+      <h2 class="font-sans font-extrabold text-2xl text-brand-oxford mb-4">Perguntas frequentes</h2>
+      <div class="space-y-3">
+        {faq.map((f) => (
+          <details class="bg-white border border-slate-200 rounded-2xl p-5">
+            <summary class="font-sans font-bold text-brand-oxford cursor-pointer">{f.p}</summary>
+            <p class="mt-3 text-slate-600 leading-relaxed">{f.r}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 pb-16 text-center">
+      <a href="/pt-br/experiencias/" class="inline-flex items-center gap-2 bg-brand-fuchsia text-white font-bold text-sm uppercase tracking-widest px-7 py-3.5 rounded-full shadow-lg shadow-brand-fuchsia/30 hover:bg-brand-fuchsiaDark transition-all"><i class="fa-solid fa-compass"></i> Ver todos os passeios</a>
+      <p class="text-slate-500 text-sm mt-5">Está montando o destino inteiro? Veja <a href="/pt-br/o-que-fazer-em-puerto-madryn/" class="text-brand-fuchsia font-semibold hover:underline">o que fazer em Puerto Madryn e na Península Valdés</a>. Ainda escolhendo as datas? Veja a <a href="/pt-br/melhor-epoca-fauna-patagonia/" class="text-brand-fuchsia font-semibold hover:underline">melhor época para ver baleias, pinguins e orcas</a>. Quer o roteiro fechado? Veja o <a href="/pt-br/roteiro-patagonia-argentina/" class="text-brand-fuchsia font-semibold hover:underline">roteiro da Patagônia argentina dia a dia</a>. Vai entrar no vale galês? Veja <a href="/pt-br/o-que-fazer-em-trelew-e-gaiman/" class="text-brand-fuchsia font-semibold hover:underline">o que fazer em Trelew e Gaiman</a>.</p>
+    </section>
+  </main>
+</BaseLayout>

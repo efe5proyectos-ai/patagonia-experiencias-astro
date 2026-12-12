@@ -73,6 +73,20 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
 
 ## Para Marcelo
 
+- **Dos textos de guías de la revista tienen erratas que se ven en el sitio, y
+  se arreglan desde el admin en dos minutos (12/12).** Las dos están en la
+  guía *"Escultura del Dragón"* de Esquel: *(a)* una oración queda cortada en
+  seco —"uno de los nuevos íconos turísticos más fotografiados cerca de ."—,
+  le falta el lugar al final; y *(b)* un párrafo arranca con "a impresionante
+  Escultura del Dragón", sin la "L". El cuerpo de las guías lo escribe el
+  admin y no está en el repo, así que no lo puedo tocar yo. **No es urgente
+  pero sí visible:** es una de las dos guías del dragón y la página se usa
+  para compartir en redes. Dato que conviene saber: **el dragón de Esquel
+  (Laguna Carao, 17 metros) y el de Trevelin (4,5 metros, techo de la oficina
+  de turismo) son dos esculturas distintas del mismo artista**, no un
+  duplicado; las dos guías quedan, y les escribí títulos que las distinguen.
+
+
 - **Dos cosas chicas del 03/12, las dos de una respuesta tuya y cero
   trabajo mío.** *(a)* **Cuatro fotos del valle del Chubut están subidas y no
   las usa ninguna página**: `trelew-eisteddfod.jpg`, `trelew-mef-2.jpg`,
@@ -1445,13 +1459,70 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     obliga a un calco: obliga a que las dos páginas respondan la misma
     pregunta en su idioma.
 
-12. **Seis guías con la description corta.** El recorte nuevo cierra en fin de
-    oración, y en 6 de las 60 guías la primera oración del cuerpo es muy corta
-    y la segunda no entra en los 157 caracteres: quedan entre 81 y 109. No es
-    un error (una oración entera lee mejor que un corte ragged), pero esas 6
-    desaprovechan medio snippet. El arreglo es cargarles una `bajada` propia
-    en el admin, o escribirles la description a mano como se hizo con las
-    fichas. Es carga de datos.
+11c. **NUEVO — 27 de las 59 guías de la revista reciben UN SOLO enlace
+   interno en todo el sitio: el del listado `/guias/`.** Medido el 12/12
+   cruzando los enlaces `href="/guias/<slug>"` de las 305 páginas del build
+   contra las páginas informativas de `public/`. Las que más reciben son la de
+   Puerto Pirámides (201, porque entró al pie del `BaseLayout` el 11/12), el
+   campo de tulipanes y el dragón de Trevelin (29 cada una) y el Canal Beagle
+   y Tierra Mayor (24). Las 27 sueltas quedan colgadas de una sola página, y
+   **una página que recibe un único enlace desde un listado paginado es, para
+   Google, casi una huérfana**: es el mismo problema que el pendiente 3c
+   resolvió al revés (las informativas que no enlazaban ni una ficha).
+   **El caso más grande y el más fácil está medido:**
+   `/guias-de-viaje/peninsula-valdes/` tiene **7.790 palabras —es la página
+   más larga del sitio— y enlaza CERO guías de la revista**, aunque existen
+   las de Península Valdés, el Istmo Carlos Ameghino, El Doradillo, Punta
+   Loma y Puerto Pirámides, las cinco sobre sub-temas suyos. `/puerto-madryn`
+   enlaza 2, `/valle-del-chubut` 1 y `/esquel-trevelin` 1.
+   **Recomendación para la corrida que lo agarre:** el molde ya está escrito y
+   probado en el pendiente 3c —bloque de enlaces en el HTML, nunca por
+   JavaScript (pendiente 9b), sumando y sin reemplazar ningún enlace a
+   `/patagonia-experiencias#tour/`—. Arrancar por Valdés, que es donde el
+   desbalance es absurdo, y seguir por Madryn y el valle. **Ojo:** antes de
+   enlazar hay que leer si la informativa ya cuenta el mismo tema con el
+   mismo texto; ahí no es enlace lo que falta, es el solapamiento del
+   pendiente 11d.
+
+11d. **NUEVO — dos solapamientos en español entre una guía de la revista y una
+   informativa, los dos descubiertos en el cruce del 12/12 y ninguno
+   fabricado por el sitio.** *(a)* **Puerto Madryn tiene dos páginas en
+   español:** la informativa `/puerto-madryn` (2.042 palabras, title
+   "Excursiones en Puerto Madryn 2026", intención de compra) y la guía
+   `/guias/puerto-madryn-el-portal-al-oceano-salvaje…` (1.781 palabras,
+   editorial). **Mitigado el 12/12, no resuelto:** se le escribió a la guía el
+   title "Puerto Madryn: la guía de la revista" justamente para que no pelee
+   la consulta "qué hacer / excursiones en Puerto Madryn", que es la que
+   convierte y la que tiene que ganar la informativa. Si en Search Console
+   aparecen las dos alternándose en la misma consulta, lo correcto es
+   `canonical` de la guía a la informativa, pero **eso no se toca sin ver el
+   dato**, porque la guía tiene 1.781 palabras propias. *(b)* **Península
+   Valdés también tiene dos:** la informativa de 7.790 palabras y la guía de
+   796. Ahí el desbalance es tan grande que lo que corresponde es enlazar, no
+   canonicalizar (pendiente 11c). **La lección del método, que ya valió el
+   11/12 con Pirámides:** antes de escribir una página nueva en español hay
+   que cruzar el tema contra las 59 guías de la revista, no sólo contra
+   `public/`.
+
+12. **Seis guías con la description corta. — CERRADO el 12/12/2026**, y de
+    paso las 59. Se escribieron a mano el `<title>` y la meta description de
+    **las 59 guías de la revista** en `src/data/meta-guias.json`, con el mismo
+    molde de dos capas que `meta-es.json` + `titulos-es.json` de las fichas.
+    El problema era más grande de lo que decía este pendiente: además de las
+    seis cortas, **33 de las 59 descriptions terminaban en "…"** (recorte del
+    cuerpo) y **25 arrancaban en minúscula o con un signo**, o sea en mitad de
+    una oración; y **58 de los 59 títulos pasaban los 60 caracteres** que
+    Google muestra, con un máximo de 130. Ahora los títulos miden entre 47 y
+    72 con la marca (62 de promedio) y las descriptions entre 132 y 153, cero
+    repetidas. El `h1` y el diseño no se tocaron: la capa sólo pisa `<title>`,
+    `og:title` y la meta description, y el `headline` del `Article` sigue
+    siendo el título editorial, que es el que coincide con el `h1`. Una guía
+    nueva del admin sin entrada vuelve sola al fallback de antes, y el barrido
+    de mantenimiento la lista (ver pendiente 13).
+
+    *Detalle anterior del pendiente, que ya no aplica:* el recorte cerraba en
+    fin de oración y en 6 de las 60 guías la primera oración era muy corta, así
+    que quedaban entre 81 y 109 caracteres.
 13. **MANTENIMIENTO DE CADA CORRIDA — fichas nuevas sin description ni
     traducción.** Cruzar el sitemap contra las claves de `src/data/meta-es.json`
     y de `src/data/traducciones-pt.json` y escribir lo que falte. Una ficha que
@@ -1714,6 +1785,51 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **12/12/2026** — **Las 59 guías de la revista pasan a tener title y meta
+  description escritos a mano, y se cierra el cruce que pedía la corrida
+  anterior.** Capa nueva `src/data/meta-guias.json` (59 entradas, una por
+  guía) más 15 líneas en `src/pages/guias/[slug].astro` y tres controles
+  nuevos en `barrido-mantenimiento.mjs`. **Qué estaba mal, medido antes de
+  tocar:** 58 de los 59 títulos pasaban los 60 caracteres que Google muestra
+  (máximo 130, promedio 87 con la marca), **33 descriptions terminaban en
+  "…"** porque salían recortadas del cuerpo y **25 arrancaban en minúscula o
+  con un signo**, o sea en mitad de una oración —la de Lago Puelo abría con
+  "¿El motivo de su emancipación? Proteger un ecosistema…"—. **Después:**
+  títulos de 47 a 72 caracteres con la marca, palabra clave y lugar adelante;
+  descriptions de 132 a 153 escritas desde el cuerpo real de cada guía, con
+  el dato concreto que tiene cada una (los 26 km de Cerro Castor, las 30
+  pistas de La Hoya, los 240 metros de Piedra Parada, los 2.500 metros de
+  Punta Marqués, septiembre a abril en Punta Tombo); cero títulos y cero
+  descriptions repetidos. **El `h1`, el cuerpo y el diseño no se tocaron.**
+  Verificado con build real contra Firestore y **después del deploy leyendo
+  las 59 URLs de producción una por una: las 59 publican exactamente el title
+  y la description escritos, y las 59 siguen teniendo su `h1`.** Sitemap sin
+  cambios (329 URLs, no se agregó ninguna página). IndexNow para las 59:
+  Yandex 200, Bing 403 por decimoctava vez (pendiente 11).
+
+- **12/12/2026** — **Cruce de las 60 guías de la revista contra `/pt-br/` y
+  contra las informativas en español. Del lado del portugués no hay nada que
+  declarar: ya está todo emparejado.** Las **11 páginas informativas de
+  `/pt-br/`** (home, fauna, gastronomía, las cinco de destino, la Patagonia
+  general, el roteiro y Puerto Pirámides) **declaran las 11 su par en
+  español, y las 11 son recíprocas leídas desde los dos lados en producción**:
+  seis apuntan a páginas de `public/` (`/calendario-fauna/`,
+  `/que-comer-patagonia/`, `/que-hacer-patagonia/`, `/esquel-trevelin`,
+  `/puerto-madryn`, `/valle-del-chubut`), tres a páginas Astro
+  (`/que-hacer-en-el-calafate/`, `/que-hacer-en-ushuaia/`,
+  `/itinerario-patagonia/`), una a la home y una a la guía de la revista de
+  Pirámides, que es el par declarado el 11/12. **`pares-pt-guias.js` queda con
+  una sola entrada a propósito: no hay ninguna otra guía de la revista cuyo
+  tema responda una página pt existente.** Lo que sí salió del cruce fueron
+  dos hallazgos del lado español, los dos anotados como pendientes 11c y 11d:
+  **27 de las 59 guías reciben un único enlace interno** (el del listado) y
+  **hay dos solapamientos en español** (Puerto Madryn y Península Valdés,
+  informativa contra guía). Y **dos esculturas que parecían una guía
+  duplicada no lo son**: el dragón de Esquel y el de Trevelin son obras
+  distintas del mismo artista, igual que el Patagotitan del acceso norte de
+  Trelew y el Tyrannotitan de la Laguna Chiquichano. Las cuatro guías quedan,
+  con títulos que ahora las distinguen.
 
 - **11/12/2026** — **Puerto Pirámides pasa a existir en portugués, y la guía
   de la revista pasa a ser su par en español.** Un commit, una página nueva
@@ -5809,3 +5925,116 @@ corrida descubrió de casualidad que ese cruce nunca se hizo y que ahí puede
 haber más de un par listo para declarar en una línea —y, peor, algún duplicado
 ya publicado que nadie vio. Es media corrida de medición y puede valer más que
 una página nueva.
+
+### Corrida del 12/12/2026 — las 59 guías de la revista estrenan title y description escritos a mano
+
+**Mantenimiento primero.** `node scripts/barrido-mantenimiento.mjs` dio **132
+tours publicables y 132 meta descriptions escritas**, cero fichas nuevas del
+admin, cero `slugPt` duplicados o faltantes, cero títulos que la tabla
+`ACENTOS` cambiaría y **cero URLs de ficha que desaparecerían en el próximo
+deploy**. Siguen los tres de siempre sin consecuencia (el `-2` de la ruta
+galesa con peonías, el `cabalgatas-familiares-esquel` y los tres nombres de
+prestador sucios en el admin). **El admin no publica nada desde el 28/11**, así
+que los pendientes 13 y 15 quedan al día. El cruce de portugués cuenta **37
+fichas sin pt**, las mismas 37 del 10 y del 11/12.
+
+**Lo que pedía la corrida anterior era medir, y medir cambió el plan.** La
+recomendación del 11/12 era cruzar las 60 guías de la revista contra `/pt-br/`
+y contra las informativas en español, porque ese cruce nunca se había hecho y
+podía haber pares listos para declarar en una línea o duplicados ya
+publicados. **Se hizo, y del lado del portugués no había nada que declarar:**
+las 11 informativas de `/pt-br/` ya declaran su par en español y las 11 son
+recíprocas leídas desde los dos lados en producción. `pares-pt-guias.js` se
+queda con la única entrada del 11/12, y ahora eso es un dato verificado y no
+una sospecha: ninguna otra guía de la revista responde el tema de una página
+pt que exista.
+
+**Lo que el cruce sí destapó fue un agujero del lado español, y mucho más
+barato de arreglar que una página nueva: las 60 páginas de `/guias/` —el 18%
+del sitio— nunca habían tenido ni title ni description escritos.** Salían con
+el título editorial completo del admin, que mide entre 52 y 133 caracteres
+(58 de los 59 pasan los 60 que Google muestra), y con la description recortada
+del cuerpo por `src/lib/descripciones.js`: **33 de las 59 terminaban en "…"** y
+**25 arrancaban en minúscula o con un signo**, o sea en mitad de una oración.
+La de Lago Puelo abría con "¿El motivo de su emancipación? Proteger un
+ecosistema…", que no dice ni dónde queda el parque. Eran 59 snippets de
+Google escritos por un recorte automático.
+
+**El arreglo es la capa que las fichas ya tenían desde el 30 y el 31/10.**
+`src/data/meta-guias.json` declara, guía por guía, un `titulo` corto con la
+palabra clave y el lugar adelante y una `descripcion` escrita desde el cuerpo
+real de esa guía. `src/pages/guias/[slug].astro` la usa como primera capa y
+deja el recorte automático como fallback, así que **una guía nueva del admin
+no queda sin description: vuelve al comportamiento de antes**, y el barrido la
+lista para escribirla. **El `h1`, el cuerpo y el diseño no se tocaron**: la
+capa sólo pisa `<title>`, `og:title` y `<meta name="description">`, y el
+`headline` del `Article` sigue siendo el título editorial, que es el que
+coincide con el `h1` —si se cambiaba, el dato estructurado dejaba de describir
+la página—.
+
+**Cada description lleva el dato concreto que tiene esa guía y no otra**, que
+es lo que la hace distinta en la SERP: los 26 km que separan Cerro Castor de
+Ushuaia, las 30 pistas en anfiteatro de La Hoya, los 240 metros de la Piedra
+Parada, los 2.500 metros que Punta Marqués entra en el Atlántico, septiembre a
+abril en Punta Tombo, los 1.405 metros y la vuelta de 20 a 40 minutos de la
+confitería del Cerro Otto. Nada inventado: todo salió del cuerpo publicado, y
+las dos afirmaciones fuertes (la colonia continental más grande del mundo en
+Punta Tombo, el Patagotitan en el MEF) se verificaron contra el texto antes de
+escribirlas.
+
+**Tres cosas que el cruce dejó anotadas y que valen para las corridas que
+vienen.** *(a)* **27 de las 59 guías reciben un único enlace interno** en todo
+el sitio, el del listado `/guias/` —pendiente 11c—, y el caso más grotesco es
+que `/guias-de-viaje/peninsula-valdes/`, la página más larga del sitio con
+7.790 palabras, **enlaza cero guías de la revista** aunque existen las cinco de
+sus sub-temas. *(b)* **Hay dos solapamientos en español** entre informativa y
+guía, Puerto Madryn y Península Valdés —pendiente 11d—; el de Madryn se mitigó
+hoy mismo escribiéndole a la guía el title "Puerto Madryn: la guía de la
+revista", para que la consulta que convierte siga siendo de la informativa, y
+el `canonical` no se toca sin ver el dato en Search Console. *(c)* **Dos
+parejas de guías que parecían duplicados no lo son**: el dragón galés de
+Esquel (Laguna Carao, 17 metros) y el de Trevelin (4,5 metros, sobre la
+oficina de turismo) son dos esculturas distintas del mismo artista, y el
+Patagotitan del acceso norte y el Tyrannotitan de la Laguna Chiquichano son
+dos réplicas distintas en Trelew. Las cuatro quedan, con títulos que ahora las
+separan. De paso aparecieron dos erratas en el cuerpo de la guía del dragón de
+Esquel, que está en "Para Marcelo" porque el texto lo escribe el admin.
+
+**Qué se mide como resultado esperado.** *(a)* Lo primero y más directo es el
+**CTR de las guías en Search Console**: son 60 URLs que ya reciben
+impresiones y que hasta hoy mostraban un título cortado y un snippet que
+arrancaba a mitad de oración. El cambio no busca posiciones nuevas, busca que
+la impresión que ya existe se convierta en clic, así que **el dato a mirar es
+CTR por página en el informe de Rendimiento, comparando los 28 días antes y
+después del 12/12**. Es la medición más rápida de todo lo que se hizo este
+mes: no hay que esperar a que Google indexe nada nuevo, sólo a que vuelva a
+rastrear la página y reemplace el snippet, que suele ser de días a dos
+semanas. *(b)* Un efecto de segundo orden sobre **posiciones en las consultas
+de marca de lugar** ("cerro castor", "punta marqués", "laguna la zeta"), porque
+el title ahora tiene la palabra clave y el lugar adelante en vez de enterrados
+detrás de un subtítulo editorial. **Lo que no hay que esperar** es movimiento
+en las fichas de venta: las guías son contenido de arriba del embudo.
+
+**Verificado antes de pushear y después del deploy.** Antes: las 59 claves
+cruzan exactamente contra las 59 guías publicadas en Firestore (cero faltantes
+y cero sobrantes), cero títulos y cero descriptions repetidos, todos los
+largos en rango, y **build real contra Firestore —no `DATOS_LOCALES`— que
+genera las 305 páginas y en el que las 59 guías emiten exactamente el title y
+la description escritos**. Después del deploy: **las 59 URLs de producción
+leídas una por una, y las 59 publican el title y la description esperados y
+siguen teniendo su `h1`**; el sitemap sigue en **329 URLs** (no se agregó
+ninguna página); IndexNow para las 59: **Yandex 200 OK, Bing 403 por
+decimoctava vez** (pendiente 11, a la espera del token XML de Marcelo).
+
+**Qué quedó pendiente, y la recomendación para la corrida que viene:**
+**agarrar el pendiente 11c y empezar por Península Valdés.** Es la misma forma
+de trabajo del pendiente 3c, que ya está escrita y probada —bloque de enlaces
+en el HTML y no por JavaScript, sumando y sin reemplazar ningún enlace a
+`/patagonia-experiencias#tour/`—, pero al revés: ahora la informativa larga
+tiene que repartir hacia las guías de sus sub-temas. Con 7.790 palabras de
+autoridad acumulada y cero enlaces salientes a la revista, es el movimiento de
+enlazado interno con mejor relación esfuerzo/resultado que queda sin hacer.
+Arriba de la cola siguen las mismas dos decisiones que no son mías:
+**Caviahue–Copahue (3b)** y los **tres solapamientos de All Patagonia** del
+28/11, más las dos cosas chicas del 03/12 y las dos erratas de hoy, las cinco
+en "Para Marcelo".

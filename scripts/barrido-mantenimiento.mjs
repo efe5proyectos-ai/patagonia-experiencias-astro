@@ -108,6 +108,7 @@ const exps = conSlugsUnicos(activos.map((d) => ({
 const metaEs = leerJson('src/data/meta-es.json');
 const pt = leerJson('src/data/traducciones-pt.json');
 const titulosEs = leerJson('src/data/titulos-es.json');
+const metaGuias = leerJson('src/data/meta-guias.json');
 
 const bloque = (titulo, filas) => {
   console.log(`\n### ${titulo} (${filas.length})`);
@@ -123,6 +124,29 @@ bloque('Fichas SIN meta description en español — hay que escribirlas',
 
 bloque('Fichas SIN traducción al portugués (cruce por slug único)',
   exps.filter((e) => !pt[e.slug]).map((e) => `${e.slug} | ${e.destino} | ${e.proveedor}`));
+
+// Guías de la revista sin title ni description escritos a mano (12/12/2026).
+// La capa de `src/data/meta-guias.json` pisa el `<title>` y la meta
+// description de /guias/<slug>/. Sin entrada, la guía vuelve al fallback: el
+// título editorial completo (hasta 133 caracteres, que Google corta) y la
+// description recortada del cuerpo. Una guía nueva del admin aparece acá.
+const articulos = await leerColeccion('articulos');
+const guias = articulos
+  .filter((d) => d.activo !== false && d.publicado !== false)
+  .map((d) => ({ slug: d.slug || slugificar(d.titulo || d.id), titulo: d.titulo, destino: d.destino || d.categoria || '' }));
+
+console.log(`\nguías publicadas: ${guias.length} · claves meta-guias.json: ${Object.keys(metaGuias).length}`);
+
+bloque('Guías de la revista SIN title/description escritos a mano — hay que escribirlos',
+  guias.filter((g) => !metaGuias[g.slug]).map((g) => `${g.slug} | ${g.destino} | ${g.titulo}`));
+
+bloque('Claves de meta-guias.json que ya no corresponden a ninguna guía publicada',
+  Object.keys(metaGuias).filter((k) => !guias.some((g) => g.slug === k)));
+
+bloque('Entradas de meta-guias.json fuera de rango — title >72 o description fuera de 125-160',
+  Object.entries(metaGuias)
+    .filter(([, v]) => (v.titulo || '').length + 25 > 72 || (v.descripcion || '').length < 125 || (v.descripcion || '').length > 160)
+    .map(([k, v]) => `${k} → title ${(v.titulo || '').length + 25} · desc ${(v.descripcion || '').length}`));
 
 const slugsPt = Object.entries(pt).map(([k, v]) => [k, v.slugPt || '']);
 

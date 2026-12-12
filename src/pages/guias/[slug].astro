@@ -6,6 +6,7 @@ import { recortar, textoLimpio } from '../../lib/descripciones.js';
 import { conSlugsUnicos } from '../../lib/slugs.js';
 import { conTitulosLegibles } from '../../lib/titulos.js';
 import { parPtDeGuia } from '../../data/pares-pt-guias.js';
+import metaGuias from '../../data/meta-guias.json';
 
 export async function getStaticPaths() {
   const [guias, todas] = await Promise.all([obtenerGuias(), obtenerExperiencias()]);
@@ -25,7 +26,16 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
 const parPt = parPtDeGuia(guia.slug);
 const alternos = parPt ? { es: url, pt: parPt } : null;
 
-// Description: saca el HTML y evita repetir el título si el cuerpo arranca con él
+// Title y description del buscador. PRIMERA CAPA: `src/data/meta-guias.json`,
+// escrito a mano guía por guía (12/12/2026). El título editorial del admin
+// mide entre 52 y 133 caracteres y Google lo corta cerca de los 60, y la
+// description salía recortada del cuerpo: 33 de las 59 terminaban en "…" y 25
+// arrancaban en mitad de una oración. El `h1` y el diseño NO cambian: la capa
+// sólo pisa `<title>` y `<meta name="description">`.
+const escrito = metaGuias[guia.slug];
+
+// SEGUNDA CAPA (fallback): la de siempre, para una guía nueva del admin que
+// todavía no tenga su entrada escrita a mano.
 let textoPlano = guia.cuerpo.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const tituloCorto = guia.titulo.split(':')[0].trim();
 if (textoPlano.toLowerCase().startsWith(guia.titulo.toLowerCase())) textoPlano = textoPlano.slice(guia.titulo.length).trim();
@@ -33,7 +43,8 @@ else if (textoPlano.toLowerCase().includes(tituloCorto.toLowerCase().slice(0, 25
 // El recorte corta en fin de oracion o de palabra entera: hasta el 31/10/2026
 // las 59 guias publicaban la description cortada en mitad de una palabra
 // ("increibles mirad...", "actividades mas destaca...").
-const descripcion = recortar(textoLimpio(guia.bajada || textoPlano), 157);
+const descripcion = escrito?.descripcion || recortar(textoLimpio(guia.bajada || textoPlano), 157);
+const tituloSeo = escrito?.titulo || guia.titulo;
 
 const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: guia.titulo, image: guia.imagen,
@@ -48,7 +59,7 @@ const schema = [
     mainEntity: guia.faqs.map((f) => ({ '@type': 'Question', name: f.pregunta, acceptedAnswer: { '@type': 'Answer', text: f.respuesta } })) },
 ].filter(Boolean);
 ---
-<BaseLayout titulo={guia.titulo} descripcion={descripcion} imagen={guia.imagen} schema={schema} tipo="article" alternos={alternos}>
+<BaseLayout titulo={tituloSeo} descripcion={descripcion} imagen={guia.imagen} schema={schema} tipo="article" alternos={alternos}>
   <main>
     {guia.imagen && (
       <div class="relative h-[45vh] min-h-[320px] overflow-hidden">

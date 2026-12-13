@@ -1475,6 +1475,24 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    las de Península Valdés, el Istmo Carlos Ameghino, El Doradillo, Punta
    Loma y Puerto Pirámides, las cinco sobre sub-temas suyos. `/puerto-madryn`
    enlaza 2, `/valle-del-chubut` 1 y `/esquel-trevelin` 1.
+   **AVANCE DEL 13/12/2026: las dos páginas más grandes ya reparten, y van 14
+   enlaces nuevos a 12 guías.** *(a)* `/guias-de-viaje/peninsula-valdes/`
+   pasó de **0 a 11** enlaces a la revista con un bloque nuevo al final,
+   "Para seguir leyendo", agrupado por zona: Valdés, el istmo y Pirámides;
+   Madryn, El Doradillo y Punta Loma; Punta Tombo y las toninas de Rawson; y
+   el MEF, el Tyrannotitan de la Chiquichano y Bryn Gwyn. *(b)* `/puerto-madryn`
+   pasó de **2 a 5**: se le sumaron tres chips al bloque "Seguí explorando"
+   que ya existía —El Doradillo, Punta Loma y las toninas—, las tres de
+   lugares que la página ya nombra en el texto y no enlazaba. **De las 27
+   guías huérfanas, 9 dejaron de serlo**: Valdés, el istmo, El Doradillo,
+   Punta Loma, las toninas de Rawson, el MEF, el Tyrannotitan, Bryn Gwyn y la
+   guía de Puerto Madryn.
+   **Lo que queda de este pendiente:** `/valle-del-chubut` (1 enlace) y
+   `/esquel-trevelin` (1), que son las dos siguientes de la tabla, y después
+   las guías que ninguna informativa puede enlazar porque no hay página
+   informativa del destino —Bariloche, Santa Cruz, Comodoro, la estepa—, que
+   son otra conversación: ahí lo que falta no es enlace, es una informativa.
+
    **Recomendación para la corrida que lo agarre:** el molde ya está escrito y
    probado en el pendiente 3c —bloque de enlaces en el HTML, nunca por
    JavaScript (pendiente 9b), sumando y sin reemplazar ningún enlace a
@@ -6038,3 +6056,73 @@ Arriba de la cola siguen las mismas dos decisiones que no son mías:
 **Caviahue–Copahue (3b)** y los **tres solapamientos de All Patagonia** del
 28/11, más las dos cosas chicas del 03/12 y las dos erratas de hoy, las cinco
 en "Para Marcelo".
+
+### 13/12/2026 — El pendiente 11c arranca: las dos informativas más grandes dejan de ser pozos
+
+Agarré la recomendación que dejó escrita la corrida de ayer: **enlazado
+interno de las páginas informativas hacia las guías de la revista**, empezando
+por el caso más absurdo. `/guias-de-viaje/peninsula-valdes/` tiene **7.790
+palabras —es la página más larga del sitio— y enlazaba CERO guías**, aunque la
+revista tiene nota propia de casi todos los lugares que esa página resume.
+Hoy enlaza **once**, en un bloque nuevo al final —"Para seguir leyendo"—
+agrupado por zona igual que el bloque de fichas del 24/11: Península Valdés,
+el istmo Carlos Ameghino y Puerto Pirámides; Puerto Madryn, El Doradillo y
+Punta Loma; Punta Tombo y las toninas de Rawson; y el MEF, el Tyrannotitan de
+la Laguna Chiquichano y Bryn Gwyn. De yapa, `/puerto-madryn` pasó de 2 a 5:
+tres chips más en el bloque "Seguí explorando" que ya tenía —El Doradillo,
+Punta Loma y las toninas—, los tres lugares que la página nombra en el texto y
+no enlazaba.
+
+**Nueve de las 27 guías huérfanas dejaron de serlo.** Hasta hoy recibían un
+solo enlace en todo el sitio, el del listado paginado `/guias/`, que para
+Google es casi una huérfana. Ahora reciben además el enlace contextual de la
+informativa del destino, que es la que tiene el texto largo y las visitas.
+
+**Lo que se cuidó, que es lo mismo de siempre en este sitio.** *(a)* **No se
+tocó ni un enlace existente**: los enlaces a `/patagonia-experiencias#tour/`
+siguen todos donde estaban, así que el camino a la venta no cambió en ninguna
+de las dos páginas. *(b)* Los enlaces van **en el HTML, nunca por JavaScript**
+(pendiente 9b), y se verificó con Playwright a 1280 y a 390 px que los once
+sobreviven al montaje de React: 11 y 11. *(c)* **Las once URLs se verificaron
+con `curl` contra producción antes de escribirlas**: las once 200. *(d)* Cada
+bajada se escribió **desde el cuerpo real de la nota, leído en producción**, no
+desde la meta description: así aparecieron los datos que las diferencian —Playa
+Las Canteras y la fosa marina en El Doradillo, los 700 kilos y el aval del
+CONICET en el Tyrannotitan, "Loma Blanca" en galés para Bryn Gwyn, el delfín
+más chico del mundo en Rawson— y así se corrigió un dato que la meta
+description traía mal: **las toninas salen del Puerto de Rawson, que está a 6 km
+de la capital provincial, y Playa Unión está al lado; no "a 6 km de Playa
+Unión"**. *(e)* El diseño no se tocó: el bloque reusa el estilo del bloque de
+fichas con su propia clase (`.revista`), sin pisarlo.
+
+**Qué mido como resultado esperado.** *(a)* Lo directo es que **las nueve
+guías empiecen a recibir rastreo y posiciones propias**: hasta hoy colgaban de
+un listado paginado, y una página que recibe un único enlace desde ahí no
+acumula autoridad interna. El dato a mirar en Search Console, cuando esté
+conectado, son **impresiones y posición media de esas nueve URLs**, comparando
+28 días antes y después del 13/12. *(b)* Un efecto de segundo orden sobre la
+propia informativa de Valdés: una página de 7.790 palabras sin enlaces
+salientes temáticos es un callejón sin salida, y los enlaces de salida a
+contenido relacionado ayudan a que Google entienda de qué trata el conjunto.
+*(c)* **Lo que no hay que esperar** es movimiento en ventas: las guías son
+contenido de arriba del embudo y el camino a la reserva no cambió.
+
+**Verificado después del deploy:** las dos URLs de producción publican los
+enlaces (11 y 5), el sitemap sigue en **329 URLs** —no se agregó ninguna
+página— y el aviso a IndexNow salió para las tres URLs tocadas: **Yandex 202 y
+200, Bing 403 por decimonovena vez** (pendiente 11, a la espera del token XML
+de Marcelo).
+
+**Qué quedó pendiente, y la recomendación para la corrida que viene:**
+**seguir con el 11c en `/valle-del-chubut` y `/esquel-trevelin`**, que enlazan
+una guía cada una y son las dos que siguen en la tabla. El método ya está
+probado tres veces y no tiene vueltas. Ojo con una cosa que apareció hoy
+mirando la lista completa: **buena parte de las 18 guías que siguen huérfanas
+no las puede enlazar ninguna informativa, porque no existe la informativa del
+destino** —Bariloche y los siete lagos, Santa Cruz, Comodoro, la estepa del
+Chubut—; ahí lo que falta no es un enlace, es una página, y eso es decisión de
+contenido, no de enlazado. Arriba de la cola siguen las mismas decisiones que
+no son mías: **Caviahue–Copahue (3b)**, los **tres solapamientos de All
+Patagonia** del 28/11, las dos cosas chicas del 03/12, las dos erratas de la
+guía del dragón del 12/12 y el **Browser Cache TTL de Cloudflare**, todas en
+"Para Marcelo".

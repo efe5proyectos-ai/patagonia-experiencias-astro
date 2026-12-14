@@ -1407,6 +1407,17 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    encontró es `grep -rl <nombre> public/ src/` sobre cada archivo de una
    carpeta de imágenes, y conviene correrlo cada vez que se toca una carpeta.
 
+   *(e)* **Sumado el 14/12: `/esquel-trevelin` y `/valle-del-chubut` se
+   desbordan 30 px a lo ancho en un celular de 390 px.** Medido con Chromium:
+   las dos páginas tienen `scrollWidth` 420 contra un `innerWidth` de 390, o
+   sea que el lector tiene que arrastrar la página de costado. **No lo trajo
+   el bloque de la revista** —se midió igual en la versión de ayer, antes de
+   tocar nada, y el bloque nuevo mide exactamente 390—, así que es algo que ya
+   estaba y que conviene buscar cuando una corrida pase cerca: el sospechoso
+   habitual en estas dos plantillas es la tabla de temporadas o las fotos del
+   hero sin `max-width`. Valor bajo pero real: las dos son páginas de destino
+   con intención de compra y el tráfico de destino es mayoritariamente móvil.
+
 11. **Bing rechaza IndexNow.** Yandex acepta las URLs (200 OK); Bing y el
     endpoint compartido devuelven 403 `UserForbiddedToAccessSite` aunque la
     clave esté bien publicada y accesible. Falta reclamar el sitio en Bing
@@ -1492,6 +1503,32 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    las guías que ninguna informativa puede enlazar porque no hay página
    informativa del destino —Bariloche, Santa Cruz, Comodoro, la estepa—, que
    son otra conversación: ahí lo que falta no es enlace, es una informativa.
+
+   **AVANCE DEL 14/12/2026: la cordillera y el valle también reparten, y
+   aparecieron dos callejones sin salida nuevos.** Van **33 enlaces nuevos a
+   16 guías** en cuatro páginas que entre las cuatro enlazaban la revista dos
+   veces: `/esquel-trevelin` pasó de **1 a 11**, `/valle-del-chubut` de **1 a
+   7**, `/guias-de-viaje/esquel-trevelin/` de **0 a 10** y
+   `/guias-de-viaje/valle-del-chubut/` de **0 a 7**. **Doce guías más dejan de
+   ser huérfanas**: Los Alerces, La Hoya, Laguna La Zeta, el dragón de la
+   Laguna Carao, Piedra Parada, los tulipanes de Trevelin, el dragón de
+   Trevelin, Sierra Colorada, Lago Baguilt, Huemul Hielo, el Patagotitan del
+   acceso norte de Trelew y el dique Florentino Ameghino. **El hallazgo del
+   día:** `/guias-de-viaje/esquel-trevelin/` tiene **5.848 palabras** y hasta
+   hoy **no enlazaba ni una sola página del sitio** —sus nueve enlaces
+   internos iban todos al buscador de reservas con hash de prestador—, o sea
+   que era un callejón sin salida como `/aike` y `/cuotas`; la portada del
+   micrositio del valle estaba igual, con seis enlaces a fichas y nada más.
+   Las dos siguen sin footer compartido, pero ya reparten.
+   **Lo que queda de este pendiente, en orden:** *(a)* **las cinco páginas de
+   localidad del micrositio del valle** —Trelew, Gaiman, Dolavon, Rawson y 28
+   de Julio— enlazan **cero** guías de la revista cada una, y las cinco están
+   en el sitemap: Trelew tiene al MEF, al Patagotitan y al Tyrannotitan;
+   Gaiman, a Bryn Gwyn; Rawson, a las toninas. Es el mismo molde y es media
+   corrida. *(b)* **`/puerto-piramides` y las otras informativas chicas de
+   `public/`**, que todavía no se cruzaron. *(c)* Las guías que ninguna
+   informativa puede enlazar porque no existe la informativa del destino
+   —Bariloche, Santa Cruz, Comodoro, la estepa—, que son otra conversación.
 
    **Recomendación para la corrida que lo agarre:** el molde ya está escrito y
    probado en el pendiente 3c —bloque de enlaces en el HTML, nunca por
@@ -6126,3 +6163,85 @@ no son mías: **Caviahue–Copahue (3b)**, los **tres solapamientos de All
 Patagonia** del 28/11, las dos cosas chicas del 03/12, las dos erratas de la
 guía del dragón del 12/12 y el **Browser Cache TTL de Cloudflare**, todas en
 "Para Marcelo".
+
+### 14/12/2026 — La cordillera y el valle dejan de ser pozos, y aparecen dos callejones sin salida
+
+Seguí la recomendación que dejó la corrida de ayer: **pendiente 11c en
+`/valle-del-chubut` y `/esquel-trevelin`**. Al abrirlas apareció que el
+problema era el doble de grande de lo que decía la tabla: además de las dos
+landings, el sitio tiene **dos micrositios** de los mismos destinos
+—`/guias-de-viaje/esquel-trevelin/` y `/guias-de-viaje/valle-del-chubut/`—
+que no enlazaban la revista ni una vez. Las cuatro páginas quedaron hechas en
+la misma corrida: **33 enlaces nuevos a 16 guías**, de 2 enlaces a 35.
+
+**El hallazgo que vale más que el enlazado.**
+`/guias-de-viaje/esquel-trevelin/` tiene **5.848 palabras —es la cuarta
+página más larga del sitio— y no enlazaba NINGUNA otra página del dominio**:
+sus únicos nueve enlaces internos iban al buscador de reservas con hash de
+prestador. Es exactamente el caso de `/aike`, `/cuotas` y
+`/sumar-gastronomia` anotado en "Para Marcelo", pero en una página que está
+en el sitemap, que Google rastrea y que acumula más texto que casi todo el
+resto. La portada del micrositio del valle estaba igual (seis enlaces a
+fichas y nada más). Las dos ya reparten hacia la revista; lo que les sigue
+faltando es el footer compartido, que es decisión de Marcelo.
+
+**Qué se enlazó y cómo.** En Esquel, diez notas agrupadas en *Esquel y su
+entorno* (Los Alerces, La Hoya, Laguna La Zeta, el dragón de la Laguna Carao
+y Piedra Parada) y *Trevelin y el Valle 16 de Octubre* (los tulipanes, el
+dragón de la plaza, Sierra Colorada, Lago Baguilt y Huemul Hielo). En el
+valle, siete, agrupadas en *Trelew y Gaiman* (el MEF, el Patagotitan del
+acceso norte, el Tyrannotitan de la Chiquichano y Bryn Gwyn) y *el río
+Chubut, del mar a la estepa* (las toninas de Puerto Rawson y el dique
+Florentino Ameghino), más Punta Tombo que ya estaba. **Doce guías dejan de
+ser huérfanas.**
+
+**Lo que se cuidó, que es lo de siempre.** *(a)* **No se tocó ni un enlace
+existente**: los de `/patagonia-experiencias` y `/experiencias/` siguen todos
+donde estaban, así que el camino a la venta no cambió en ninguna de las
+cuatro. *(b)* Los enlaces van **en el HTML, nunca por JavaScript** (pendiente
+9b), verificado con Playwright a 1280 y a 390 px: 11, 7, 10 y 7 en los dos
+anchos. *(c)* **Las 16 URLs se verificaron con `curl` contra producción antes
+de escribirlas**: las 16 dieron 200. *(d)* Cada bajada se escribió **desde el
+cuerpo real de la nota, leído en producción**, no desde la meta description,
+y de ahí salieron los datos que diferencian a cada una: los 57 metros y 2.600
+años del Alerce Abuelo, la cota de 1.650 metros donde confluyen las 30 pistas
+de La Hoya, las 110 especies de aves de La Zeta, los 130 km y la RP 12 de
+Piedra Parada, el cerro Cónico de 2.271 metros y el 4x4 obligatorio de
+Baguilt, las 565 mil hectáreas del corredor de Huemul Hielo, los 17 km de
+Sierra Colorada. **Y quedó escrito en el texto que los dos dragones son dos
+esculturas distintas del mismo artista** (17–18 metros en la Laguna Carao,
+4,5 metros sobre el techo de la Secretaría de Turismo de Trevelin), que es la
+confusión que la corrida del 12/12 dejó anotada. *(e)* El diseño no se tocó:
+cada bloque reusa las clases y los colores de su página —`.kicker`/`.title`
+en las landings, `.bloque-tag`/`.grupo-titulo` en el micrositio de Esquel y
+el marcado `.tour` del bloque de fichas del 24/11 en el del valle—.
+
+**Qué mido como resultado esperado.** *(a)* Lo directo son **impresiones y
+posición media de las doce guías** que hasta hoy colgaban de un listado
+paginado, comparando 28 días antes y después del 14/12 en Search Console
+cuando esté conectado. Son guías de lugares con búsqueda propia y estacional
+—"la hoya nieve", "tulipanes trevelin octubre", "piedra parada escalada",
+"dique ameghino"—, así que el efecto debería verse antes en las de temporada.
+*(b)* Un efecto de segundo orden sobre el micrositio de Esquel: una página de
+5.848 palabras sin un solo enlace saliente le dice poco a Google sobre de qué
+trata el conjunto. *(c)* **Lo que no hay que esperar** es movimiento en
+ventas: las guías son contenido de arriba del embudo y el camino a la reserva
+no cambió.
+
+**Verificado después del deploy:** las cuatro URLs de producción publican los
+enlaces (11, 7, 10 y 7), el sitemap sigue en **329 URLs** —no se agregó
+ninguna página— y el aviso a IndexNow salió para las cuatro y para las cinco
+páginas de localidad del valle: **Yandex 200 OK, Bing 403 por vigésima vez**
+(pendiente 11, a la espera del token XML de Marcelo).
+
+**Qué quedó pendiente, y la recomendación para la corrida que viene:**
+**terminar el 11c con las cinco páginas de localidad del micrositio del
+valle** —Trelew, Gaiman, Dolavon, Rawson y 28 de Julio—, que enlazan cero
+guías cada una y que tienen el destinatario obvio a mano (el MEF, el
+Patagotitan y el Tyrannotitan para Trelew; Bryn Gwyn para Gaiman; las toninas
+para Rawson). Es el mismo molde, ya probado cuatro veces, y es media corrida.
+Después conviene **cruzar las informativas chicas de `public/` que todavía no
+se miraron**. Arriba de la cola siguen las mismas decisiones que no son mías:
+**Caviahue–Copahue (3b)**, los **tres solapamientos de All Patagonia** del
+28/11, las dos cosas chicas del 03/12, las dos erratas de la guía del dragón
+del 12/12 y el **Browser Cache TTL de Cloudflare**, todas en "Para Marcelo".

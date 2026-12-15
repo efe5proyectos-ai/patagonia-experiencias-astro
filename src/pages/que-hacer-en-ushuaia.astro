@@ -54,6 +54,9 @@ const BLOQUES = [
     texto:
       'Es el paseo que nadie se saltea. El parque empieza a 12 km de Ushuaia y protege la única franja de costa marina protegida del país: bosques de lenga, ñire y coihue que bajan hasta el agua, turbales, ríos y el canal Beagle de fondo. El punto que todo el mundo viene a buscar es la bahía Lapataia, donde la Ruta Nacional 3 termina de verdad —3.079 km después de Buenos Aires— y donde se corta el camino que viene desde Alaska: es el lugar más austral del continente al que se llega en auto. En el camino quedan la ensenada Zaratiegui, con el Correo del Fin del Mundo, y el lago Acigami (lago Roca), que se camina por la orilla. Medio día alcanza para el circuito clásico; a pie y en grupo chico se entra a las sendas donde no llega el micro. La entrada se paga aparte, tiene tarifa diferenciada para residentes argentinos y conviene sacarla online antes de salir.',
     fichas: paseos('parque-nacional-tierra-del-fuego', 'parque-nacional-tierra-del-fuego-all-patagonia', 'parque-nacional-tierra-del-fuego-y-tren-del-fin-del-mundo-opcional', 'parque-nacional-tierra-del-fuego-by-hike'),
+    guias: [
+      { url: '/guias/parque-nacional-tierra-del-fuego-donde-la-tierra-se-rinde-ante-el-oceano/', titulo: 'Parque Nacional Tierra del Fuego: donde la tierra se rinde ante el océano' },
+    ],
   },
   {
     id: 'tren',
@@ -62,6 +65,10 @@ const BLOQUES = [
     texto:
       'Es el tren a vapor de trocha angosta más austral del mundo y nació como tren de carga del presidio de Ushuaia: eran los presos los que iban a buscar leña al bosque a principios del siglo XX. Hoy hace un tramo turístico corto, de unos 45 minutos, que entra al parque por el valle del río Pipo y pasa por la cascada La Macarena. Es una visita histórica y breve, no una travesía de paisaje: rinde mucho más sumada al paseo del parque, el mismo día y con el mismo traslado, que contratada aparte. Con chicos suele ser lo más recordado del viaje, y la historia completa se cierra en el Museo Marítimo y del Presidio, en el edificio de la antigua cárcel, ya en la ciudad.',
     fichas: paseos('parque-nacional-tierra-del-fuego-y-tren-del-fin-del-mundo-opcional'),
+    guias: [
+      { url: '/guias/el-tren-del-fin-del-mundo-las-vias-de-la-historia-en-el-confin-de-la-tierra/', titulo: 'El Tren del Fin del Mundo: las vías de la historia' },
+      { url: '/guias/museo-del-fin-del-mundo-y-antiguo-presidio-los-muros-del-confinamiento/', titulo: 'Museo del Fin del Mundo y antiguo presidio' },
+    ],
   },
   {
     id: 'pinguinos',
@@ -70,6 +77,9 @@ const BLOQUES = [
     texto:
       'La colonia de la isla Martillo, en el canal Beagle, es la única de Tierra del Fuego que se visita, y tiene una ventaja que casi nadie conoce: los pingüinos papúa (gentoo) están en la isla todo el año, así que en julio se ven pingüinos en Ushuaia, algo que no pasa ni en Punta Tombo ni en Península Valdés, donde el magallánico sólo está de septiembre a marzo. Entre octubre y marzo llegan además los magallánicos y se ven las dos especies juntas. En barco chico, saliendo de Puerto Almanza en lugar del puerto de Ushuaia, el grupo es reducido y la aproximación mucho más cercana; no hay desembarco en la isla, el avistaje se hace desde el agua. El camino hasta Almanza por la Ruta J es la mitad del paseo: es el lado más remoto y más lindo de la isla.',
     fichas: paseos('avistaje-de-pinguinos-en-barco-pequeno', 'puerto-almanza-ruta-de-la-centolla-y-avistaje-de-pinguinos-en-barco-pequeno'),
+    guias: [
+      { url: '/guias/pinguinera-de-isla-martillo-una-caminata-entre-los-duenos-del-sur/', titulo: 'Pingüinera de isla Martillo, en el canal Beagle' },
+    ],
   },
   {
     id: 'beagle',
@@ -78,6 +88,11 @@ const BLOQUES = [
     texto:
       'El canal que Darwin cruzó en 1833 a bordo del HMS Beagle es la imagen de Ushuaia. Las navegaciones salen del puerto, en pleno centro, y pasan por la isla de los Lobos y la isla de los Pájaros —lobos marinos de uno y dos pelos, cormoranes imperiales en colonia— hasta el faro Les Éclaireurs, el faro colorado y blanco que todos llaman "del fin del mundo" (el verdadero está en la isla de los Estados y no se visita). Duran entre dos y cuatro horas y salen casi todos los días del año, con viento. Esta navegación no la vendemos: se contrata en el puerto o en las agencias de la avenida Maipú, y es fácil de conseguir en el lugar. Lo que sí ofrecemos es el otro lado del mismo canal —Puerto Almanza, en barco chico y con la colonia de pingüinos—, que es el programa de quien prefiere grupo reducido a barco grande.',
     fichas: paseos('puerto-almanza-ruta-de-la-centolla-y-avistaje-de-pinguinos-en-barco-pequeno'),
+    guias: [
+      { url: '/guias/canal-beagle-navegando-la-frontera-azul-de-los-andes/', titulo: 'Canal Beagle: navegando la frontera azul de los Andes' },
+      { url: '/guias/isla-de-los-lobos-e-isla-de-los-pajaros-los-santuarios-salvajes-del-canal-beagle/', titulo: 'Isla de los Lobos e isla de los Pájaros: los santuarios del canal' },
+      { url: '/guias/faro-les-eclaireurs-el-centinela-de-la-frontera-azul/', titulo: 'Faro Les Éclaireurs: el centinela de la frontera azul' },
+    ],
   },
   {
     id: 'sendas',
@@ -86,6 +101,10 @@ const BLOQUES = [
     texto:
       'La laguna Esmeralda es la caminata emblemática del destino y la puerta de entrada de quien nunca hizo trekking: 9 km ida y vuelta, unos 220 m de desnivel y cerca de cuatro horas de movimiento, por bosque de lenga, turbales y un valle glaciario viejo, hasta una laguna color turquesa con el glaciar Albino de fondo. No tiene dificultad técnica, pero tiene barro: calzado y campera impermeables son obligatorios, en cualquier época. Quien quiere menos esfuerzo se queda en las sendas del Parque Nacional; quien quiere más sube al glaciar Martial, en los cerros arriba de la ciudad, con vista al canal —el tramo a pie funciona igual cuando la aerosilla no está operando, que pasa seguido—. Si la Esmeralda queda corta, el mismo valle sigue hacia arriba: la subida al glaciar Ojo del Albino es de 8 a 9 horas, de alta dificultad y con una escalada técnica corta al final, sólo para gente con experiencia y buen estado físico. Más cerca de la ciudad, los Balcones del Susana suben desde el barrio Costa Susana por bosque de lenga hasta un mirador con panorámica de 360° de Ushuaia y el canal Beagle, y las Lagunas Gemelas, en el paso Garibaldi, son 4 km ida y vuelta entre barro y roca hasta un mirador natural sobre las dos lagunas. Y para quien no camina o no tiene el día, la laguna también se ve desde arriba: el sobrevuelo en helicóptero sale del aeroclub, cruza la bahía de Ushuaia, el monte Olivia y el valle Carbajal, y son 15 minutos de vuelo sobre el mismo valle glaciario que se recorre a pie.',
     fichas: paseos('trekking-laguna-esmeralda', 'trekking-laguna-esmeralda-vertice-expediciones', 'heliexperience-laguna-esmeralda', 'trekking-glaciar-ojo-del-albino', 'trekking-balcones-del-susana', 'trekking-lagunas-gemelas', 'parque-nacional-tierra-del-fuego-by-hike'),
+    guias: [
+      { url: '/guias/laguna-esmeralda-el-espejo-de-hielo-oculto-en-los-andes-fueguinos/', titulo: 'Laguna Esmeralda: el espejo de hielo de los Andes fueguinos' },
+      { url: '/guias/glaciar-martial-el-balcon-natural-del-fin-del-mundo/', titulo: 'Glaciar Martial: el balcón natural del fin del mundo' },
+    ],
   },
   {
     id: 'packrafting',
@@ -94,6 +113,7 @@ const BLOQUES = [
     texto:
       'El río Olivia baja de los Andes fueguinos, a pocos kilómetros de Ushuaia, y es donde se hace la travesía más distinta del destino: una caminata de aproximación por bosque nativo y turbales hasta el punto de embarque y, desde ahí, el descenso del río en packraft individual —un bote inflable liviano, de una persona, que se lleva en la mochila en el tramo a pie—. No pide experiencia previa, va con guía certificado en trekking, náutica y primeros auxilios en zona agreste, y tiene una parada de almuerzo en una playa natural en el medio del valle. Es el programa de quien ya caminó la Esmeralda y quiere salir del circuito de los micros.',
     fichas: paseos('packrafting-rio-olivia'),
+    guias: [],
   },
   {
     id: 'lagos',
@@ -102,6 +122,7 @@ const BLOQUES = [
     texto:
       'Hacia el norte, la Ruta 3 sube al paso Garibaldi, el mirador más abierto de la isla, con los lagos Escondido y Fagnano abajo. El Fagnano tiene más de 100 km de largo y cruza la frontera con Chile: es el lago más grande de Tierra del Fuego y casi no tiene gente en la orilla. El día completo en 4x4 se sale de la ruta y entra en huellas de turbal y bosque donde no pasa un auto común, con almuerzo en refugio en el medio. Es el programa de quien quiere paisaje remoto y aventura de verdad sin caminar: dificultad baja, sin exigencia física, y funciona todo el año —en invierno, con nieve—. En el mismo valle, del otro lado del paso, está la cabalgata a orillas del lago Escondido: una hora a caballo criollo por bosque de lenga hasta la costa, con baqueano y snack de campo, apta para todas las edades y sin saber andar.',
     fichas: paseos('lagos-off-road', 'lagos-4x4-off-road', 'lagos-escondido-y-fagnano', 'cabalgata-en-lago-escondido-1-hora'),
+    guias: [],
   },
   {
     id: 'centolla',
@@ -110,6 +131,7 @@ const BLOQUES = [
     texto:
       'La centolla es el plato de Ushuaia, y la diferencia entre comerla en un restaurante del centro y comerla en Puerto Almanza es la misma que hay entre un pescado de pescadería y un pescado de puerto. Almanza es el pueblo de pescadores más austral del país, a unas dos horas de Ushuaia por la Ruta J, con una sola calle, cultivos de mejillones, lanchas y las trampas de centolla en la orilla. La travesía costera es la llamada Ruta de la Centolla, con vista a Puerto Williams, en Chile, y a la isla Gable. La temporada de pesca va del otoño al invierno, que es cuando se come fresca; en verano buena parte de lo que se sirve es congelado, lo que no es un problema pero conviene saberlo antes de pagar precio de fresca.',
     fichas: paseos('sabores-del-beagle', 'puerto-almanza-ruta-de-la-centolla-y-avistaje-de-pinguinos-en-barco-pequeno'),
+    guias: [],
   },
   {
     id: 'invierno',
@@ -118,6 +140,10 @@ const BLOQUES = [
     texto:
       'Ushuaia es el destino de nieve más austral del planeta y el de temporada más larga de Sudamérica. El Cerro Castor está a 26 km de la ciudad por la Ruta 3, suele abrir de junio a comienzos de octubre y es uno de los pocos centros del mundo con base casi a nivel del mar, lo que le da nieve seca con poca altura. Fuera del esquí, el invierno tiene trineo tirado por perros, caminata con raquetas y motos de nieve en los valles de Tierra Mayor y Valle de Lobos, a mitad de camino del Castor. Esas actividades se contratan en la ciudad: de nuestro catálogo, lo que funciona bien en invierno son los pingüinos en barco calefaccionado, el Parque Nacional y los lagos en 4x4. Ojo con julio: son las vacaciones de invierno de todo el país y es la semana más cara y más llena del año.',
     fichas: paseos('avistaje-de-pinguinos-en-barco-pequeno', 'lagos-off-road', 'lagos-4x4-off-road'),
+    guias: [
+      { url: '/guias/cerro-castor-el-invierno-perfecto-existe-en-el-fin-del-mundo/', titulo: 'Cerro Castor: el invierno perfecto en el fin del mundo' },
+      { url: '/guias/valle-de-tierra-mayor-el-corazon-blanco-y-mistico-de-la-patagonia/', titulo: 'Valle de Tierra Mayor: el corazón blanco de la Patagonia' },
+    ],
   },
   {
     id: 'antartida',
@@ -126,6 +152,7 @@ const BLOQUES = [
     texto:
       'Más del 90% de los cruceros que van a la Antártida salen del puerto de Ushuaia, porque desde acá el cruce del pasaje de Drake es el más corto del mundo: unos dos días de navegación hasta la península Antártica. La temporada va de noviembre a marzo, los viajes duran entre 10 y 20 días y los precios arrancan en varios miles de dólares: no es una excursión y no se compra sobre la hora, aunque existen plazas de último momento que se negocian en el propio puerto cuando un barco sale con camarotes libres. Para la mayoría queda como proyecto futuro, pero conviene entender que la ciudad entera gira alrededor de ese puerto: es lo que explica la cantidad de hoteles, restaurantes y locales de equipamiento que tiene una ciudad de 80 mil habitantes.',
     fichas: [],
+    guias: [],
   },
 ];
 
@@ -313,6 +340,20 @@ const schema = [
                     <li>
                       <a href={`/experiencias/${p.slug}/`} class="text-brand-fuchsia font-semibold text-sm hover:underline inline-flex items-start gap-2">
                         <i class="fa-solid fa-arrow-right text-[10px] mt-1.5"></i><span>{p.titulo}{p.duracion ? ` · ${p.duracion}` : ''}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {b.guias.length > 0 && (
+              <div class="mt-5 pt-5 border-t border-slate-100">
+                <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2">Guías de viaje</p>
+                <ul class="space-y-1.5">
+                  {b.guias.map((g) => (
+                    <li>
+                      <a href={g.url} class="text-slate-600 font-semibold text-sm hover:text-brand-fuchsia hover:underline inline-flex items-start gap-2">
+                        <i class="fa-solid fa-book-open text-[10px] mt-1.5"></i><span>{g.titulo}</span>
                       </a>
                     </li>
                   ))}

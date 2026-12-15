@@ -1520,7 +1520,8 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    que era un callejón sin salida como `/aike` y `/cuotas`; la portada del
    micrositio del valle estaba igual, con seis enlaces a fichas y nada más.
    Las dos siguen sin footer compartido, pero ya reparten.
-   **Lo que queda de este pendiente, en orden:** *(a)* **las cinco páginas de
+   **Lo que queda de este pendiente, en orden (al 15/12 sigue abierto todo
+   esto menos Ushuaia):** *(a)* **las cinco páginas de
    localidad del micrositio del valle** —Trelew, Gaiman, Dolavon, Rawson y 28
    de Julio— enlazan **cero** guías de la revista cada una, y las cinco están
    en el sitemap: Trelew tiene al MEF, al Patagotitan y al Tyrannotitan;
@@ -1529,6 +1530,43 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    `public/`**, que todavía no se cruzaron. *(c)* Las guías que ninguna
    informativa puede enlazar porque no existe la informativa del destino
    —Bariloche, Santa Cruz, Comodoro, la estepa—, que son otra conversación.
+
+   **AVANCE DEL 15/12/2026: la guía de Ushuaia reparte, y son once guías
+   huérfanas de un saque — el bloque más grande que quedaba.**
+   `/que-hacer-en-ushuaia/` pasó de **0 a 11** enlaces a la revista. Las once
+   son las guías del destino: Parque Nacional Tierra del Fuego, el Tren del
+   Fin del Mundo, el Museo del Fin del Mundo y antiguo presidio, la pingüinera
+   de isla Martillo, el canal Beagle, la isla de los Lobos y de los Pájaros,
+   el faro Les Éclaireurs, la laguna Esmeralda, el glaciar Martial, el Cerro
+   Castor y el valle de Tierra Mayor. **Las once las nombraba el texto de la
+   página y ninguna estaba enlazada.** No se escribió marcado nuevo: se le
+   sumó a cada bloque de "Qué hacer" la lista `guias` que **ya existía en
+   `/que-hacer-en-el-calafate/`**, con el mismo componente, así que el molde de
+   las informativas en Astro es copiar ese campo y su render.
+
+   **CORRECCIÓN DEL MÉTODO, y es la que hizo aparecer este caso:** el barrido
+   de huérfanas que se venía haciendo buscaba `href="/guias/<slug>"` en el
+   HTML, y **en las páginas de Astro el enlace no se escribe así**: vive como
+   `url:` dentro de un array de datos y recién el componente lo convierte en
+   `href`. Por eso `/que-hacer-en-el-calafate/` figuraba como que no enlazaba
+   nada cuando en realidad enlaza ocho guías, y por eso las once de Ushuaia no
+   habían salido en el cruce del 12/12, que miró sólo `public/`. **El barrido
+   correcto es buscar la cadena `/guias/<slug>/` en `public/` y en `src/`, sin
+   pedir `href=`.** Hecho así, al 15/12 quedan **28 guías huérfanas**:
+   las 11 de Ushuaia que se resolvieron hoy y **17 que siguen abiertas**.
+
+   **Las 17 que quedan, agrupadas por lo que les falta:** *(a)* **siete de la
+   cordillera de Río Negro y Neuquén** (Circuito Chico, Cerro Catedral, Cerro
+   Otto, Colonia Suiza, joyas lacustres, Lago Puelo y el camino de los Siete
+   Lagos), *(b)* **cinco de la costa sur** (Comodoro Rivadavia, Rada Tilly,
+   Punta Marqués, Rocas Coloradas y Cabo Dos Bahías), *(c)* **dos de Santa
+   Cruz** (Puerto San Julián y los bosques petrificados de Jaramillo) y *(d)*
+   **tres de la estepa y la Ruta 25** (Los Altares, el bosque petrificado de
+   Sarmiento y la pesca en el río Senguer). **De las 17, las únicas que puede resolver una página
+   que ya existe son Los Altares y el dique —el corredor de la Ruta 25— desde
+   el micrositio del valle;** para las otras 15 no hay informativa del destino
+   y lo que falta no es el enlace, es la página: eso es el punto (c) de abajo
+   y es otra conversación.
 
    **Recomendación para la corrida que lo agarre:** el molde ya está escrito y
    probado en el pendiente 3c —bloque de enlaces en el HTML, nunca por
@@ -6245,3 +6283,60 @@ se miraron**. Arriba de la cola siguen las mismas decisiones que no son mías:
 **Caviahue–Copahue (3b)**, los **tres solapamientos de All Patagonia** del
 28/11, las dos cosas chicas del 03/12, las dos erratas de la guía del dragón
 del 12/12 y el **Browser Cache TTL de Cloudflare**, todas en "Para Marcelo".
+
+
+### Corrida del 15/12/2026 — la guía de Ushuaia enlaza sus once notas de la revista
+
+**Qué agarré y por qué.** Lo de más arriba sin resolver era el pendiente 11c,
+y la bitácora del 14/12 recomendaba seguir por las cinco páginas de localidad
+del valle. Antes de escribir nada volví a medir qué guías están huérfanas, y
+ahí apareció un error de método que cambió la elección: **el barrido buscaba
+`href="/guias/"` y las páginas de Astro no escriben el enlace así** —lo
+guardan como `url:` en un array de datos—. Corregido el barrido,
+`/que-hacer-en-el-calafate/` resultó que ya enlazaba ocho guías y
+**`/que-hacer-en-ushuaia/` enlazaba cero, con once guías del destino
+huérfanas**: Tierra del Fuego, el tren, el presidio, isla Martillo, el
+Beagle, la isla de los Lobos, el faro, la Esmeralda, el Martial, el Castor y
+Tierra Mayor. Once de las veintiocho huérfanas de todo el sitio en una sola
+página, contra una de las veintiocho en las cinco del valle (sólo Los
+Altares). Elegí Ushuaia.
+
+**Qué hice.** Le sumé a cada bloque de "Qué hacer" su lista `guias`, con el
+mismo campo, el mismo componente y el mismo marcado que ya usaba El Calafate:
+cero diseño nuevo, cero CSS nuevo. El reparto sigue el texto de la página —el
+parque y Lapataia; el tren con el presidio, que es su historia; la isla
+Martillo; el Beagle con la isla de los Lobos y el faro; la Esmeralda con el
+Martial; el Castor con Tierra Mayor—, así que cada enlace sale del párrafo
+que ya nombraba el lugar. **No se tocó ningún enlace existente**: ni a las
+fichas de `/experiencias/` ni a la app de reservas. Las once URLs
+verificadas con `curl` contra producción antes de tocar nada (200 las once),
+build con `DATOS_LOCALES=1 npx astro build` y renderizado con Chromium a
+1280 y a 390 px: 51 enlaces, un solo `h1`, sin desborde horizontal y sin
+errores de JavaScript. Verificado después del deploy: producción publica los
+once.
+
+**Qué mido como resultado esperado.** Impresiones y posición media de las
+once guías, 28 días antes y después del 15/12, cuando Search Console esté
+conectado. Son guías con búsqueda propia y fuerte estacionalidad —"tren del
+fin del mundo", "cerro castor nieve", "laguna esmeralda trekking", "faro les
+éclaireurs"—, así que el efecto debería verse primero en las de temporada de
+verano, que es la que arranca ahora. Efecto de segundo orden: Ushuaia es de
+los destinos más buscados por el brasileño y la informativa en español ahora
+le dice a Google de qué habla el conjunto. **Lo que no hay que esperar** es
+movimiento en ventas: el camino a la reserva no cambió en nada.
+
+**Qué quedó pendiente.** Sigue abierto el 11c con **17 guías huérfanas**, y
+el barrido corregido las ordena solas: las únicas dos que puede resolver una
+página existente son **Los Altares y el dique Florentino Ameghino desde el
+micrositio del valle** (el corredor de la Ruta 25), y las otras 15 —la cordillera de Río Negro,
+la costa sur, Santa Cruz, la estepa— **no necesitan un enlace sino una página
+informativa del destino que no existe**. Esa es la conversación que conviene
+abrir. La corrida que siga puede cerrar *(a)* las cinco páginas de localidad
+del valle, que es media corrida y suma unos 22 enlaces internos aunque
+de-huerfanice una sola guía, y de paso meter Los Altares en Dolavon y en 28 de
+Julio. IndexNow avisó por la página modificada: **Yandex 200 OK, Bing 403 por
+vigésima primera vez** (pendiente 11, esperando el token XML de Marcelo).
+Arriba de la cola siguen las decisiones que no son mías: **Caviahue–Copahue
+(3b)**, los tres solapamientos de All Patagonia del 28/11, las dos cosas
+chicas del 03/12, las dos erratas de la guía del dragón del 12/12 y el
+**Browser Cache TTL de Cloudflare**, todas en "Para Marcelo".

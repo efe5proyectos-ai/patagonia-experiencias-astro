@@ -73,6 +73,26 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
 
 ## Para Marcelo
 
+- **Quedan 16 notas de la revista que ninguna página del sitio puede enlazar,
+  y la solución no es un enlace sino una página que no existe (16/12).** Desde
+  el 13/12 vengo repartiendo enlaces internos hacia las notas de la revista y
+  hoy se terminó lo que se podía hacer con las páginas que ya existen: de 27
+  notas que recibían un solo enlace quedan **16 que no reciben ninguno**, y
+  todas por el mismo motivo —no hay página informativa del destino del que
+  hablan—. Agrupadas: **siete de Bariloche y la cordillera de Río Negro y
+  Neuquén** (Circuito Chico, Catedral, Cerro Otto, Colonia Suiza, Isla
+  Victoria, Lago Puelo y los Siete Lagos), **cinco de la costa sur de Chubut**
+  (Comodoro Rivadavia, Rada Tilly, Punta Marqués, Rocas Coloradas y Cabo Dos
+  Bahías), **dos de Santa Cruz** (Puerto San Julián y Jaramillo) y **dos de la
+  estepa** (el bosque petrificado de Sarmiento y la pesca en el río Senguer).
+  **Mi recomendación, si querés abrir una sola:** la **costa sur**. Son cinco
+  notas de un mismo destino, es Chubut —o sea tu provincia y tus prestadores—,
+  y una informativa tipo "Qué hacer en Comodoro Rivadavia y Rada Tilly" las
+  levantaría a las cinco de un saque, con el mismo molde que ya funciona en
+  Madryn y en Ushuaia. Bariloche es el grupo más grande pero es otra provincia
+  y hoy no tenés oferta propia ahí. **Decime si abrimos la de la costa sur y la
+  escribo**; si no, las 16 se quedan como están y lo damos por cerrado.
+
 - **Dos textos de guías de la revista tienen erratas que se ven en el sitio, y
   se arreglan desde el admin en dos minutos (12/12).** Las dos están en la
   guía *"Escultura del Dragón"* de Esquel: *(a)* una oración queda cortada en
@@ -1567,6 +1587,34 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    el micrositio del valle;** para las otras 15 no hay informativa del destino
    y lo que falta no es el enlace, es la página: eso es el punto (c) de abajo
    y es otra conversación.
+
+   **AVANCE DEL 16/12/2026: las cinco páginas de localidad del valle reparten,
+   y con eso se cierra todo lo que el 11c podía resolver con páginas que ya
+   existen.** Trelew, Gaiman, Dolavon, Rawson y 28 de Julio enlazaban **cero**
+   notas de la revista cada una, estando las cinco en el sitemap. Ahora suman
+   **24 enlaces nuevos**: Trelew 7 (MEF, Patagotitan, Tyrannotitan, Punta
+   Tombo, toninas, El Doradillo y Valdés), Gaiman 4 (Bryn Gwyn, MEF, Punta
+   Tombo, toninas), Dolavon 4 (el dique Florentino Ameghino —que regula el río
+   que llena sus canales—, MEF, Punta Tombo, toninas), Rawson 4 (toninas, El
+   Doradillo, Valdés, MEF) y 28 de Julio 5 (los tulipanes de Trevelin que su
+   propio texto compara con los suyos, el dique, Los Altares, Valdés,
+   toninas). Mismo bloque "Para seguir leyendo" y mismo marcado `.tour` de la
+   portada del micrositio: cero diseño nuevo. **Los Altares deja de ser
+   huérfana y quedan 16.** El dique ya había dejado de serlo el 14/12: la nota
+   del 15/12 que lo contaba entre los dos resolubles estaba desactualizada.
+
+   **Lo que queda del 11c, al 16/12:** *(a)* las informativas chicas de
+   `public/` que todavía no se cruzaron —`/puerto-piramides` y compañía—, que
+   es trabajo chico; y *(b)* **las 16 huérfanas, que ya no las resuelve ningún
+   enlace**: ninguna tiene una página informativa del destino de la que
+   colgarse. Las 16 son siete de la cordillera de Río Negro y Neuquén, cinco
+   de la costa sur de Chubut (Comodoro, Rada Tilly, Punta Marqués, Rocas
+   Coloradas y Cabo Dos Bahías), dos de Santa Cruz y dos de la estepa (el
+   bosque petrificado de Sarmiento y la pesca en el río Senguer). **Eso ya no
+   es un pendiente de enlazado sino una decisión de contenido** y está anotada
+   en "Para Marcelo": la costa sur es el grupo más compacto —cinco guías de un
+   mismo destino, Comodoro–Rada Tilly— y es el candidato natural a la próxima
+   página informativa.
 
    **Recomendación para la corrida que lo agarre:** el molde ya está escrito y
    probado en el pendiente 3c —bloque de enlaces en el HTML, nunca por
@@ -6340,3 +6388,59 @@ Arriba de la cola siguen las decisiones que no son mías: **Caviahue–Copahue
 (3b)**, los tres solapamientos de All Patagonia del 28/11, las dos cosas
 chicas del 03/12, las dos erratas de la guía del dragón del 12/12 y el
 **Browser Cache TTL de Cloudflare**, todas en "Para Marcelo".
+
+### Corrida del 16/12/2026 — las cinco localidades del valle reparten, y el 11c se queda sin enlaces por hacer
+
+**Qué agarré y por qué.** Lo de más arriba sin resolver seguía siendo el
+pendiente 11c, y la corrida de ayer dejaba recomendado exactamente esto: las
+**cinco páginas de localidad del micrositio del valle** —Trelew, Gaiman,
+Dolavon, Rawson y 28 de Julio—, que enlazaban **cero** notas de la revista
+cada una estando las cinco en el sitemap. Antes de escribir nada volví a
+correr el barrido corregido del 15/12 (buscar la cadena `/guias/<slug>/` en
+`public/` y en `src/`, sin pedir `href=`): confirmó **17 huérfanas**, y de
+paso corrigió un dato de ayer — **el dique Florentino Ameghino ya no era
+huérfano desde el 14/12**, así que de los "dos resolubles" quedaba uno solo,
+Los Altares.
+
+**Qué hice.** Les sumé a las cinco el bloque "Para seguir leyendo" con el
+mismo marcado `.tour` que ya usa la portada del micrositio desde el 14/12:
+cero diseño nuevo, cero CSS nuevo, y **ningún enlace existente tocado** —ni a
+`/experiencias/` ni al buscador de reservas con hash de prestador—. **24
+enlaces nuevos** en total, cada uno colgado de algo que el texto de esa página
+ya nombra: Trelew 7 (MEF, Patagotitan, Tyrannotitan, Punta Tombo, toninas, El
+Doradillo y Valdés), Gaiman 4 (Bryn Gwyn, MEF, Punta Tombo, toninas), Dolavon
+4 (el dique, que regula el río que llena sus canales, más MEF, Punta Tombo y
+toninas), Rawson 4 (toninas, El Doradillo, Valdés, MEF) y 28 de Julio 5 (el
+campo de tulipanes de Trevelin —que su propio texto compara con el suyo—, el
+dique, Los Altares, Valdés y toninas). Las once URLs de destino verificadas
+con `curl` contra producción antes de tocar nada: **200 las once**. Build con
+`DATOS_LOCALES=1 npx astro build` y renderizado con Chromium a 1280 y a 390
+px: **un solo `h1` por página, sin desborde horizontal y sin errores de
+JavaScript** en las cinco.
+
+**Qué mido como resultado esperado.** Dos cosas distintas. *(a)* Las cinco
+páginas de localidad dejan de ser hojas sin salida hacia el contenido
+editorial: hasta hoy sólo apuntaban al checkout y entre ellas, así que lo que
+debería moverse es su propia profundidad de rastreo y el tiempo en página.
+*(b)* **Los Altares deja de ser huérfana** —las guías sin ningún enlace
+interno bajan de **17 a 16**—, y es una guía con búsqueda propia y
+estacionalidad de verano ("los altares chubut", "ruta 25 altares"), que es la
+temporada que arranca. **Lo que no hay que esperar** es movimiento en ventas:
+el camino a la reserva no cambió en nada, y los bloques nuevos van después del
+contenido de venta, no antes.
+
+**Qué quedó pendiente.** El 11c **se queda sin enlaces por hacer**: de lo que
+podía resolver una página existente ya no queda nada, salvo cruzar las
+informativas chicas de `public/` (`/puerto-piramides` y compañía), que es
+trabajo chico. **Las 16 huérfanas que quedan ya no son un problema de
+enlazado sino de contenido**: ninguna tiene una página informativa del destino
+de la que colgarse. Siete son de la cordillera de Río Negro y Neuquén, cinco
+de la costa sur de Chubut, dos de Santa Cruz y dos de la estepa. **La costa
+sur es el grupo más compacto y el candidato natural a la próxima informativa**
+—cinco guías de un mismo destino, Comodoro Rivadavia y Rada Tilly—, y queda
+anotada en "Para Marcelo" como decisión suya. IndexNow avisó por las siete URLs del
+micrositio: **Yandex 202 Accepted, Bing 403 por vigésima segunda vez**
+(pendiente 11, esperando el token XML de Marcelo). Arriba de la cola siguen las decisiones que no son mías:
+**Caviahue–Copahue (3b)**, los tres solapamientos de All Patagonia del 28/11,
+las dos cosas chicas del 03/12, las dos erratas de la guía del dragón del
+12/12 y el **Browser Cache TTL de Cloudflare**.

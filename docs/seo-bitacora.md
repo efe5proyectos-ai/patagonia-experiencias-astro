@@ -73,25 +73,20 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
 
 ## Para Marcelo
 
-- **Quedan 16 notas de la revista que ninguna página del sitio puede enlazar,
-  y la solución no es un enlace sino una página que no existe (16/12).** Desde
-  el 13/12 vengo repartiendo enlaces internos hacia las notas de la revista y
-  hoy se terminó lo que se podía hacer con las páginas que ya existen: de 27
-  notas que recibían un solo enlace quedan **16 que no reciben ninguno**, y
-  todas por el mismo motivo —no hay página informativa del destino del que
-  hablan—. Agrupadas: **siete de Bariloche y la cordillera de Río Negro y
-  Neuquén** (Circuito Chico, Catedral, Cerro Otto, Colonia Suiza, Isla
-  Victoria, Lago Puelo y los Siete Lagos), **cinco de la costa sur de Chubut**
-  (Comodoro Rivadavia, Rada Tilly, Punta Marqués, Rocas Coloradas y Cabo Dos
-  Bahías), **dos de Santa Cruz** (Puerto San Julián y Jaramillo) y **dos de la
-  estepa** (el bosque petrificado de Sarmiento y la pesca en el río Senguer).
-  **Mi recomendación, si querés abrir una sola:** la **costa sur**. Son cinco
-  notas de un mismo destino, es Chubut —o sea tu provincia y tus prestadores—,
-  y una informativa tipo "Qué hacer en Comodoro Rivadavia y Rada Tilly" las
-  levantaría a las cinco de un saque, con el mismo molde que ya funciona en
-  Madryn y en Ushuaia. Bariloche es el grupo más grande pero es otra provincia
-  y hoy no tenés oferta propia ahí. **Decime si abrimos la de la costa sur y la
-  escribo**; si no, las 16 se quedan como están y lo damos por cerrado.
+- **RESUELTO SOLO el 17/12: de las 16 notas sin enlace quedó UNA, y no hizo
+  falta ninguna página nueva.** El bullet de ayer te pedía decidir si
+  abríamos una informativa de la costa sur para levantar cinco notas
+  huérfanas. **Ya no hace falta y la decisión queda sin objeto:** la página
+  que podía enlazarlas existía desde siempre y era `/que-hacer-patagonia/`,
+  el índice nacional de 85 actividades, que hasta hoy no enlazaba ni una
+  sola de las 59 guías de la revista. Enlazándolas desde ahí, **15 de las 16
+  dejaron de ser huérfanas** (ver "Hecho" del 17/12). **La única que queda es
+  Puerto San Julián**, porque la página no tiene ningún bloque que la nombre
+  —la Ría Deseado y San Julián son dos rías distintas y no corresponde
+  mezclarlas—. Por una sola nota no vale abrir una informativa: se queda así,
+  y si algún día sumás oferta en la costa de Santa Cruz la levantamos con
+  ella. **No necesitás decidir nada**; lo dejo anotado para que no quede la
+  pregunta de ayer dando vueltas.
 
 - **Dos textos de guías de la revista tienen erratas que se ven en el sitio, y
   se arreglan desde el admin en dos minutos (12/12).** Las dos están en la
@@ -1625,6 +1620,39 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    mismo texto; ahí no es enlace lo que falta, es el solapamiento del
    pendiente 11d.
 
+   **CERRADO el 17/12/2026, y con la conclusión de ayer dada vuelta.** La
+   corrida de ayer cerró el tramo de enlaces diciendo que las 16 huérfanas
+   que quedaban "ya no son un problema de enlazado sino de contenido" y que
+   hacía falta una informativa nueva. **Era falso, y el que lo desmintió fue
+   el barrido:** faltaba cruzar `/que-hacer-patagonia/`, que es el punto (b)
+   que este mismo pendiente venía anotando desde el 14/12 como "trabajo
+   chico" y que resultó ser el más grande de todos. Es un índice de **85
+   actividades de toda la Patagonia** y no enlazaba ni una guía: cruzarlo
+   bajó las huérfanas **de 16 a 1** (ver "Hecho" del 17/12). **La lección,
+   que vale para la próxima vez que una cola parezca cerrada:** antes de
+   concluir que hace falta una página nueva, cruzar TODAS las páginas que ya
+   existen, incluidas las que uno archivó mentalmente como "chicas". La que
+   parecía chica tenía 85 ganchos.
+
+11e. **NUEVO — `/calendario-fauna/` y `/que-comer-patagonia/` tampoco enlazan
+   ni una guía de la revista.** Encontrado el 17/12 en el mismo cruce que
+   resolvió el 11c. Las dos están en el sitemap y las dos son páginas de tema
+   con mucho texto. **`/calendario-fauna/` es la más clara:** publica 33
+   fichas de especie (`#ficha-ballena-franca`, `#ficha-pinguino-magallanes`,
+   `#ficha-orca`, `#ficha-tonina-overa`, `#ficha-lobo-marino`,
+   `#ficha-elefante-marino`…) más cuatro bloques de zona (Madryn y Valdés,
+   Trelew y el valle, Esquel y la cordillera, Ushuaia y Tierra del Fuego), y
+   existen las guías de El Doradillo, Punta Tombo, Cabo Dos Bahías, Isla
+   Martillo, las toninas de Rawson, Punta Loma, Península Valdés y el istmo:
+   es el mismo molde que se acaba de aplicar y entra en media corrida.
+   **Ojo con el método antes de escribir nada:** esa página arma parte de las
+   fichas por JavaScript (se ven plantillas `'+s.nombre+'` en el HTML), así
+   que hay que mirar primero qué bloques están escritos en el HTML y cuáles
+   los pinta el JS, y verificar con `scripts/barrido-render.mjs` que los
+   enlaces nuevos sobrevivan al montaje —es exactamente la trampa del
+   pendiente 9b—. `/que-comer-patagonia/` es más chica y da para menos: la
+   ruta galesa, las casas de té y el cordero.
+
 11d. **NUEVO — dos solapamientos en español entre una guía de la revista y una
    informativa, los dos descubiertos en el cruce del 12/12 y ninguno
    fabricado por el sitio.** *(a)* **Puerto Madryn tiene dos páginas en
@@ -1926,6 +1954,35 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **17/12/2026** — **`/que-hacer-patagonia/` empieza a enlazar la revista, y
+  de 16 guías huérfanas quedan 1.** El índice nacional de 85 actividades
+  —una de las páginas más fuertes del sitio, con `@graph` de cinco nodos y un
+  `ItemList` de 85 `TouristAttraction`— **no enlazaba ni una sola de las 59
+  guías de la revista**. Se le sumó a **33 de los 85 bloques** una línea
+  `Para leer:` con la guía o guías que hablan de lo que ese bloque ya nombra,
+  con el **mismo marcado de la línea `Excursiones:`** que la página ya usaba:
+  cero CSS nuevo, cero diseño nuevo, ningún enlace existente tocado y la
+  línea siempre al final del `<article>`. **53 enlaces nuevos a 46 guías
+  distintas.** **De las 16 que no recibían ningún enlace interno en todo el
+  sitio, 15 dejaron de serlo:** Cabo Dos Bahías (bloque "Visita a
+  pingüineras", que la nombra), el bosque petrificado de Sarmiento y
+  Jaramillo ("Bosques petrificados", que nombra los dos), Cerro Catedral
+  ("Esquí alpino"), Circuito Chico, Colonia Suiza y Cerro Otto ("Circuito
+  Chico"), los Siete Lagos ("Camino de los Siete Lagos"), Isla Victoria y el
+  bosque de arrayanes ("Navegación lacustre", cuyo texto dice literalmente
+  que sólo se llega navegando), Lago Puelo ("Parques nacionales"), la pesca
+  con mosca del río Senguer ("Pesca con mosca"), y Comodoro Rivadavia, Rocas
+  Coloradas y Punta Marqués ("Ruta Azul y costa chubutense") más Rada Tilly
+  ("Playas y balnearios patagónicos"). **Verificación:** las 53 URLs con
+  `curl` contra producción, **200 las 53**; la página renderizada con
+  Chromium a 1280 y 390 px, **los 53 enlaces sobreviven al JavaScript** (el
+  chequeo del pendiente 9b), un solo `h1`, sin desborde horizontal y sin
+  errores de consola. IndexNow: Yandex 202, Bing 403 por vigésima tercera vez.
+  **Ojo con un detalle del método:** 52 de los 53 enlaces cuelgan de un lugar
+  que el texto del bloque ya nombra; el único que no es **Cerro Otto**, que
+  va en el bloque "Circuito Chico" por ser de Bariloche y no por estar en el
+  circuito. Si alguna vez se audita el enlazado, ése es el que hay que mirar.
 
 - **12/12/2026** — **Las 59 guías de la revista pasan a tener title y meta
   description escritos a mano, y se cierra el cruce que pedía la corrida
@@ -6444,3 +6501,55 @@ micrositio: **Yandex 202 Accepted, Bing 403 por vigésima segunda vez**
 **Caviahue–Copahue (3b)**, los tres solapamientos de All Patagonia del 28/11,
 las dos cosas chicas del 03/12, las dos erratas de la guía del dragón del
 12/12 y el **Browser Cache TTL de Cloudflare**.
+
+### Corrida del 17/12/2026 — la página que parecía chica tenía 85 ganchos
+
+**Qué agarré y por qué.** Primero el mantenimiento de cada corrida
+(pendientes 13 y 15), que salió limpio: **132 fichas publicables y 132 metas
+en español**, cero fichas nuevas sin description, **59 de 59 guías con title
+y description a mano y las 59 dentro de rango**, cero `slugPt` duplicados o
+faltantes, cero títulos gritados nuevos y cero títulos a los que la tabla
+`ACENTOS` les cambiaría algo. Siguen los dos de siempre, los dos anotados y
+los dos de valor bajo: el `slugPt` con `-2` de la ruta galesa con peonías y
+`cabalgatas-familiares-esquel`, que no es errata. **Después fui al 11c**,
+que la corrida de ayer daba por terminado salvo "cruzar las informativas
+chicas de `public/`". Esa frase era el pendiente entero.
+
+**Qué hice.** Crucé `/que-hacer-patagonia/` contra las 59 guías de la
+revista y encontré que **esa página no enlazaba ninguna**, siendo un índice
+de **85 actividades de toda la Patagonia** con sus 85 bloques nombrando
+lugares uno por uno. Le sumé a **33 de los 85 bloques** una línea
+`Para leer:` con la guía o guías que hablan de lo que ese bloque ya nombra,
+con el mismo marcado de la línea `Excursiones:` que la página ya usaba:
+**53 enlaces nuevos a 46 guías**, cero CSS nuevo, cero diseño nuevo y
+ningún enlace existente tocado. Las 53 URLs verificadas con `curl` contra
+producción (**200 las 53**) y la página renderizada con Chromium a 1280 y
+390 px: los 53 enlaces sobreviven al JavaScript, un solo `h1`, sin desborde
+horizontal y sin errores de consola.
+
+**Qué mido como resultado esperado.** **Las guías de la revista sin ningún
+enlace interno bajan de 16 a 1.** Las 15 que se levantaron son justo las que
+no tenían dónde colgarse: Cabo Dos Bahías, Sarmiento, Jaramillo, Cerro
+Catedral, Cerro Otto, Colonia Suiza, Circuito Chico, los Siete Lagos, Isla
+Victoria, Lago Puelo, la pesca con mosca del Senguer, Comodoro Rivadavia,
+Rada Tilly, Punta Marqués y Rocas Coloradas. Lo que debería moverse es el
+rastreo y la indexación de esas 15 —hoy sólo las alcanzaba el listado
+paginado `/guias/`—, y de paso la profundidad de `/que-hacer-patagonia/`,
+que dejó de ser una página que sólo manda al checkout. **Lo que no hay que
+esperar** es movimiento en ventas: el camino a la reserva no cambió, y la
+línea nueva va siempre al final del bloque, después del CTA.
+
+**Qué quedó pendiente.** *(a)* **Puerto San Julián es la única huérfana que
+queda** y no se puede resolver desde esta página sin mentir —la Ría Deseado
+y San Julián son dos rías distintas—; queda anotado en "Para Marcelo" que
+**ya no hace falta la informativa de la costa sur que ayer le pedía
+decidir**. *(b)* Pendiente nuevo **11e**: `/calendario-fauna/` (33 fichas de
+especie) y `/que-comer-patagonia/` tampoco enlazan ninguna guía, y el
+calendario de fauna es el próximo candidato natural —ojo que pinta parte de
+las fichas por JavaScript, así que hay que renderizar antes de concluir—.
+IndexNow avisó por `/que-hacer-patagonia/`: **Yandex 200 OK, Bing 403 por
+vigésima tercera vez** (pendiente 11, esperando el token XML de Marcelo).
+Arriba de la cola siguen las decisiones que no son mías: **Caviahue–Copahue
+(3b)**, los tres solapamientos de All Patagonia del 28/11, las dos cosas
+chicas del 03/12, las dos erratas de la guía del dragón del 12/12 y el
+**Browser Cache TTL de Cloudflare**.

@@ -1653,6 +1653,34 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    pendiente 9b—. `/que-comer-patagonia/` es más chica y da para menos: la
    ruta galesa, las casas de té y el cordero.
 
+   **HECHO EL CALENDARIO DE FAUNA el 18/12/2026; queda sólo
+   `/que-comer-patagonia/`, y da menos de lo que este pendiente suponía.**
+   `/calendario-fauna/` pasó de **cero enlaces a la revista a 42**, repartidos
+   en 26 de sus 33 fichas de especie (ver "Hecho" del 18/12). **La advertencia
+   del método resultó medio falsa alarma y conviene dejarla corregida:** las 33
+   fichas de `#fichas` **están escritas en el HTML**, no las pinta el JS; lo
+   que el JavaScript arma son otras tres zonas de la misma página
+   (`#destacados`, `#lista` y las fichas que se abren al tocar una especie).
+   **Lo que sí es una trampa real, y es distinta:** el HTML de `#fichas` lo
+   **regenera el admin** desde el array `FAUNA` con el botón "Copiar HTML
+   SEO" (`htmlFichas()`), así que un enlace escrito sólo en el HTML estático
+   se perdería la próxima vez que alguien toque el calendario. Por eso los
+   enlaces se guardaron en un campo `guias` de cada especie de `FAUNA` **y el
+   generador emite la línea `Para leer:`**: el HTML y el generador dicen lo
+   mismo. Cualquier página de `public/` con un generador parecido hay que
+   tratarla igual.
+
+   **Lo que queda del 11e: `/que-comer-patagonia/`, y es poco.** Se revisó en
+   la misma corrida: sus 34 bloques son **platos y productos** (cordero al
+   asador, centolla, té galés, calafate, rosa mosqueta…), no lugares, y las 59
+   guías de la revista son todas de lugares. Los únicos ganchos honestos son
+   tres o cuatro —la sal marina de Península Valdés, los mariscos del Golfo
+   Nuevo con la guía de Madryn y la centolla con la del canal Beagle— y
+   ninguno es un gancho fuerte. **Además la página no es un pozo:** ya enlaza
+   el valle del Chubut, Puerto Madryn, Comodoro, el calendario de fauna y
+   `/que-hacer-patagonia/`. **Recomendación: hacerlo de yapa dentro de otra
+   corrida, no como trabajo propio**, y no forzar ningún enlace más que esos.
+
 11d. **NUEVO — dos solapamientos en español entre una guía de la revista y una
    informativa, los dos descubiertos en el cruce del 12/12 y ninguno
    fabricado por el sitio.** *(a)* **Puerto Madryn tiene dos páginas en
@@ -1954,6 +1982,32 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **18/12/2026** — **El calendario de fauna empieza a enlazar la revista: 42
+  enlaces nuevos a 19 guías.** `/calendario-fauna/` publica **33 fichas de
+  especie** y no enlazaba **ninguna** guía: sólo mandaba al checkout
+  (`#tour/`) y a `/experiencias/`. **26 de las 33 fichas** llevan ahora una
+  línea `Para leer:` con la guía o guías **del lugar que la propia ficha
+  nombra en "Dónde"**, con el mismo marcado de la línea `Excursiones:` que la
+  página ya usaba: cero CSS nuevo, cero diseño nuevo y **ningún enlace
+  existente tocado** (los 44 a `#tour/` y los 17 a `/experiencias/` siguen
+  intactos, contados contra producción antes y después). Las 19 guías de
+  destino: El Doradillo, Puerto Pirámides, Península Valdés, Punta Tombo,
+  Cabo Dos Bahías, Isla Martillo, Punta Loma, las toninas de Playa Unión,
+  Puerto Madryn, Piedra Parada, Los Alerces, Cueva de las Manos, canal
+  Beagle, la laguna Chiquichano, el dique Ameghino, Isla de los Lobos e Isla
+  de los Pájaros, PN Tierra del Fuego, Laguna Esmeralda y PN Perito Moreno.
+  **Las 7 fichas sin enlace son a propósito:** pingüino de penacho, loro
+  barranquero, ciervo colorado, cauquenes, vizcacha, zorro y piche, o porque
+  el lugar que nombran no tiene guía (Isla Pingüino, El Cóndor, La Pampa) o
+  porque dicen "toda la estepa" y cualquier enlace sería de relleno.
+  **Durabilidad:** los enlaces van en un campo `guias` del array `FAUNA` y
+  `htmlFichas()` —el generador que usa el admin para rearmar las fichas
+  indexables— emite la misma línea, así que no se pierden si el calendario se
+  regenera. **Verificación:** las 19 URLs con `curl` contra producción,
+  **200 las 19**; la página renderizada con Chromium a 1280 y 390 px, **los
+  42 enlaces sobreviven al montaje del JavaScript**, un solo `h1`, sin
+  desborde horizontal y sin errores de consola.
 
 - **17/12/2026** — **`/que-hacer-patagonia/` empieza a enlazar la revista, y
   de 16 guías huérfanas quedan 1.** El índice nacional de 85 actividades
@@ -6553,3 +6607,67 @@ Arriba de la cola siguen las decisiones que no son mías: **Caviahue–Copahue
 (3b)**, los tres solapamientos de All Patagonia del 28/11, las dos cosas
 chicas del 03/12, las dos erratas de la guía del dragón del 12/12 y el
 **Browser Cache TTL de Cloudflare**.
+
+### Corrida del 18/12/2026 — el calendario de fauna reparte, y la trampa del JS era otra
+
+**Qué agarré y por qué.** Primero el mantenimiento de cada corrida
+(pendientes 13 y 15), que volvió a salir limpio: **132 fichas publicables y
+132 metas en español**, **59 de 59 guías con title y description a mano y las
+59 dentro de rango**, cero `slugPt` duplicados o faltantes, cero fichas nuevas
+sin description y cero títulos a los que la tabla `ACENTOS` les cambiaría
+algo. Siguen los dos de siempre —el `slugPt` con `-2` de la ruta galesa con
+peonías y `cabalgatas-familiares-esquel`, que no es errata— y los tres nombres
+de prestador sucios en el admin, que el código ya publica limpios. **Después
+fui al 11e**, que era lo de más arriba sin resolver y que la corrida de ayer
+dejó anotado: `/calendario-fauna/` no enlazaba ni una guía de la revista.
+
+**Qué hice.** 26 de las 33 fichas de especie llevan ahora una línea
+`Para leer:` con la guía del lugar que la ficha ya nombra en su "Dónde":
+**42 enlaces nuevos a 19 guías**, mismo marcado que la línea `Excursiones:`
+que la página ya usaba, cero CSS nuevo y **ningún enlace existente tocado**
+—los 44 a `#tour/` y los 17 a `/experiencias/` contados contra producción
+antes y después, 44 y 17 las dos veces—. Las 19 URLs de destino verificadas
+con `curl` contra producción: **200 las 19**. Las 7 fichas que quedan sin
+enlace es a propósito: o el lugar que nombran no tiene guía (Isla Pingüino,
+El Cóndor, Parque Luro) o dicen "toda la estepa" y el enlace sería relleno.
+
+**El hallazgo del método, que corrige lo que creía la corrida de ayer.** El
+pendiente avisaba que esta página "arma parte de las fichas por JavaScript" y
+que había que renderizar antes de concluir. **Renderizar hizo falta y salió
+bien —los 42 enlaces sobreviven al montaje, a 1280 y a 390 px, un solo `h1`,
+sin desborde y sin errores de consola—, pero el riesgo real era otro:** las 33
+fichas están escritas en el HTML; lo que el JS pinta son otras zonas de la
+página. **Lo que sí podía borrar el trabajo es el admin:** el HTML de
+`#fichas` lo **regenera** el botón "Copiar HTML SEO" desde el array `FAUNA`,
+así que un enlace escrito sólo en el HTML estático duraba hasta la próxima vez
+que alguien tocara el calendario. Por eso los enlaces viven en un campo
+`guias` de cada especie **y el generador `htmlFichas()` emite la misma
+línea**. Regla para la próxima: antes de escribir en una página de `public/`,
+buscar si tiene generador propio; si lo tiene, el dato va en la fuente, no en
+el HTML.
+
+**Qué mido como resultado esperado.** El calendario de fauna es una página
+fuerte —33 fichas de especie con `ItemList` de `Taxon` y estacionalidad— que
+hasta hoy sólo mandaba al checkout: era una hoja sin salida hacia el contenido
+editorial. Lo que debería moverse es **la profundidad de rastreo de las 19
+guías enlazadas**, varias de ellas de temporada alta justo ahora (ballenas
+hasta diciembre, pingüinos de noviembre a enero, orcas de marzo y abril), y el
+tiempo en página del que entra buscando "cuándo ver ballenas en Península
+Valdés". **Lo que no hay que esperar** es movimiento en ventas: el camino a la
+reserva no cambió y la línea nueva va siempre al final de la ficha, después de
+`Excursiones:`.
+
+**Qué quedó pendiente.** Del 11e queda sólo `/que-comer-patagonia/`, y se
+revisó en esta misma corrida: **da mucho menos de lo que el pendiente
+suponía**. Sus 34 bloques son platos y productos, no lugares, las 59 guías son
+todas de lugares, y los únicos ganchos honestos son tres o cuatro (la sal de
+Valdés, los mariscos del Golfo Nuevo, la centolla del Beagle); además la
+página ya enlaza el valle, Madryn, Comodoro, el calendario y
+`/que-hacer-patagonia/`, así que no es un pozo. **Recomendación: hacerlo de
+yapa dentro de otra corrida, no como trabajo propio.** IndexNow avisó por
+`/calendario-fauna/`: **Yandex 200 OK, Bing 403 por vigésima cuarta vez**
+(pendiente 11, esperando el token XML de Marcelo). Arriba de la cola siguen
+las decisiones que no son mías: **Caviahue–Copahue (3b)**, los tres
+solapamientos de All Patagonia del 28/11, las dos cosas chicas del 03/12, las
+dos erratas de la guía del dragón del 12/12 y el **Browser Cache TTL de
+Cloudflare**.

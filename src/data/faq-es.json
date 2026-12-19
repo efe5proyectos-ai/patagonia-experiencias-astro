@@ -1,0 +1,216 @@
+{
+  "pinguinera-punta-tombo": [
+    {
+      "pregunta": "¿En qué meses hay pingüinos en Punta Tombo?",
+      "respuesta": "Los pingüinos de Magallanes llegan a Punta Tombo en septiembre y se quedan hasta abril, cuando emprenden el viaje hacia el noreste de Sudamérica. Durante esos meses anidan, se aparean y crían a sus pichones en la reserva."
+    },
+    {
+      "pregunta": "¿Cuánto se tarda desde Puerto Madryn y cuánto tiempo se está en la reserva?",
+      "respuesta": "La excursión sale de Puerto Madryn hacia el sur por la ruta nacional 3 y recorre unos 178 km hasta Punta Tombo. En la reserva se permanece una hora y media aproximadamente antes de emprender el regreso."
+    },
+    {
+      "pregunta": "¿Se puede combinar Punta Tombo con otro paseo?",
+      "respuesta": "Sí, la excursión continúa de tres formas distintas: con el avistaje embarcado de toninas overas desde el Puerto de Rawson (opcional), con un city tour por Gaiman y sus casas de té, o con Isla Escondida, el apostadero de elefantes marinos al que se llega por la ruta 1 hacia el norte."
+    },
+    {
+      "pregunta": "¿Qué otros animales se ven además de los pingüinos?",
+      "respuesta": "En la reserva conviven gaviotas cocineras grises y australes, cormoranes reales y de cuello negro, palomas antárticas, gaviotines, petreles gigantes y guanacos. En algunas ocasiones también se observan choiques, piches y maras."
+    }
+  ],
+  "punta-tombo": [
+    {
+      "pregunta": "¿Qué se visita en esta excursión a Punta Tombo?",
+      "respuesta": "Se visita la mayor reserva de pingüinos de Magallanes de Sudamérica y la colonia costera más reconocida del mundo. El último tramo se hace por caminos de ripio y se llega hasta las proximidades de los nidos, recorriendo senderos delimitados y señalizados."
+    },
+    {
+      "pregunta": "¿Incluye la entrada a la reserva y el almuerzo?",
+      "respuesta": "No. La tarifa no incluye la entrada a la reserva, los almuerzos ni los extras. En la reserva hay un restaurante donde se puede comprar comida, o se puede llevar una vianda y consumirla en el lugar."
+    },
+    {
+      "pregunta": "¿Con qué otros lugares se puede combinar según la época del año?",
+      "respuesta": "De septiembre a enero se puede combinar con Isla Escondida, una zona de playas donde se ven elefantes marinos a metros de distancia. Con clima propicio también se puede sumar el avistaje de toninas (la navegación no está incluida en la tarifa), y según los tiempos se pasa por el Museo Paleontológico de Trelew o por Gaiman para tomar el té galés, los dos como extras no incluidos."
+    }
+  ],
+  "glaciar-perito-moreno-con-safari-nautico": [
+    {
+      "pregunta": "¿Cuánto tiempo se queda en las pasarelas del glaciar Perito Moreno?",
+      "respuesta": "Una vez en la zona de pasarelas los pasajeros tienen dos horas y media para recorrerlas libremente. Los distintos niveles tienen balcones desde los que se obtienen vistas panorámicas y se escuchan los desprendimientos constantes del glaciar."
+    },
+    {
+      "pregunta": "¿Cuánto dura la excursión y a qué hora sale?",
+      "respuesta": "La excursión va de 09:00 a 16:00 y dura unas 7 horas, con salida desde el hotel. Opera todo el año y la dificultad es baja."
+    },
+    {
+      "pregunta": "¿Qué incluye y qué hay que llevar?",
+      "respuesta": "Incluye guía y transporte, y no incluye el almuerzo. Se recomienda ropa cómoda de abrigo e impermeable y calzado cómodo, de trekking o con suela de goma antideslizante."
+    },
+    {
+      "pregunta": "¿Cómo se llega al glaciar desde El Calafate?",
+      "respuesta": "Desde El Calafate se toma la ruta 11 y se recorren 80 km hasta el glaciar. La primera parada es la Curva de los Suspiros, donde se tiene la primera vista general del Perito Moreno."
+    }
+  ],
+  "tour-alternativo-al-glaciar-moreno": [
+    {
+      "pregunta": "¿En qué se diferencia este tour del clásico al Perito Moreno?",
+      "respuesta": "Sale temprano y toma la carretera alternativa, de ripio y poco transitada, atravesando la histórica ruta de las estancias y subiendo a una cota de altura con vistas del Lago Argentino. Incluye además una caminata a la playa de los témpanos del brazo Sur, una senda fuera de los circuitos convencionales para la que el operador tiene permiso exclusivo."
+    },
+    {
+      "pregunta": "¿Cuánto dura la caminata y qué dificultad tiene?",
+      "respuesta": "La caminata dura 45 minutos y recorre terrenos irregulares, mayormente en descenso y agrestes. Se hace acompañado por un guía naturalista certificado por Parques Nacionales."
+    },
+    {
+      "pregunta": "¿La entrada al Parque Nacional Los Glaciares está incluida?",
+      "respuesta": "No. Cada pasajero paga su entrada en el acceso al Parque Nacional Los Glaciares, seccional Río Mitre, y se recomienda llevar dinero en efectivo para evitar colas."
+    },
+    {
+      "pregunta": "¿Qué pasa si el clima no permite hacer la caminata?",
+      "respuesta": "La caminata puede suspenderse por mal clima. En ese caso no se restituyen fondos, por tratarse de circunstancias de fuerza mayor, y el tour continúa con el resto de las actividades, como la visita a las pasarelas."
+    }
+  ],
+  "el-doradillo-avistaje-costero-ballena-franca-austral": [
+    {
+      "pregunta": "¿Dónde queda El Doradillo y por qué se ven ballenas desde la costa?",
+      "respuesta": "Está a 19 km de Puerto Madryn y abarca 30 km de costa, desde Punta Arco hasta el Cerro Prismático. Por la fisonomía de sus costas la ballena franca austral puede contemplarse a escasos metros de la playa, sin necesidad de embarcarse."
+    },
+    {
+      "pregunta": "¿Cuál es el mejor momento del día para ir?",
+      "respuesta": "Es una excursión ideal para aprovechar una mañana o una tarde durante la marea alta, que es cuando hay mejor visibilidad. Se permanece en el sitio el tiempo necesario para disfrutarlo, haciendo el avistaje desde la costa o caminando por las grandes extensiones de playa."
+    },
+    {
+      "pregunta": "¿Qué se ve además de las ballenas?",
+      "respuesta": "En playa Canteras se observan madres con sus crías, grupos de cópula, colas, saltos y aletas. El área tiene acantilados y miradores naturales sobre el paisaje litoral y sus restingas, y se disfruta también la fauna y la flora de estepa. Antes de volver a Puerto Madryn se recorre el punto de observación de la Fundación Patagonia Natural, en el acantilado de Punta Flecha."
+    }
+  ],
+  "trekking-laguna-esmeralda": [
+    {
+      "pregunta": "¿Cuántos kilómetros tiene el trekking a la Laguna Esmeralda y cuánto dura?",
+      "respuesta": "El recorrido es de 9 km en total, con 220 metros de desnivel positivo y unas 4 horas de caminata en movimiento. La actividad completa dura aproximadamente 6 horas."
+    },
+    {
+      "pregunta": "¿Hace falta experiencia previa en trekking?",
+      "respuesta": "No. Es una de las caminatas más icónicas de Ushuaia y es ideal para quienes hacen trekking por primera vez en el destino. La dificultad es de baja a moderada y no presenta dificultad técnica, aunque requiere una condición física básica."
+    },
+    {
+      "pregunta": "¿Qué incluye y qué hay que llevar?",
+      "respuesta": "Incluye los traslados desde y hacia el alojamiento, guía profesional de trekking, box lunch, bastones y grampines en época invernal. Es indispensable asistir con vestimenta y calzado impermeables diseñados para la práctica de trekking."
+    },
+    {
+      "pregunta": "¿A qué hora pasan a buscar y en qué meses se hace?",
+      "respuesta": "El pick-up es entre las 08:00 y las 08:30, y la actividad se realiza todo el año."
+    }
+  ],
+  "parque-nacional-tierra-del-fuego": [
+    {
+      "pregunta": "¿Qué se visita en el Parque Nacional Tierra del Fuego en medio día?",
+      "respuesta": "Se recorre el parque entre bosques de lenga, ñire y coihue, arroyos y montañas, con guía profesional. El punto más destacado es Bahía Lapataia, donde termina la Ruta Nacional 3 y que es el lugar más austral al que se puede llegar por carretera en todo el continente americano."
+    },
+    {
+      "pregunta": "¿Cuánto dura la excursión y a qué hora sale?",
+      "respuesta": "La excursión se realiza de 08:00 a 13:30 y dura unas 4 horas. El pick-up es por la mañana entre las 08:00 y las 08:30, o por la tarde entre las 13:30 y las 14:00. Se hace todo el año y la dificultad es baja."
+    },
+    {
+      "pregunta": "¿La entrada al parque está incluida?",
+      "respuesta": "No. La entrada al Parque Nacional se abona en destino. La excursión incluye guía profesional bilingüe español-inglés y los traslados."
+    },
+    {
+      "pregunta": "¿Se puede sumar el Tren del Fin del Mundo?",
+      "respuesta": "Sí, el Tren del Fin del Mundo se puede sumar como opcional y dura 45 minutos. La visita a Ensenada Zaratiegui queda sujeta a las condiciones del camino."
+    }
+  ],
+  "punta-loma-con-city-tour": [
+    {
+      "pregunta": "¿Qué se ve en la reserva natural Punta Loma?",
+      "respuesta": "Punta Loma fue la primera reserva creada en la provincia de Chubut y con marea baja se ven lobos marinos de un pelo. También hay colonias reproductivas de cormoranes de cuello negro, gaviotas cocineras y gaviotines sudamericanos, que se observan desde dos miradores y por senderos especiales."
+    },
+    {
+      "pregunta": "¿Qué incluye el city tour?",
+      "respuesta": "Al regreso de la reserva el tour continúa con un recorrido por algunos de los lugares más emblemáticos de Puerto Madryn."
+    },
+    {
+      "pregunta": "¿La entrada a la reserva está incluida?",
+      "respuesta": "No. La tarifa no incluye la entrada a la reserva ni el almuerzo."
+    },
+    {
+      "pregunta": "¿Qué se puede ver según la época del año?",
+      "respuesta": "Según el momento del año se pueden presenciar las corridas y luchas entre machos por las hembras del harén, los nacimientos y la interacción de las madres con sus crías, y los períodos de amamantamiento, cuando las hembras les enseñan a nadar a las pocas horas de nacidas."
+    }
+  ],
+  "piedra-parada": [
+    {
+      "pregunta": "¿Qué altura tiene la Piedra Parada y qué se recorre en la excursión?",
+      "respuesta": "La Piedra Parada tiene más de 240 metros de altura y está dentro de un Área Natural Protegida, en lo que fue la caldera de un volcán que entró en erupción hace 50 millones de años. La excursión también visita el cañadón La Buitrera, con paredones de casi 200 metros y un recorrido de 4 km de ida."
+    },
+    {
+      "pregunta": "¿Por dónde pasa el recorrido desde Esquel?",
+      "respuesta": "Sale de Esquel por la ruta 40, bordeando el cordón montañoso de Esquel y su laguna, y toma la RP 12 hacia Gualjaina, que es la primera parada. Desde allí se entra a la caldera y se bordea el río Chubut, donde se hace el almuerzo."
+    },
+    {
+      "pregunta": "¿Qué se conoce sobre la zona durante el viaje?",
+      "respuesta": "En el trayecto se conoce la vegetación esteparia y su fauna, y la forma de vida de las familias que habitan la zona, en su mayoría descendientes de mapuches. Por la tarde, después de la caminata, se recupera energía con un refrigerio antes de regresar a Esquel."
+    }
+  ],
+  "solo-ballenas-tour-y-traslados-a-peninsula-valdes": [
+    {
+      "pregunta": "¿Qué lugares de Península Valdés recorre este tour?",
+      "respuesta": "El recorrido incluye el centro de interpretación del Istmo Carlos Ameghino, Puerto Pirámides, Punta Pirámides con su apostadero de lobos marinos, la Isla de los Pájaros y El Doradillo, en playa Canteras, para hacer el avistaje costero de ballenas."
+    },
+    {
+      "pregunta": "¿Cuánto dura el avistaje embarcado y está incluido?",
+      "respuesta": "El avistaje embarcado de ballenas sale de Puerto Pirámides, es opcional y dura una hora y media. La tarifa no incluye el pago del avistaje ni la entrada a la reserva."
+    },
+    {
+      "pregunta": "¿Pasan a buscar por el alojamiento?",
+      "respuesta": "Sí. El tour comienza temprano por la mañana con la búsqueda de los pasajeros por su lugar de alojamiento, con guía local, y termina con el regreso al mismo lugar. El orden del recorrido depende del horario de la marea alta."
+    }
+  ],
+  "navegacion-canal-beagle-pinguinera": [
+    {
+      "pregunta": "¿Cuánto dura la navegación y en qué meses opera?",
+      "respuesta": "La navegación dura unas 5 horas y opera de octubre a abril, con dos salidas diarias. Los horarios de verano son a las 09:00 y a las 15:00, desde el muelle turístico, y la dificultad es baja."
+    },
+    {
+      "pregunta": "¿Se ven pingüinos en esta navegación?",
+      "respuesta": "Sí. La navegación llega hasta la Isla Martillo, donde se ve una colonia de pingüinos magallánicos y algunos ejemplares de pingüinos papúa, y se permanece unos minutos en ese punto antes de emprender el regreso a Ushuaia."
+    },
+    {
+      "pregunta": "¿Qué otras islas y faros se recorren?",
+      "respuesta": "Se navega alrededor de la Isla de los Pájaros, con cauquenes y gaviotas cocineras y grises, y de la Isla de los Lobos, con lobos marinos de uno y dos pelos: las dos pertenecen al archipiélago Bridges. En el faro Les Éclaireurs se observan cormoranes imperiales y roqueros y se cuenta la historia del hundimiento del SS Monte Cervantes en 1930."
+    },
+    {
+      "pregunta": "¿Incluye el traslado al muelle?",
+      "respuesta": "No. Incluye el ticket de la navegación y la tasa de muelle, y no incluye el transfer al muelle de ida y vuelta, que está disponible con un costo adicional."
+    }
+  ],
+  "parque-nacional-los-alerces-full-day": [
+    {
+      "pregunta": "¿A qué hora empieza el full day al Parque Nacional Los Alerces?",
+      "respuesta": "El recorrido comienza a las 9:30 en Esquel y la primera visita es a Villa Futalaufquen, sede de la intendencia y del centro de interpretación del parque."
+    },
+    {
+      "pregunta": "¿Qué caminatas tiene el recorrido?",
+      "respuesta": "Hay una caminata corta de 500 metros en Puerto Limonao hasta la Hostería Futalaufquen, una breve caminata en el mirador de las pinturas rupestres con ascenso a un mirador del lago Futalaufquen, un breve ascenso hasta la cascada Irigoyen y un sendero de baja dificultad de 1,5 km y 30 minutos desde la pasarela del río Arrayanes."
+    },
+    {
+      "pregunta": "¿Se ve el glaciar Torrecillas?",
+      "respuesta": "Sí. El sendero del río Arrayanes termina en Puerto Chucao, sobre el lago Menéndez, y desde la orilla se aprecia el glaciar Torrecillas de altura. En el camino también se conoce un alerce joven de 500 años y se ve el río Menéndez."
+    }
+  ],
+  "bosque-de-alerces-milenarios-glaxiar": [
+    {
+      "pregunta": "¿Qué edad tiene el alerce \"abuelo\" del Parque Nacional Los Alerces?",
+      "respuesta": "El alerce conocido como \"el abuelo\" tiene más de 2.600 años, 2,20 metros de diámetro y 57 metros de altura, y es el exponente más destacado del alerzal milenario. El sendero que lleva hasta él pasa por el lago Cisne y los rápidos del río Cisne."
+    },
+    {
+      "pregunta": "¿Cómo se llega al bosque de alerces milenarios?",
+      "respuesta": "Se cruza la pasarela del río Arrayanes y se camina unos 2.000 metros hasta Puerto Chucao, donde se embarca para cruzar el lago Menéndez hasta la costa del brazo norte. Durante la navegación se ven la pared sur del glaciar Torrecillas, la isla Grande, bosques y cascadas, y se desembarca en Puerto Sagrario."
+    },
+    {
+      "pregunta": "¿Qué conviene llevar para la navegación?",
+      "respuesta": "La embarcación es semicubierta, así que se sugiere llevar campera de abrigo."
+    },
+    {
+      "pregunta": "¿La excursión puede suspenderse por el clima?",
+      "respuesta": "Sí. Todas las salidas quedan supeditadas a los alertas meteorológicos por fuertes vientos que emite el Servicio Meteorológico Nacional, y la empresa que realiza la excursión se reserva el derecho de alterar o cambiar partes del itinerario por el bienestar y la seguridad de los pasajeros."
+    }
+  ]
+}

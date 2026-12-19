@@ -1133,6 +1133,42 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    Sigue siendo carga de datos: un `faq-es.json` espejo del portugués, 2–3
    preguntas por ficha, escritas sólo con lo que dice la ficha, de a 10 por
    corrida.
+
+   **ARRANCADO EL 19/12/2026: la capa ya existe y van 13 fichas de 132.** El
+   pendiente decía "carga de datos" y era menos que eso y más a la vez: **la
+   plantilla en español ni siquiera renderizaba un bloque de preguntas ni
+   declaraba `FAQPage`** —a diferencia de la portuguesa, que lo tiene desde el
+   02/11—, así que no había dónde cargar nada. Se escribió la capa entera:
+   `src/data/faq-es.json` (los datos, **con el slug único como clave**),
+   `src/lib/faq.js` (resuelve la ficha y deja escritas las reglas) y el bloque
+   de `<details>` + el `FAQPage` en `src/pages/experiencias/[slug].astro`.
+   **Primer lote: 13 fichas, 47 preguntas**, las 13 de alto volumen —Punta
+   Tombo (las dos fichas), el Perito Moreno con safari náutico, el tour
+   alternativo al Moreno, El Doradillo, la Laguna Esmeralda, el Parque
+   Nacional Tierra del Fuego, Punta Loma, Piedra Parada, Solo Ballenas en
+   Valdés, la navegación del Beagle con pingüinera, Los Alerces full day y el
+   bosque de alerces milenarios—.
+
+   **Las cuatro reglas de escritura, que están también adentro de
+   `src/lib/faq.js` y son las que hacen que esto no invente nada:** *(a)* la
+   respuesta sale **sólo del cuerpo de la ficha** —si la ficha no dice el
+   horario, no hay pregunta de horario—; *(b)* **ningún número de precio,
+   seña ni porcentaje**: es zona prohibida y además envejece solo
+   (pendiente 13b); *(c)* la clave es el **slug único**, nunca el base, o una
+   hermana queda tapada por su principal (la trampa del 15/11); *(d)* una
+   ficha sin entrada **no muestra bloque y no declara `FAQPage`**: el fallback
+   es no mostrar nada, nunca una pregunta genérica.
+
+   **Lo que rinde más, para la corrida que siga:** las preguntas que mejor
+   salieron son las que la gente escribe tal cual en Google y que el cuerpo de
+   la ficha contesta sin que se note —"¿en qué meses hay pingüinos en Punta
+   Tombo?", "¿la entrada al parque está incluida?", "¿cuántos kilómetros tiene
+   el trekking?", "¿qué pasa si el clima no permite hacer la caminata?"—. Las
+   fichas que más lo necesitan son las que tienen **cuerpo largo con datos
+   sueltos** (horarios, qué incluye, qué no incluye), porque ahí la pregunta
+   sólo reordena lo que ya está. **Quedan 119 fichas**, y el orden sugerido es
+   por volumen de búsqueda: el resto de Ushuaia y El Calafate, las dos de
+   Valdés del grupo duplicado, La Trochita, La Hoya y el valle.
 9b. **MANTENIMIENTO NUEVO — lo que Google ve de una página de `public/` es
    lo que queda DESPUÉS de que corre el JavaScript, y no siempre es lo que
    dice el HTML.** Encontrado el 17/11 en la home: el bloque de respaldo
@@ -1680,6 +1716,42 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    el valle del Chubut, Puerto Madryn, Comodoro, el calendario de fauna y
    `/que-hacer-patagonia/`. **Recomendación: hacerlo de yapa dentro de otra
    corrida, no como trabajo propio**, y no forzar ningún enlace más que esos.
+
+11f. **NUEVO — 12 de las 95 fichas en portugués no reciben enlace desde
+   ninguna de las 11 páginas informativas de `/pt-br/`.** Medido el 19/12
+   cruzando contra producción los `href="/pt-br/experiencias/<slug>/"` de las
+   11 páginas pt (índice, las nueve de tema y destino, y la de Pirámides)
+   contra los 95 `slugPt` de `traducciones-pt.json`: **83 de 95 reciben al
+   menos uno** —el roteiro reparte 46, la de país 36 y la de Esquel 32—, y
+   **12 no reciben ninguno**. Son `aluguel-equipamento-esqui-esquel`,
+   `aluguel-equipamento-snowboard-esquel`,
+   `aluguel-equipamento-snowboard-3-dias-esquel`,
+   `combo-2-dias-de-neve-com-traslado-esquel`, `cabalgatas-familiares-esquel`,
+   `voo-panoramico-trevelin-patagonia`,
+   `turismo-ancestral-sierra-colorada-lago-rosario-chubut`,
+   `observacao-de-passaros-dia-inteiro-los-alerces-e-piedra-parada`,
+   `parque-nacional-los-alerces-portada-centro-represa-futaleufu`,
+   `rota-galesa-trevelin-half-day`,
+   `rota-galesa-meio-dia-trevelin-campo-de-peonias` y
+   `rota-galesa-represa-futaleufu-trevelin-2`: **las 12 son de la cordillera
+   de Chubut**, justo el destino cuya página pt es la que más reparte.
+
+   **El motivo no es un bug, es que la lista es a mano:** las páginas pt
+   enlazan con `paseos('slug-es', …)`, una lista escrita de slugs en español,
+   no un filtro por destino, así que una ficha que nadie escribió en la lista
+   no aparece nunca. **Y no son huérfanas de verdad:** las 12 siguen
+   recibiendo el enlace del listado `/pt-br/experiencias/` y el del bloque
+   "Outros passeios na região" de sus hermanas, que es más de lo que tenían
+   las 16 del 11c.
+
+   **Valor: bajo, y conviene hacerlo de yapa.** Cinco de las doce son
+   alquiler de equipo de esquí y snowboard y combos de nieve, que no son lo
+   que busca un brasileño en informacional; las que sí valen una línea en
+   `/pt-br/o-que-fazer-em-esquel-e-trevelin/` son **el vuelo panorámico de
+   Trevelin, las cabalgatas familiares, el turismo ancestral de Sierra
+   Colorada y la observación de aves de Los Alerces y Piedra Parada**, que
+   son actividades propias y no calcos. Las tres de la ruta galesa cuelgan de
+   la decisión de catálogo del pendiente 4.
 
 11d. **NUEVO — dos solapamientos en español entre una guía de la revista y una
    informativa, los dos descubiertos en el cruce del 12/12 y ninguno
@@ -6671,3 +6743,80 @@ las decisiones que no son mías: **Caviahue–Copahue (3b)**, los tres
 solapamientos de All Patagonia del 28/11, las dos cosas chicas del 03/12, las
 dos erratas de la guía del dragón del 12/12 y el **Browser Cache TTL de
 Cloudflare**.
+
+### Corrida del 19/12/2026 — las fichas en español estrenan preguntas frecuentes
+
+**Qué agarré y por qué.** Primero el mantenimiento de cada corrida
+(pendientes 13 y 15), limpio otra vez: **132 fichas publicables y 132 metas en
+español**, **59 de 59 guías con title y description a mano y las 59 dentro de
+rango**, cero `slugPt` duplicados o faltantes, cero fichas nuevas sin
+description y cero títulos a los que la tabla `ACENTOS` les cambiaría algo.
+Siguen los dos de siempre —el `slugPt` con `-2` de la ruta galesa con peonías
+y `cabalgatas-familiares-esquel`, que no es errata— y los tres nombres de
+prestador sucios en el admin. **Después miré la cola completa y agarré el 9**,
+porque lo de más arriba que queda abierto o es decisión de Marcelo (1, 2, 3,
+3b, 7, 8, 11) o ya no tiene nada que valga una corrida: el 5 se quedó sin
+destino que no canibalice —Gaiman ya lo cubre `o-que-fazer-em-trelew-e-gaiman`,
+El Chaltén no tiene oferta y "quanto custa" está desaconsejada por la propia
+bitácora—, el 11c cerró el 17/12 y del 11e queda sólo `/que-comer-patagonia/`,
+que es yapa.
+
+**Lo que encontré al abrirlo, y por eso el pendiente estaba mal descrito.** El
+9 decía "carga de datos: un `faq-es.json` espejo del portugués". **No había
+dónde cargar nada:** `src/pages/experiencias/[slug].astro` no renderizaba
+ningún bloque de preguntas ni declaraba `FAQPage`, mientras la plantilla
+portuguesa lo tiene desde el 02/11. O sea que el pendiente no era carga, era
+código más carga.
+
+**Qué hice.** La capa entera, en tres archivos y un diff de 20 líneas en la
+plantilla: `src/data/faq-es.json` con las preguntas escritas a mano y el
+**slug único** como clave, `src/lib/faq.js` que las resuelve y deja escritas
+las cuatro reglas de escritura, y en la ficha el bloque visible de `<details>`
+—entre la guía del lugar y el CTA de reserva, el mismo lugar y el mismo
+marcado que la ficha pt— más el nodo `FAQPage` en el JSON-LD. **Primer lote:
+13 fichas y 47 preguntas**, las 13 de más volumen: Punta Tombo (las dos
+fichas), el Perito Moreno con safari náutico, el tour alternativo al Moreno,
+El Doradillo, la Laguna Esmeralda, el Parque Nacional Tierra del Fuego, Punta
+Loma, Piedra Parada, Solo Ballenas en Valdés, la navegación del Beagle con
+pingüinera, Los Alerces full day y el bosque de alerces milenarios. **Las 47
+respuestas salen sólo del cuerpo de cada ficha** y no hay un solo número de
+precio, seña ni porcentaje: la fórmula de venta no se tocó y además un precio
+escrito a mano envejece solo (pendiente 13b).
+
+**Cómo lo verifiqué.** Build con **datos reales de Firestore** —no con
+`DATOS_LOCALES=1`, que sólo genera una ficha y no ejercita la plantilla—: 305
+páginas, **13 con bloque y 13 con `FAQPage`**, el JSON-LD de las tres
+parseado a mano (`Product, BreadcrumbList, FAQPage`). Render con Chromium a
+1280 y 390 px sobre dos fichas con FAQ y una sin: **un solo `h1`, 4 y 0
+`<details>` donde corresponde, `scrollWidth` igual a `innerWidth` en las dos
+anchuras, cero errores de consola y 39 enlaces en las tres** —o sea que el
+bloque no suma ni saca un enlace—. El enlace a la app de reservas quedó donde
+estaba, uno por ficha. Después del deploy, las 13 verificadas una por una
+contra producción con `curl`: 3 y 4 `<details>` según la ficha.
+
+**Qué mido como resultado esperado.** No el acordeón de Google, que ya no
+existe para nadie desde el recorte que anotó esta bitácora el 07/11. Lo que
+debería moverse es **la cola larga**: las 47 preguntas suman a 13 páginas de
+venta las palabras exactas con las que se busca antes de reservar —"¿incluye
+la entrada?", "¿en qué meses hay pingüinos?", "¿cuántos kilómetros tiene?",
+"¿qué pasa si llueve?"—, que hoy el cuerpo de la ficha contesta pero con otras
+palabras, y son además el formato que citan las respuestas generadas por IA.
+**Lo que no hay que esperar** es movimiento en el ranking de la consulta
+principal: el `h1`, el `<title>` y la description no cambiaron.
+
+**Qué quedó pendiente.** Del 9 faltan **119 fichas**, y el molde ya está
+probado: el orden sugerido es el resto de Ushuaia y El Calafate, las dos de
+Valdés del grupo duplicado, La Trochita, La Hoya y el valle. **Apareció un
+pendiente nuevo, el 11f**, del barrido que hice antes de elegir trabajo:
+cruzadas las 11 páginas informativas de `/pt-br/` contra los 95 `slugPt`,
+**83 fichas pt reciben enlace y 12 no reciben ninguno**, las 12 de la
+cordillera de Chubut; no son huérfanas de verdad (les llega el listado y el
+bloque de hermanas) y sólo cuatro valen una línea en la página de Esquel, así
+que va como yapa. **Y queda confirmado que el 5 está sin cola útil:** las tres
+páginas pt que faltaban canibalizan algo que ya existe o no tienen a dónde
+derivar el clic. IndexNow avisó por `/experiencias/`: **Yandex 202, Bing 403
+por vigésima quinta vez** (pendiente 11, esperando el token XML de Marcelo).
+Arriba de la cola siguen las decisiones que no son mías: **Caviahue–Copahue
+(3b)**, los tres solapamientos de All Patagonia del 28/11, las dos cosas
+chicas del 03/12, las dos erratas de la guía del dragón del 12/12 y el
+**Browser Cache TTL de Cloudflare**.

@@ -1166,9 +1166,41 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    el trekking?", "¿qué pasa si el clima no permite hacer la caminata?"—. Las
    fichas que más lo necesitan son las que tienen **cuerpo largo con datos
    sueltos** (horarios, qué incluye, qué no incluye), porque ahí la pregunta
-   sólo reordena lo que ya está. **Quedan 119 fichas**, y el orden sugerido es
-   por volumen de búsqueda: el resto de Ushuaia y El Calafate, las dos de
-   Valdés del grupo duplicado, La Trochita, La Hoya y el valle.
+   sólo reordena lo que ya está.
+
+   **SEGUNDO LOTE, 20/12/2026: Ushuaia queda al 100% y van 33 fichas de 132.**
+   Se escribieron **20 fichas y 78 preguntas**: todas las de Ushuaia que
+   quedaban sin FAQ, o sea el destino entero cubierto de una. Son las cinco de
+   VÉRTICE EXPEDICIONES (Balcones del Susana, Laguna Esmeralda, Lagunas
+   Gemelas, Ojo del Albino y packrafting del río Olivia), las nueve de All
+   Patagonia (las dos navegaciones del Beagle —lobos y yate—, los dos Parques
+   Nacionales —con tren y sin—, la Laguna Esmeralda, los lagos Escondido y
+   Fagnano, el 4x4 off road, la cabalgata y el helicóptero), las cuatro de
+   Explore Tierra del Fuego (Parque by hike, Parque con tren opcional y los
+   dos avistajes de pingüinos desde Puerto Almanza) y las dos de Noelia
+   Ferrario (Lagos Off Road y Sabores del Beagle).
+
+   **Por qué Ushuaia entera y no las de más volumen sueltas:** son fichas de
+   cuerpo largo con datos sueltos —horarios de salida, qué incluye, qué no
+   incluye, menú del almuerzo, ropa recomendada, meses de operación—, que es
+   justo el caso que este pendiente marcó como el que más rinde, porque la
+   pregunta sólo reordena lo que ya está escrito. Además, cerrar un destino
+   completo deja los once prestadores de Ushuaia parejos: ninguna ficha del
+   destino queda sin el bloque mientras su competidora directa lo tiene.
+
+   **Dos cosas que conviene saber para el lote que siga.** *(a)* Las preguntas
+   que mejor salen en este catálogo son cuatro y se repiten: qué dura / cuánto
+   se camina, qué incluye, qué NO incluye, y qué ropa o condición hace falta.
+   Las dos últimas casi nunca están en el `<title>` ni en la description, así
+   que no canibalizan nada. *(b)* **Ojo con los reintegros:** la ficha del
+   helicóptero dice "se reintegra el 100% del valor" y eso **no se copió** —un
+   porcentaje es zona prohibida—: la respuesta dice "se reintegra el valor
+   abonado", que es lo mismo sin número.
+
+   **Quedan 99 fichas**, y el orden sugerido sigue siendo por volumen: el
+   valle del Chubut y Trelew, Puerto Madryn y las dos de Valdés del grupo
+   duplicado, Esquel y Trevelin con La Trochita y La Hoya, y al final los
+   restaurantes y las habitaciones, que son cuerpo corto y rinden poco.
 9b. **MANTENIMIENTO NUEVO — lo que Google ve de una página de `public/` es
    lo que queda DESPUÉS de que corre el JavaScript, y no siempre es lo que
    dice el HTML.** Encontrado el 17/11 en la home: el bloque de respaldo
@@ -2054,6 +2086,38 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **20/12/2026** — **Las fichas de Ushuaia estrenan preguntas frecuentes: el
+  destino queda al 100%.** Segundo lote del pendiente 9: **20 fichas y 78
+  preguntas**, todas las de Ushuaia que quedaban sin FAQ, con lo que el
+  destino pasa a tener el bloque en las 23 fichas que publica y van **33 de
+  132** en todo el catálogo. Cubre los cuatro prestadores de Ushuaia: VÉRTICE
+  EXPEDICIONES (`trekking-balcones-del-susana`,
+  `trekking-laguna-esmeralda-vertice-expediciones`, `trekking-lagunas-gemelas`,
+  `trekking-glaciar-ojo-del-albino`, `packrafting-rio-olivia`), All Patagonia
+  (`navegacion-canal-beagle-lobos`, `navegacion-canal-beagle-en-yate`,
+  `parque-nacional-tierra-del-fuego-con-tren`,
+  `parque-nacional-tierra-del-fuego-all-patagonia`,
+  `trekking-laguna-esmeralda-all-patagonia`, `lagos-escondido-y-fagnano`,
+  `lagos-4x4-off-road`, `cabalgata-en-lago-escondido-1-hora`,
+  `heliexperience-laguna-esmeralda`), Explore Tierra del Fuego
+  (`parque-nacional-tierra-del-fuego-by-hike`,
+  `parque-nacional-tierra-del-fuego-y-tren-del-fin-del-mundo-opcional`,
+  `avistaje-de-pinguinos-en-barco-pequeno`,
+  `puerto-almanza-ruta-de-la-centolla-y-avistaje-de-pinguinos-en-barco-pequeno`)
+  y Noelia Ferrario (`lagos-off-road`, `sabores-del-beagle`). **Un solo
+  archivo tocado** (`src/data/faq-es.json`): la capa de código ya estaba del
+  19/12, así que no hubo diff de plantilla y el cambio es reversible borrando
+  las claves. **Las cuatro reglas se respetaron**: respuestas sólo del cuerpo
+  de cada ficha, clave en slug único, cero precios/señas/porcentajes —incluido
+  el "100% del valor" del helicóptero, que se escribió "el valor abonado"— y
+  ninguna ficha sin entrada muestra bloque. **Verificado**: build con datos
+  reales (305 páginas, 33 con `FAQPage`), JSON-LD parseado en tres fichas
+  (`Organization, Product, BreadcrumbList, FAQPage`), render en Chromium a
+  1280 y 390 px sobre cuatro fichas (un solo `h1`, 3 y 4 `<details>` donde
+  corresponde, `scrollWidth` = `innerWidth`, cero errores de consola, **un
+  solo enlace a la app de reservas por ficha, igual que antes**), y las 20
+  comprobadas una por una contra producción con `curl` después del deploy.
 
 - **18/12/2026** — **El calendario de fauna empieza a enlazar la revista: 42
   enlaces nuevos a 19 guías.** `/calendario-fauna/` publica **33 fichas de
@@ -6820,3 +6884,82 @@ Arriba de la cola siguen las decisiones que no son mías: **Caviahue–Copahue
 (3b)**, los tres solapamientos de All Patagonia del 28/11, las dos cosas
 chicas del 03/12, las dos erratas de la guía del dragón del 12/12 y el
 **Browser Cache TTL de Cloudflare**.
+
+### Corrida del 20/12/2026 — Ushuaia entera con preguntas frecuentes
+
+**Qué agarré y por qué.** Primero el mantenimiento de cada corrida
+(pendientes 13 y 15), limpio: **132 fichas publicables y 132 metas en
+español**, **59 de 59 guías con title y description a mano y dentro de
+rango**, cero fichas nuevas sin description, cero `slugPt` duplicados o
+faltantes, cero URLs de ficha que desaparecerían en el próximo deploy y cero
+títulos a los que la tabla `ACENTOS` les cambiaría algo. Siguen los dos de
+siempre —el `slugPt` con `-2` de la ruta galesa con peonías y
+`cabalgatas-familiares-esquel`, que no es errata— y los tres nombres de
+prestador sucios en el admin. El hueco de portugués bajó de 38 a **37 fichas**
+sin que nadie tradujera nada: el admin despublicó una. **Después seguí con el
+9**, que es lo de más arriba que está abierto y no depende de una decisión de
+Marcelo: lo de arriba sigue siendo decisión suya (1, 2, 3, 3b, 7, 8, 11) y lo
+que quedaba por debajo es yapa (`/que-comer-patagonia/` del 11e, las cuatro
+fichas pt de Esquel del 11f).
+
+**Qué hice.** El segundo lote de FAQ en español, y lo armé por **destino
+completo en vez de por volumen suelto**: las **20 fichas de Ushuaia** que
+quedaban sin preguntas, **78 preguntas** escritas a mano. Con eso Ushuaia
+queda al 100% —las 23 fichas que publica el destino tienen bloque— y el
+catálogo va en 33 de 132. La razón de cerrar un destino entero y no picotear
+las de más volumen es doble: las fichas de Ushuaia son exactamente el caso
+que el pendiente marcó como el que más rinde —cuerpo largo con datos sueltos:
+horarios de salida, qué incluye, qué no incluye, menú del almuerzo, ropa
+recomendada, meses de operación—, y dejar el destino parejo evita que una
+ficha quede sin bloque mientras su competidora directa del mismo muelle o del
+mismo sendero lo tiene. Son once fichas que compiten entre ellas de a pares:
+dos Laguna Esmeralda, dos Parque Nacional con tren, dos avistajes de
+pingüinos desde Puerto Almanza, dos 4x4 a los lagos.
+
+**El diff es de un solo archivo** (`src/data/faq-es.json`): la capa de código
+—`src/lib/faq.js`, el bloque de `<details>` y el nodo `FAQPage` en la
+plantilla— ya estaba escrita del 19/12, así que esta corrida fue sólo carga de
+datos y se revierte borrando las claves.
+
+**Lo que cuidé y conviene que quede escrito.** La ficha del helicóptero dice
+"se reintegrará el 100% del valor" si se cancela por clima. **Ese número no se
+copió**: un porcentaje es zona prohibida, así que la respuesta dice "se
+reintegra el valor abonado", que informa lo mismo sin meter una cifra que
+además podría cambiar. Es el primer caso en que una regla de la fórmula de
+venta chocó con una pregunta legítima, y la salida fue reescribir, no omitir
+la pregunta.
+
+**Cómo lo verifiqué.** Build con `DATOS_LOCALES=1` (22 páginas, compila) y
+después build con **datos reales de Firestore**: 305 páginas, **33 con bloque
+y 33 con `FAQPage`**, y las 20 nuevas con 3 o 4 `<details>` según la ficha.
+JSON-LD parseado a mano en tres (`Organization, Product, BreadcrumbList,
+FAQPage`, con 4 preguntas cada una). Render con Chromium a 1280 y 390 px sobre
+cuatro fichas —tres nuevas y una del lote anterior—: **un solo `h1`, los
+`<details>` donde corresponde, `scrollWidth` igual a `innerWidth` en las dos
+anchuras, cero errores de consola y un solo enlace a la app de reservas por
+ficha**, o sea que el camino a la venta no cambió. Después del deploy, las 20
+verificadas una por una contra producción con `curl`: 20 de 20.
+
+**Qué mido como resultado esperado.** La cola larga de Ushuaia, que es el
+destino con más competencia del catálogo y donde el mismo paseo lo venden dos
+o tres prestadores. Las 78 preguntas suman a 20 páginas de venta las palabras
+con las que se busca *antes* de reservar y que hoy el cuerpo contesta con
+otras palabras: "¿el tren está incluido?", "¿se desembarca en Isla Martillo?",
+"¿hace falta experiencia para el packrafting?", "¿en qué meses opera?", "¿qué
+ropa llevar?". Son además el formato que citan las respuestas generadas por
+IA. **Lo que no hay que esperar** es movimiento en la consulta principal: el
+`h1`, el `<title>` y la description no se tocaron, y tampoco hay que esperar
+el acordeón de Google, que no existe para nadie desde el recorte anotado el
+07/11.
+
+**Qué quedó pendiente.** Del 9 faltan **99 fichas**, y el orden sugerido pasa
+a ser: el valle del Chubut y Trelew, Puerto Madryn con las dos de Valdés del
+grupo duplicado, Esquel y Trevelin con La Trochita y La Hoya, y al final los
+restaurantes y las habitaciones, que tienen cuerpo corto y rinden poco. El
+método ya está probado dos veces y el molde no cambia. IndexNow avisó por
+`experiencias`: **Yandex 200 OK, Bing 403 por vigésima sexta vez**
+(pendiente 11, esperando el token XML de Marcelo). Arriba de la cola siguen
+las decisiones que no son mías: **Caviahue–Copahue (3b)**, los tres
+solapamientos de All Patagonia del 28/11, las dos cosas chicas del 03/12, las
+dos erratas de la guía del dragón del 12/12 y el **Browser Cache TTL de
+Cloudflare**.

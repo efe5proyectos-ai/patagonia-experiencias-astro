@@ -212,5 +212,357 @@
       "pregunta": "¿La excursión puede suspenderse por el clima?",
       "respuesta": "Sí. Todas las salidas quedan supeditadas a los alertas meteorológicos por fuertes vientos que emite el Servicio Meteorológico Nacional, y la empresa que realiza la excursión se reserva el derecho de alterar o cambiar partes del itinerario por el bienestar y la seguridad de los pasajeros."
     }
+  ],
+  "trekking-balcones-del-susana": [
+    {
+      "pregunta": "¿Desde dónde sale el trekking a los Balcones del Susana?",
+      "respuesta": "Parte desde el barrio Costa Susana, en Ushuaia, y se interna en un bosque de Nothofagus —lengas y guindos— para iniciar el ascenso al Monte Susana. El traslado de ida y vuelta desde el alojamiento está incluido."
+    },
+    {
+      "pregunta": "¿Qué se ve desde la cima?",
+      "respuesta": "La cumbre es un mirador natural con una panorámica de 360° sobre la ciudad de Ushuaia, el Canal Beagle y las islas chilenas. En el camino también se observa avifauna local."
+    },
+    {
+      "pregunta": "¿Qué dificultad tiene el sendero?",
+      "respuesta": "Es una caminata técnica pero accesible. El terreno alterna tramos húmedos y turbales con senderos de suelo compacto en la zona del bosque achaparrado, y el ascenso combina exigencia física con vistas abiertas."
+    },
+    {
+      "pregunta": "¿Qué incluye y qué hay que llevar?",
+      "respuesta": "Incluye guía profesional habilitado por INFUETUR con certificación WFR, traslado ida y vuelta desde el alojamiento, lunch box con infusiones calientes y snacks energéticos, bastones de trekking y crampones en caso de nieve o hielo, botiquín y equipo de comunicación para emergencias. No incluye ropa de abrigo ni impermeable, calzado de trekking, botella de agua ni mochila personal."
+    }
+  ],
+  "trekking-laguna-esmeralda-vertice-expediciones": [
+    {
+      "pregunta": "¿Cuánto se camina hasta la Laguna Esmeralda?",
+      "respuesta": "Desde el inicio de la caminata hasta alcanzar la laguna son aproximadamente 2 horas. Se sale de la ciudad por la Ruta Nacional N° 3 hasta el punto de partida y desde allí se continúa a pie."
+    },
+    {
+      "pregunta": "¿Qué se atraviesa en el camino?",
+      "respuesta": "El sendero atraviesa el bosque subantártico, valles de turba y ríos con diques de castores. Entre los puntos destacados están las castoreras, los turbales y la propia Laguna Esmeralda, conocida por su color particular."
+    },
+    {
+      "pregunta": "¿Qué incluye la excursión?",
+      "respuesta": "Guía profesional habilitado INFUETUR, traslado desde el alojamiento ida y vuelta, box lunch premium con sándwich casero, barra de cereal, alfajor y fruta, bebidas calientes —café, té y mate—, bastones y crampones, seguros, equipo de comunicación para emergencias y botiquín de primeros auxilios."
+    },
+    {
+      "pregunta": "¿Qué no está incluido?",
+      "respuesta": "No incluye ropa de abrigo ni impermeable ni calzado impermeable —se puede consultar por alquiler—, mochila para el equipo personal ni botella de agua: se pide llevar la propia para cuidar el ambiente."
+    }
+  ],
+  "trekking-lagunas-gemelas": [
+    {
+      "pregunta": "¿Qué distancia tiene el sendero a las Lagunas Gemelas?",
+      "respuesta": "El recorrido es de aproximadamente 4 kilómetros en total, ida y vuelta, en la zona montañosa del Paso Garibaldi. Comienza en el área de estacionamiento habilitada."
+    },
+    {
+      "pregunta": "¿Cómo es el terreno?",
+      "respuesta": "Se alternan tramos de barro y zonas rocosas, que pueden dificultar el avance sobre todo con humedad. Cerca de las lagunas el terreno está más erosionado, con suelos arcillosos y pequeños arroyos que desembocan en las Lagunas Gemelas."
+    },
+    {
+      "pregunta": "¿Dónde termina el recorrido?",
+      "respuesta": "En un mirador natural que ofrece vistas de las lagunas y del paisaje circundante, en un entorno montañoso y forestal con vegetación nativa de Nothofagus."
+    },
+    {
+      "pregunta": "¿Qué hay que llevar?",
+      "respuesta": "Es imprescindible calzado adecuado y estar preparado para cambios climáticos, porque la zona puede tener variaciones repentinas del tiempo. No incluye ropa de abrigo ni impermeable, calzado impermeable, mochila personal ni botella de agua."
+    }
+  ],
+  "trekking-glaciar-ojo-del-albino": [
+    {
+      "pregunta": "¿Qué nivel de dificultad tiene el trekking al Ojo del Albino?",
+      "respuesta": "Es una excursión de alta dificultad, pensada para personas con experiencia en senderismo y un excelente nivel de aptitud física. Hay tramos de alta montaña que requieren mucha concentración."
+    },
+    {
+      "pregunta": "¿Cómo es el recorrido?",
+      "respuesta": "Sale del centro de Ushuaia hacia el este por la Ruta Nacional 3 durante 20 kilómetros. Desde allí se camina unas dos horas entre bosques, turberas, presas de castores, montañas y glaciares hasta la Laguna Esmeralda, y luego se continúa por la orilla derecha del río con una subida de 5 kilómetros hacia el Ojo del Albino."
+    },
+    {
+      "pregunta": "¿Hay que escalar para llegar al glaciar?",
+      "respuesta": "Sí: el sendero continúa hasta una última pared rocosa donde se hace una corta escalada técnica para llegar al glaciar. Si las condiciones son adecuadas, se camina sobre el glaciar antes de regresar por el mismo sendero."
+    },
+    {
+      "pregunta": "¿Qué se ve desde los Balcones del Ojo del Albino?",
+      "respuesta": "Después de 7 kilómetros se llega a los Balcones del Ojo del Albino, con una vista de la Laguna Esmeralda y de todo el valle. Las enormes rocas erráticas del lugar muestran el origen glaciar del paisaje."
+    }
+  ],
+  "packrafting-rio-olivia": [
+    {
+      "pregunta": "¿Hace falta experiencia previa para hacer packrafting?",
+      "respuesta": "No. La actividad está pensada para quienes no tienen experiencia previa pero buscan algo de adrenalina en un entorno remoto, con packrafts individuales de última generación y guías profesionales."
+    },
+    {
+      "pregunta": "¿Cómo se combinan la caminata y la navegación?",
+      "respuesta": "La travesía arranca con una caminata de aproximación que atraviesa bosques nativos y turbales hasta el punto de embarque. Desde allí se desciende el Río Olivia en packraft, con una parada en una playa natural para almorzar."
+    },
+    {
+      "pregunta": "¿Qué equipo y qué servicios incluye?",
+      "respuesta": "Traslado ida y vuelta desde el alojamiento en Ushuaia, guía profesional con certificación en trekking, náutica y Wilderness First Responder, packraft, pala doble y pantalón impermeable, chaleco salvavidas homologado, box lunch con bebidas calientes, comunicación VHF, botiquín WFR y kit de rescate en río."
+    },
+    {
+      "pregunta": "¿Qué ropa hay que llevar?",
+      "respuesta": "No está incluida la vestimenta: se recomienda ir en capas —primera capa térmica, segunda aislante de polar y tercera impermeable—, botas de trekking impermeables y un calzado adicional de repuesto, gorro, guantes térmicos y lentes de sol."
+    }
+  ],
+  "puerto-almanza-ruta-de-la-centolla-y-avistaje-de-pinguinos-en-barco-pequeno": [
+    {
+      "pregunta": "¿Se desembarca en Isla Martillo para ver los pingüinos?",
+      "respuesta": "No. El avistaje se hace desde el agua, sin desembarcar, navegando en barco pequeño con poca gente a bordo para que el paseo sea personalizado."
+    },
+    {
+      "pregunta": "¿Qué pingüinos se ven y en qué meses?",
+      "respuesta": "Se ven pingüinos papúa, y entre octubre y marzo también pingüinos magallánicos, por lo que en esos meses se pueden ver las dos especies."
+    },
+    {
+      "pregunta": "¿Qué es la Ruta de la Centolla?",
+      "respuesta": "Es el tramo costero sobre el Canal Beagle donde se ven los cultivos de mejillones, los barcos de pesca y las trampas de centolla, el \"oro rojo\" de la región. Se llega por la Ruta Nacional 3 y después la Ruta J, entre bosques centenarios."
+    },
+    {
+      "pregunta": "¿Qué incluye la excursión?",
+      "respuesta": "Búsqueda y regreso al alojamiento, guía, la navegación y el almuerzo en el restaurante de un pescador local con productos frescos de la región. Se trabaja con grupos pequeños y guías locales, y el tour se da en español e inglés."
+    }
+  ],
+  "avistaje-de-pinguinos-en-barco-pequeno": [
+    {
+      "pregunta": "¿En qué se diferencia del avistaje tradicional?",
+      "respuesta": "Se navega en barco pequeño y en grupo reducido desde Puerto Almanza, lo que permite acercarse a la colonia de Isla Martillo en un paseo más cercano y personalizado."
+    },
+    {
+      "pregunta": "¿Qué pingüinos se ven y cuándo?",
+      "respuesta": "Los pingüinos papúa se ven todo el año. Entre octubre y marzo llegan también los magallánicos, así que en esos meses se pueden ver las dos especies."
+    },
+    {
+      "pregunta": "¿Opera en invierno?",
+      "respuesta": "Sí, la excursión opera todo el año. En invierno se navega en barco calefaccionado y con café incluido."
+    },
+    {
+      "pregunta": "¿Cómo se llega a Puerto Almanza y cuánto dura?",
+      "respuesta": "Se sale de Ushuaia por la Ruta Nacional 3 y luego la Ruta J, atravesando valles, bosques y montañas hasta el pueblo de pescadores a orillas del Canal Beagle. La excursión dura aproximadamente 5 horas desde Ushuaia, con guías locales y en español e inglés. No se desembarca en la isla: el avistaje se hace desde el agua."
+    }
+  ],
+  "navegacion-canal-beagle-lobos": [
+    {
+      "pregunta": "¿Qué se ve en la navegación?",
+      "respuesta": "Se navega alrededor de la Isla de los Pájaros, con cauquenes, gaviotas cocineras y grises, y se continúa hasta la Isla de los Lobos, donde habitan lobos marinos de uno y dos pelos. En el Faro Les Éclaireurs se observan colonias de cormoranes imperiales y roqueros."
+    },
+    {
+      "pregunta": "¿Cuánto dura y a qué hora sale?",
+      "respuesta": "Dura 2 horas y media aproximadamente y opera todo el año, con dos salidas diarias desde el muelle turístico: en verano a las 09:30 y 15:30, y en invierno a las 10:00 y 15:00."
+    },
+    {
+      "pregunta": "¿Se desembarca en alguna isla?",
+      "respuesta": "Esta navegación puede tener incluido un descenso en la Isla Karelo, donde se visitan concheros yámanas genuinos. Es una caminata guiada de unos 30 minutos que termina en un punto panorámico."
+    },
+    {
+      "pregunta": "¿Qué incluye y qué no?",
+      "respuesta": "Incluye el ticket de la navegación y la tasa de muelle. No incluye el transfer al muelle de ida y vuelta, que está disponible con costo adicional. La dificultad es baja."
+    }
+  ],
+  "navegacion-canal-beagle-en-yate": [
+    {
+      "pregunta": "¿Qué islas recorre la navegación en yate?",
+      "respuesta": "Sale del puerto local hacia la Isla Alicia, con una colonia de leones marinos de un pelo, sigue a la Isla de los Pájaros, donde anidan cormoranes reales e imperiales —con pichones de la primavera al otoño—, pasa por otra isla con lobos marinos de dos pelos según la época y llega al Faro Les Éclaireurs, construido en 1919."
+    },
+    {
+      "pregunta": "¿Se desembarca en algún lugar?",
+      "respuesta": "Sí, de regreso se desembarca en la Isla Bridges para recorrer un sendero de interpretación de flora y avifauna y conocer la historia de los aborígenes yámanas. Allí están los concheros antropogénicos yámanas más grandes de la región, y por ser la isla más grande se llega al punto panorámico más alto, con vista del Canal Beagle y de Ushuaia a lo lejos."
+    },
+    {
+      "pregunta": "¿Qué se sirve a bordo?",
+      "respuesta": "Durante la travesía se comparte café con licor, distintas variedades de té, chocolate caliente con galletitas dulces y mate."
+    },
+    {
+      "pregunta": "¿Qué incluye y cuánto dura?",
+      "respuesta": "Dura 4 horas, con dificultad baja y salida desde el muelle turístico. Incluye la tasa de muelle, el servicio de cafetería con dulces y bebidas calientes y la caminata en Isla Bridges. No incluye el traslado al muelle turístico."
+    }
+  ],
+  "lagos-off-road": [
+    {
+      "pregunta": "¿Qué recorre la excursión Lagos Off Road?",
+      "respuesta": "A bordo de vehículos 4x4 se recorren caminos donde no llegan los vehículos convencionales, atravesando bosques de lenga, turbales y zonas fuera de ruta. Incluye el Paso Garibaldi, uno de los puntos panorámicos más impactantes de la isla, y continúa hasta los lagos Escondido y Fagnano."
+    },
+    {
+      "pregunta": "¿Hay que caminar o hacer trekking?",
+      "respuesta": "No. Es una excursión de día completo de dificultad baja, sin requerimiento físico, pensada para quienes buscan paisajes remotos sin necesidad de hacer trekking. El guía va interpretando el paisaje y la formación del territorio durante todo el recorrido."
+    },
+    {
+      "pregunta": "¿Qué incluye el almuerzo?",
+      "respuesta": "El almuerzo se hace en refugio e incluye choripán de entrada, bife de chorizo a la parrilla con ensalada mixta, queso y dulce de batata de postre, agua, gaseosa y/o copa de vino."
+    },
+    {
+      "pregunta": "¿A qué hora es el pick-up?",
+      "respuesta": "Por la mañana entre las 08:00 y las 08:30, o por la tarde entre las 15:00 y las 15:30. La excursión opera todo el año, dura unas 8 horas e incluye traslados desde y hacia el alojamiento y guía baqueano."
+    }
+  ],
+  "sabores-del-beagle": [
+    {
+      "pregunta": "¿A dónde va la excursión Sabores del Beagle?",
+      "respuesta": "Recorre la Ruta Nacional N° 3 atravesando antiguos valles glaciares hasta Puerto Almanza, el poblado pesquero más austral de Argentina, en una jornada de aproximadamente 8 horas que comienza por la mañana."
+    },
+    {
+      "pregunta": "¿Qué incluye el almuerzo?",
+      "respuesta": "Es un almuerzo regional de mariscos y pescado en un restaurante local: cazuelita de mejillones con pan de campo, pesca del día con papas rústicas o ensalada de la huerta, Zingarella de la Yaya con crema toffee y una copa de vino de la casa o bebida sin alcohol."
+    },
+    {
+      "pregunta": "¿Qué se ve desde el restaurante?",
+      "respuesta": "El almuerzo tiene vistas abiertas al Canal Beagle, Puerto Williams e Isla Gable. Antes se hace un sendero interpretativo que permite entender la dinámica del lugar y la vida costera, y después una caminata por el pueblo."
+    },
+    {
+      "pregunta": "¿Qué exigencia física tiene?",
+      "respuesta": "Es de dificultad baja, sin exigencia física. Incluye traslados desde y hacia el alojamiento, coffee break en el camino, guía y almuerzo, con pick-up entre las 08:00 y las 09:00, y la operación está sujeta a las condiciones climáticas."
+    }
+  ],
+  "parque-nacional-tierra-del-fuego-by-hike": [
+    {
+      "pregunta": "¿En qué se diferencia del recorrido clásico del parque?",
+      "respuesta": "Es una caminata interpretativa por los senderos menos transitados del Parque Nacional Tierra del Fuego, en grupos pequeños y con guías locales, pensada para recorrerlo sin prisas entre bosques subantárticos, ríos y la costa del Canal Beagle."
+    },
+    {
+      "pregunta": "¿Qué lugares se visitan?",
+      "respuesta": "Ensenada Zaratiegui, donde se camina por la costa del Canal Beagle; el lago Acigami —lago Roca—, rodeado de los Andes y el bosque; y Bahía Lapataia, donde termina la Ruta Panamericana."
+    },
+    {
+      "pregunta": "¿Qué incluye?",
+      "respuesta": "Búsqueda y regreso al alojamiento, traslados y guía bilingüe. El tour se da en español e inglés, y durante el recorrido los guías comparten historias sobre la geografía, la ecología y la historia humana de la zona."
+    }
+  ],
+  "parque-nacional-tierra-del-fuego-y-tren-del-fin-del-mundo-opcional": [
+    {
+      "pregunta": "¿El Tren del Fin del Mundo está incluido?",
+      "respuesta": "Es opcional. La primera parada es la Estación del Fin del Mundo: quienes lo eligen toman el tren, y quienes no, siguen recorriendo el parque con el guía."
+    },
+    {
+      "pregunta": "¿Qué es el Tren del Fin del Mundo?",
+      "respuesta": "Es el antiguo Tren de los Presos, hoy un tren turístico que revive los orígenes de Ushuaia."
+    },
+    {
+      "pregunta": "¿Qué lugares del parque se recorren?",
+      "respuesta": "Ensenada Zaratiegui, donde montaña, bosque y mar se combinan y está el Correo del Fin del Mundo —cerrada en temporada invernal—; el lago Acigami, también llamado lago Roca, con caminata por su costa; y Bahía Lapataia, final de la Ruta Nacional 3 y de la Ruta Panamericana que une Alaska con el sur del continente."
+    },
+    {
+      "pregunta": "¿En qué idiomas se hace el tour?",
+      "respuesta": "En español, inglés y portugués. Se camina en grupos chicos para conocer de cerca la flora, la fauna y la geografía fueguina, con guías locales."
+    }
+  ],
+  "parque-nacional-tierra-del-fuego-con-tren": [
+    {
+      "pregunta": "¿Qué incluye el paseo en el Tren del Fin del Mundo?",
+      "respuesta": "El tren tiene locomotoras de motor y diesel con coches calefaccionados y amplios ventanales. Recorre la zona que los presidiarios transitaban para los trabajos forzados, entra al sector del parque por el Cañadón del Toro y hace una parada en la Cascada Macarena."
+    },
+    {
+      "pregunta": "¿Qué puntos del parque se visitan después del tren?",
+      "respuesta": "Terminado el tramo en tren se retoma el recorrido terrestre con el guía y el chofer hacia Bahía Lapataia, el lago Acigami o Roca y Ensenada Zaratiegui. Las paradas duran unos 15 minutos en cada sitio, salvo en Bahía Lapataia, donde son de 20 a 30 minutos y se recorre una pasarela."
+    },
+    {
+      "pregunta": "¿Las entradas al parque están incluidas?",
+      "respuesta": "No. La excursión no incluye las entradas a parques nacionales."
+    },
+    {
+      "pregunta": "¿Qué tamaño tiene el Parque Nacional Tierra del Fuego?",
+      "respuesta": "Ocupa 63.000 hectáreas y es el único parque nacional con costa marítima del país. La entrada está a 12 kilómetros al oeste de Ushuaia, y allí conviven lengas, guindos, calafates y notros, además de flores como la orquídea, las violetas y los senecios."
+    }
+  ],
+  "parque-nacional-tierra-del-fuego-all-patagonia": [
+    {
+      "pregunta": "¿Qué senderos se caminan en esta excursión?",
+      "respuesta": "Se hace el sendero que conduce a la Laguna Negra o el Sendero los Castores, para interpretar el trabajo de estos animales. El recorrido pasa entre turbales y diques de castores hasta el río Lapataia y la Laguna Verde."
+    },
+    {
+      "pregunta": "¿Qué se ve en el recorrido?",
+      "respuesta": "Múltiples vistas panorámicas sobre el Canal Beagle enmarcadas por las montañas y el bosque, y el tramo final hacia Bahía Lapataia, donde termina la Ruta Nacional N° 3. Antes de volver a Ushuaia se hace una parada frente al Lago Roca, cuyo color varía según el estado del tiempo."
+    },
+    {
+      "pregunta": "¿Qué no incluye?",
+      "respuesta": "No incluye las entradas a parques nacionales ni el ticket del tren."
+    }
+  ],
+  "trekking-laguna-esmeralda-all-patagonia": [
+    {
+      "pregunta": "¿Cuánto dura la caminata a la Laguna Esmeralda?",
+      "respuesta": "Son unas 4 horas de trekking dentro de una salida que va aproximadamente de 08:00 a 15:00. La caminata bordea el río Esmeralda y después de unas 2 horas se llega a la laguna."
+    },
+    {
+      "pregunta": "¿Qué dificultad tiene?",
+      "respuesta": "Media-baja. Se sale de Ushuaia por la Ruta N° 3 y, tras 20 kilómetros, se ingresa al Valle de Tierra Mayor; desde el refugio, luego de una breve charla de seguridad, empieza la caminata entre turbales, arroyos y bosques centenarios de lengas y coihues."
+    },
+    {
+      "pregunta": "¿Qué incluye?",
+      "respuesta": "Guía, transporte con salida desde el hotel, bastones de trekking y box lunch. El almuerzo se hace a orillas de la laguna, que es de origen glaciario y recibe su nombre por el color de sus aguas."
+    },
+    {
+      "pregunta": "¿Qué ropa se recomienda?",
+      "respuesta": "Ropa cómoda, de abrigo e impermeable, calzado cómodo de trekking o con suela de goma antideslizante —no botas de goma ni calzado con taco—, gorro de lana, guantes, protector solar y anteojos de sol."
+    }
+  ],
+  "lagos-escondido-y-fagnano": [
+    {
+      "pregunta": "¿Qué se ve en el camino a los lagos?",
+      "respuesta": "Saliendo de Ushuaia hacia el este se para para observar la planta completa del Antiguo Presidio, se pasa por el sector industrial y, al internarse en el bosque, aparece la cascada Velo de Novia. Después se bordea la base del Monte Olivia frente a la Sierra Alvear y se atraviesa el Valle Carbajal, que más adelante cambia de nombre por Valle de los Huskies, Tierra Mayor y Las Cotorras, hasta el paraje Rancho Hambre."
+    },
+    {
+      "pregunta": "¿Desde dónde se ven los lagos Escondido y Fagnano?",
+      "respuesta": "Desde el paso Garibaldi, el punto más alto para cruzar la cordillera de los Andes. Desde allí se aprecian los dos lagos y luego se continúa hasta la costa del lago Fagnano."
+    },
+    {
+      "pregunta": "¿El almuerzo está incluido?",
+      "respuesta": "No. En el regreso se para en un centro invernal para almorzar, con la opción de probar el cordero fueguino, y el almuerzo se abona en el lugar. Después del postre y un descanso se retoma el camino a Ushuaia, con llegada estimada alrededor de las 15:30."
+    },
+    {
+      "pregunta": "¿En qué meses opera?",
+      "respuesta": "La excursión es operativa entre octubre y mayo o junio."
+    }
+  ],
+  "lagos-4x4-off-road": [
+    {
+      "pregunta": "¿Cuántos kilómetros son fuera de ruta?",
+      "respuesta": "La travesía off-road es de 15 kilómetros: arranca en el aserradero Bronzovich, donde se toma una ruta complementaria, y llega hasta la orilla del lago Fagnano."
+    },
+    {
+      "pregunta": "¿Qué se recorre antes del tramo off-road?",
+      "respuesta": "Se sale al norte de la isla por la Ruta Nacional N° 3 por el valle del río Olivia y se cruza el valle Carbajal, con una primera parada panorámica. Después se ingresa al Valle de Tierra Mayor, zona de los centros invernales, donde se conocen las estructuras y los huskies siberianos, y pasando Rancho Hambre comienza el ascenso hasta el Paso Garibaldi, con otra parada para ver los lagos Escondido y Fagnano."
+    },
+    {
+      "pregunta": "¿Qué incluye y cuánto dura?",
+      "respuesta": "Dura entre 7 y 8 horas aproximadamente, de 09:00 a 16:00, con salida desde el hotel y dificultad baja. Incluye guía-chofer, snack y almuerzo con bebidas en el refugio. Opera todo el año."
+    },
+    {
+      "pregunta": "¿Qué ropa se recomienda?",
+      "respuesta": "Ropa cómoda, de abrigo e impermeable, calzado cómodo de trekking o con suela de goma antideslizante —no botas de goma, calzado con taco ni de tela—, gorro de lana, guantes, anteojos y protector solar."
+    }
+  ],
+  "cabalgata-en-lago-escondido-1-hora": [
+    {
+      "pregunta": "¿Cuánto dura la cabalgata?",
+      "respuesta": "La cabalgata en sí dura 1 hora, dentro de una excursión de aproximadamente 4 horas. Los horarios son de 09:30 a 13:30 o de 14:00 a 18:00, y opera todo el año."
+    },
+    {
+      "pregunta": "¿Hace falta saber andar a caballo?",
+      "respuesta": "No hay restricciones: es un paseo apto para todas las edades. El baqueano a cargo elige el caballo criollo adecuado para cada jinete según su nivel, y los menores de 6 años cabalgan con un adulto."
+    },
+    {
+      "pregunta": "¿Por dónde se cabalga?",
+      "respuesta": "Dentro del bosque subantártico fueguino, donde se observan distintos árboles del género Nothofagus, y por parte de la antigua Ruta N° 3 hasta la orilla del Lago Escondido, con vista panorámica de lago, valles, bosques y montañas."
+    },
+    {
+      "pregunta": "¿Qué incluye?",
+      "respuesta": "Traslado, guía en español e inglés, equipo y snack o merienda con infusiones en el refugio junto al lago. Conviene avisar al reservar si hace falta opción vegetariana, vegana o sin gluten. Se recomienda ropa cómoda, de abrigo e impermeable, calzado cómodo sin taco, gorro de lana y guantes."
+    }
+  ],
+  "heliexperience-laguna-esmeralda": [
+    {
+      "pregunta": "¿Cuánto dura el sobrevuelo?",
+      "respuesta": "El sobrevuelo en helicóptero dura 15 minutos, dentro de una excursión de unos 40 minutos que incluye el traslado al aeroclub y una breve charla de seguridad antes de despegar."
+    },
+    {
+      "pregunta": "¿Qué se sobrevuela?",
+      "respuesta": "Se despega hacia el norte sobrevolando la Bahía de Ushuaia, el puerto y la ciudad, y se gana altura para entrar al Valle del Río Olivia, con el Monte Olivia y el Monte Cinco Hermanos. Después aparece el Valle Carbajal, con su turba formada a lo largo de miles de años por una antigua lengua glaciar, y al atravesarlo se llega a la Laguna Esmeralda."
+    },
+    {
+      "pregunta": "¿Qué pasa si el clima no acompaña?",
+      "respuesta": "El servicio está siempre sujeto a las condiciones meteorológicas. El piloto puede modificar el recorrido o el lugar de aterrizaje, o cancelar el vuelo si las condiciones no son lo suficientemente seguras. Si se cancela por ese motivo y no puede reprogramarse, se reintegra el valor abonado."
+    },
+    {
+      "pregunta": "¿Qué incluye?",
+      "respuesta": "El traslado al aeroclub de ida y vuelta, donde el transfer espera al regreso del helipuerto. La dificultad es baja."
+    }
   ]
 }

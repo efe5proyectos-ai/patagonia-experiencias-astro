@@ -564,5 +564,221 @@
       "pregunta": "¿Qué incluye?",
       "respuesta": "El traslado al aeroclub de ida y vuelta, donde el transfer espera al regreso del helipuerto. La dificultad es baja."
     }
+  ],
+  "peninsula-valdes": [
+    {
+      "pregunta": "¿Cuánto dura la excursión y qué recorrido hace?",
+      "respuesta": "Dura unas 10 horas. Se sale de Puerto Madryn hacia el norte por la ruta provincial Nº 2, pasando frente al muelle Almirante Storni, la planta de aluminio Aluar y el parque industrial pesado. Tras unos 40 km se llega al puesto de control El Desempeño, donde se abona el ingreso a la reserva, y desde ahí se recorre el istmo Carlos Ameghino, con el Golfo Nuevo de un lado y el Golfo San José y la Isla de los Pájaros del otro."
+    },
+    {
+      "pregunta": "¿Qué se visita según la época del año?",
+      "respuesta": "El tramo que sigue a Puerto Pirámides depende del mes. De mayo a octubre se va hacia Punta Delgada, a 80 km del extremo sudeste de la península, pasando por la Salina Grande y la Salina Chica, y se sigue hasta Caleta Valdés, donde los acantilados albergan lobos marinos, elefantes marinos y pingüinos de Magallanes. De noviembre a abril, y según el estado de los caminos, se visita Punta Norte, con su apostadero de lobos marinos de un pelo y elefantes marinos, donde en algunas ocasiones es posible ver orcas durante la marea alta."
+    },
+    {
+      "pregunta": "¿Incluye la entrada a la reserva y el avistaje de ballenas embarcado?",
+      "respuesta": "No. La tarifa no incluye la entrada a la reserva Península Valdés ni el avistaje embarcado. El ingreso a la reserva se abona en el puesto de control El Desempeño."
+    },
+    {
+      "pregunta": "¿Cuánto tiempo se queda en Puerto Pirámides?",
+      "respuesta": "Unas tres horas. Puerto Pirámides es el único lugar autorizado para hacer el avistaje de ballenas embarcado y la única zona urbanizada dentro de la península: quien quiera navegar el Golfo Nuevo lo hace en ese rato, y quien no, puede caminar por la playa. Generalmente es el momento en que se almuerza."
+    },
+    {
+      "pregunta": "¿Qué se ve en el Centro de Interpretación Carlos Ameghino?",
+      "respuesta": "Es la primera parada del recorrido y sirve para conocer la fauna marina y terrestre, la flora y la historia de la región antes de verlas en el camino. Se exhiben desde el esqueleto de una ballena hasta animales embalsamados y restos de los antiguos pobladores. El centro tiene además un mirador al que se puede subir."
+    }
+  ],
+  "peninsula-valdes-sussanich-turismo": [
+    {
+      "pregunta": "¿Qué puntos incluye el recorrido y cuánto dura?",
+      "respuesta": "Son unas 11 horas. Se empieza por el Centro de Interpretación Istmo Ameghino, al ingreso de la reserva, desde cuyo mirador se observan el Golfo Nuevo y el Golfo San José; se sigue a la villa turística de Puerto Pirámides; después se ven elefantes marinos en Caleta Valdés desde un acantilado, donde hay parador, sanitarios y senderos hacia la costa; y a partir de diciembre se suma la reserva de Punta Norte."
+    },
+    {
+      "pregunta": "¿En qué meses se hace el avistaje de ballenas embarcado?",
+      "respuesta": "De junio a diciembre, y se hace desde Puerto Pirámides, que es el puerto natural desde el cual sale la navegación. En los meses de verano la villa recibe sobre todo a quienes buscan tranquilidad, playas, aguas transparentes para el buceo y fauna en general."
+    },
+    {
+      "pregunta": "¿Qué no incluye la excursión?",
+      "respuesta": "No incluye los almuerzos, las entradas a la reserva ni el avistaje de ballenas."
+    },
+    {
+      "pregunta": "¿Qué fauna se puede ver durante el recorrido?",
+      "respuesta": "En la estepa, flora y fauna zonal en su hábitat natural: guanacos, choiques, maras y ovejas, entre otros. En Caleta Valdés, elefantes marinos desde el acantilado. Y en Punta Norte, a partir de diciembre, lobos marinos y eventualmente orcas."
+    }
+  ],
+  "doradillo": [
+    {
+      "pregunta": "¿A qué hora sale la excursión?",
+      "respuesta": "Se visita El Doradillo con la marea alta, que es cuando las ballenas se acercan a la costa, y el horario de marea alta varía día a día. Por eso la salida se ajusta a la marea de la fecha y no tiene un horario fijo. Dura unas 3 horas."
+    },
+    {
+      "pregunta": "¿Dónde queda y qué se visita?",
+      "respuesta": "El Área Natural Protegida El Doradillo está a 18 km de Puerto Madryn. Se visita principalmente Punta Flecha, para disfrutar su mirador, y playa Las Canteras, donde las ballenas nadan y juegan con sus crías muy cerca de la costa. Este sector de playas es profundo, de arena y canto rodado."
+    },
+    {
+      "pregunta": "¿Por qué se pueden ver las ballenas desde la costa?",
+      "respuesta": "Por la fisonomía del lugar: es uno de los pocos sitios del mundo donde se puede hacer este tipo de avistaje costero, con las ballenas francas australes a sólo unos metros de distancia desde la playa. Se alcanzan a ver sus movimientos, los típicos soplidos en forma de V al respirar, los golpes de aleta y de cola, y a las madres navegando con sus crías en paralelo a la costa."
+    },
+    {
+      "pregunta": "¿Qué más se ve además de las ballenas?",
+      "respuesta": "El área está inmersa en la estepa patagónica, con arbustos y jarilla, y entre la fauna autóctona aparecen guanacos, maras, zorros, peludos y otras especies típicas de un ecosistema semidesértico. Al regreso del tour se sigue con un city tour por los lugares más emblemáticos de Puerto Madryn."
+    },
+    {
+      "pregunta": "¿Para qué momento del viaje conviene reservarla?",
+      "respuesta": "Es recomendable para cuando se llega en vuelos de media mañana, y también para el último día cuando el vuelo de salida es por la tarde. Las entradas y los almuerzos no están incluidos, y el itinerario puede modificarse según el estado del camino y de la fauna."
+    }
+  ],
+  "valle-inferior": [
+    {
+      "pregunta": "¿Qué localidades recorre y cuánto dura?",
+      "respuesta": "Son unas 9 horas por el Valle Inferior del río Chubut. Después de buscar a los pasajeros por sus alojamientos se toma la ruta 3 y se para en la réplica del dinosaurio más grande del mundo; se sigue a Trelew, después a Dolavon y se termina en Gaiman."
+    },
+    {
+      "pregunta": "¿Incluye el té galés y las entradas a los museos?",
+      "respuesta": "No. La excursión no incluye los extras como el té galés ni las entradas a los museos. La visita al Museo Regional La Mercante de Dolavon sí tiene entrada libre y gratuita."
+    },
+    {
+      "pregunta": "¿Qué se sirve en el té galés?",
+      "respuesta": "El té galés es una costumbre familiar galesa y consiste en un servicio de té con su típica torta negra galesa, tarta de crema, torta de nuez, tarta de manzana, torta de chocolate con crema, tartas con frutas, dulces y manteca regional, scons y pan casero. Se toma en una de las famosas casas de té de Gaiman, después del city tour por el poblado."
+    },
+    {
+      "pregunta": "¿Es obligatorio visitar el Museo Paleontológico Egidio Feruglio?",
+      "respuesta": "No, es opcional. En Trelew los pasajeros pueden elegir visitar el MEF, que es un centro de exhibiciones e investigación científica, o quedarse con tiempo libre en la ciudad o visitar otra atracción, como la Capilla Moriah."
+    },
+    {
+      "pregunta": "¿Se puede combinar con el avistaje de toninas overas?",
+      "respuesta": "Sí, la excursión se puede llegar a combinar con una visita a Playa Unión para hacer el avistaje de toninas overas, que no está incluido y queda sujeto a las condiciones climáticas. En ese caso se reemplaza la visita a Dolavon por Rawson y Playa Unión."
+    },
+    {
+      "pregunta": "¿Qué se visita en Dolavon?",
+      "respuesta": "En ese pequeño poblado pintoresco se hace un city tour y se visita el Museo Regional La Mercante, con entrada libre y gratuita, para conocer la historia de los primeros comercios de la zona. Después se va a una chacra de producción de fruta fina —frambuesas y frutillas—, donde los propios dueños cuentan la historia del lugar y se recorren los cultivos, con la posibilidad de comprar productos regionales como mermelada y cerveza artesanal."
+    }
+  ],
+  "tour-valle-inferior-rio-chubut": [
+    {
+      "pregunta": "¿Desde dónde sale y cuánto dura?",
+      "respuesta": "Sale desde Puerto Madryn con traslado hacia Trelew y dura unas 8 horas, con regreso a Puerto Madryn al final del recorrido."
+    },
+    {
+      "pregunta": "¿Qué se visita en Trelew?",
+      "respuesta": "Un city tour que pasa por la Plaza Independencia, los edificios comunales, la iglesia y las antiguas edificaciones, hasta llegar al Museo Paleontológico Egidio Feruglio (MEF), cuya entrada es opcional."
+    },
+    {
+      "pregunta": "¿Se puede hacer el avistaje de toninas overas?",
+      "respuesta": "Sí. El recorrido sigue hacia Rawson, donde está el puerto y junto a él la villa balnearia Playa Unión, sobre mar abierto y parte de la Bahía Engaño, y ahí existe la posibilidad de embarcarse para hacer el avistaje de toninas overas."
+    },
+    {
+      "pregunta": "¿Qué se conoce de la cultura galesa en Gaiman?",
+      "respuesta": "Gaiman es una antigua colonia galesa y ahí se puede disfrutar del té galés preparado según antiguas costumbres. Para conocer la historia del pueblo se recorren sus calles y se visitan el Museo Histórico Regional Galés —que funciona en la ex estación del ferrocarril y conserva reliquias de la colonización—, la primera casa de Gaiman, construida en 1874, el túnel por donde pasaba el viejo ferrocarril y las antiguas capillas."
+    }
+  ],
+  "finca-caballo-blanco": [
+    {
+      "pregunta": "¿Dónde está la finca?",
+      "respuesta": "En el corazón de El Doradillo, en Puerto Madryn, donde la estepa se encuentra con el mar. Ahí se plantaron sus primeros viñedos costeros y olivos."
+    },
+    {
+      "pregunta": "¿Qué se puede hacer además de comer?",
+      "respuesta": "Es una experiencia integral para quienes visitan Puerto Madryn y Península Valdés: se puede disfrutar del viñedo y de la gastronomía, y combinar la visita con el avistaje de ballenas, con las colonias de pingüinos de Punta Tombo o con un recorrido por la estepa patagónica."
+    },
+    {
+      "pregunta": "¿Qué vinos se producen?",
+      "respuesta": "Vinos artesanales de Pinot Noir y Malbec, de viñedos costeros, que reflejan la identidad patagónica y la influencia del Atlántico."
+    },
+    {
+      "pregunta": "¿Qué platos se sirven?",
+      "respuesta": "La cocina patagónica se inspira en productos frescos y locales, con el fuego como centro. Entre las entradas hay cazuela de campo, papas bravas, empanadas de capón, provoleta rellena con hojas de estación, risotto del bosque con hongos frescos y queso de oveja artesanal, y langostinos apanados con hummus de garbanzos. Entre los principales, costillar al asador cocido lentamente al fuego con hierbas, bife de chorizo con papas rústicas, trucha en croûte de papa rellena con rúcula y tomates secos, y lomo con pimientas de la finca."
+    }
+  ],
+  "abelino-puerto-madryn": [
+    {
+      "pregunta": "¿Dónde está el parador?",
+      "respuesta": "En la Bajada 8 de Puerto Madryn, con una terraza de vista panorámica al Golfo Nuevo."
+    },
+    {
+      "pregunta": "¿Se pueden ver ballenas desde el restaurante?",
+      "respuesta": "En temporada, sí: la terraza permite almorzar mientras pasan las ballenas por el golfo."
+    },
+    {
+      "pregunta": "¿Qué tipo de cocina ofrece?",
+      "respuesta": "Combina lo mejor de un bodegón marítimo con mariscos fresquísimos. Entre los platos de la casa están la paella, el pulpo y la pesca del día, y se cierra con postres caseros."
+    }
+  ],
+  "el-viejo-molino-de-dolavon": [
+    {
+      "pregunta": "¿Qué días y en qué horarios abre?",
+      "respuesta": "Miércoles de 12:00 a 15:00. Jueves, viernes y sábados de 12:00 a 15:00 y de 20:30 a 00:00. Domingos de 12:00 a 16:00. Lunes y martes permanece cerrado."
+    },
+    {
+      "pregunta": "¿Hace falta reservar?",
+      "respuesta": "Se recomienda reservar con antelación, especialmente para el fin de semana."
+    },
+    {
+      "pregunta": "¿Qué platos tiene?",
+      "respuesta": "Resalta los productos locales del valle, con sabores cocidos en horno de barro y cocina a leña. Entre los principales están el cordero patagónico (borrego), la trucha arcoíris y una variedad de pastas caseras como la lasagna y los ñoquis de remolacha."
+    },
+    {
+      "pregunta": "¿Qué más hay para ver en el lugar?",
+      "respuesta": "El restaurante funciona en un edificio histórico que data de 1927 y comparte espacio con un museo que conserva la maquinaria original del antiguo molino. Además, los sábados por la noche se ofrecen peñas folclóricas con música en vivo. Está en Maipú 61, Dolavon, y funciona como una cooperativa gastronómica liderada por jóvenes locales."
+    }
+  ],
+  "la-queseria-pastas-artesanales": [
+    {
+      "pregunta": "¿Qué era antes el edificio?",
+      "respuesta": "Es una joya histórica de Dolavon: la construcción comenzó en 1904, se terminó en 1916 y se inauguró formalmente en 1922 con un tradicional té galés. Ahí funcionó la antigua Cooperativa Lechera del Valle, la célebre fábrica que dio origen al famoso Queso Tipo Chubut, comandada en su época de esplendor por el maestro quesero sueco Axel Busch."
+    },
+    {
+      "pregunta": "¿Qué se conserva de la construcción original?",
+      "respuesta": "Los pisos, las cabreadas y las ventanas originales de principios del siglo XX se mantienen intactos, y se come rodeado de fotografías de época y maquinaria antigua del antiguo establecimiento."
+    },
+    {
+      "pregunta": "¿Qué platos se sirven?",
+      "respuesta": "Las estrellas de la casa son las pastas, elaboradas a mano con recetas tradicionales e ingredientes locales: sorrentinos rellenos de cordero, ñoquis rellenos, canelones y tallarines con salsas robustas. Las porciones son abundantes, al estilo de campo, y entre las entradas están las picadas de quesos regionales."
+    },
+    {
+      "pregunta": "¿Dónde queda y para quién es?",
+      "respuesta": "En la zona rural de Dolavon, en el corazón del Valle Inferior del Río Chubut, en un entorno natural pensado para desconectar. Es ideal para almuerzos familiares, encuentros con amigos y viajeros que buscan gastronomía con identidad patagónica."
+    }
+  ],
+  "traslados-a-la-hoya-ida-y-vuelta-desde-esquel": [
+    {
+      "pregunta": "¿A qué hora pasan a buscar y a qué hora es el regreso?",
+      "respuesta": "Por la mañana el transfer pasa entre las 9:00 y las 9:30, que es el horario en que sale el primer parte diario de la montaña. El regreso está estipulado a las 17:00 desde el estacionamiento de La Hoya."
+    },
+    {
+      "pregunta": "¿Desde dónde sale el traslado?",
+      "respuesta": "Desde la puerta del hospedaje. Al confirmar la reserva, el prestador se pone en contacto para coordinar la dirección exacta del alojamiento en Esquel."
+    },
+    {
+      "pregunta": "¿Qué incluye el servicio?",
+      "respuesta": "El traslado de ida y vuelta entre el alojamiento en Esquel y el centro de esquí La Hoya. La jornada completa lleva unas 8 horas aproximadamente."
+    }
+  ],
+  "combo-2-dias-de-nieve-con-traslado": [
+    {
+      "pregunta": "¿Qué incluye el combo?",
+      "respuesta": "Dos días de alquiler de tres prendas a elección, que pueden ser campera, guantes, antiparras, enterito para niños, pantalón o botas apreski; dos días de alquiler de deslizador doble o simple, sujeto a disponibilidad; y dos días de traslado a La Hoya desde el alojamiento."
+    },
+    {
+      "pregunta": "¿Qué no incluye?",
+      "respuesta": "No incluye el pase de peatón para los medios de elevación en La Hoya, ni las viandas o comidas."
+    },
+    {
+      "pregunta": "¿Hace falta saber esquiar?",
+      "respuesta": "No. Es el programa Día de Nieve en La Hoya: en lugar de equipos de esquí o snowboard se entrega un deslizador, y la propuesta es disfrutar y jugar en la nieve con la indumentaria técnica incluida. Es una actividad de temporada de invierno."
+    }
+  ],
+  "combo-2-dias-de-esqui-o-snowboard-con-traslado": [
+    {
+      "pregunta": "¿Qué equipo incluye?",
+      "respuesta": "Dos días de alquiler de equipos según la elección: equipo de ski con tablas, bastones, botas y casco, o equipo de snowboard con tabla, botas y casco. Se suman dos días de alquiler de indumentaria, con tres prendas a elección entre campera, guantes, antiparras, enterito para niños, pantalón y botas apreski."
+    },
+    {
+      "pregunta": "¿Se puede elegir entre esquí y snowboard?",
+      "respuesta": "Sí, los equipos se entregan según la elección de cada pasajero, con las tablas y botas a medida."
+    },
+    {
+      "pregunta": "¿Qué no incluye?",
+      "respuesta": "No incluye los pases de esquiador para los medios de elevación en La Hoya, ni las viandas o comidas. Los traslados a La Hoya de ida y vuelta desde el alojamiento sí están incluidos, los dos días."
+    }
   ]
 }

@@ -1197,10 +1197,57 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    porcentaje es zona prohibida—: la respuesta dice "se reintegra el valor
    abonado", que es lo mismo sin número.
 
-   **Quedan 99 fichas**, y el orden sugerido sigue siendo por volumen: el
-   valle del Chubut y Trelew, Puerto Madryn y las dos de Valdés del grupo
-   duplicado, Esquel y Trevelin con La Trochita y La Hoya, y al final los
-   restaurantes y las habitaciones, que son cuerpo corto y rinden poco.
+   **TERCER LOTE, 21/12/2026: el eje Madryn–Valdés–valle del Chubut y los
+   combos de La Hoya. Van 45 fichas de 132.** Se escribieron **12 fichas y 48
+   preguntas**, siguiendo el orden sugerido por el lote anterior. Nueve son el
+   eje **Puerto Madryn – Península Valdés – valle inferior del Chubut**, que es
+   la región más buscada del catálogo en español: las **dos Península Valdés
+   del grupo duplicado** (`peninsula-valdes` de Forastero tour y
+   `peninsula-valdes-sussanich-turismo`), `doradillo` de SUSSANICH, los **dos
+   valle inferior** (`valle-inferior` de SUSSANICH y
+   `tour-valle-inferior-rio-chubut` de Forastero tour), `finca-caballo-blanco`,
+   `abelino-puerto-madryn`, `el-viejo-molino-de-dolavon` y
+   `la-queseria-pastas-artesanales`. Las otras tres son el **cluster de
+   logística de La Hoya**: `traslados-a-la-hoya-ida-y-vuelta-desde-esquel` y
+   los dos combos de dos días (`combo-2-dias-de-nieve-con-traslado` y
+   `combo-2-dias-de-esqui-o-snowboard-con-traslado`).
+
+   **Tres cosas que conviene saber para el lote que siga.** *(a)* **Las fichas
+   repetidas se escriben con preguntas distintas a propósito.** Las dos de
+   Península Valdés y las dos del valle inferior son el mismo paseo vendido
+   por dos prestadores: si el bloque se calca, lo que se suma es contenido
+   duplicado, que es justo lo que el pendiente 2 viene peleando. Se escribió
+   cada una desde su propio cuerpo —la de Forastero tour tiene el istmo, el
+   puesto El Desempeño y el corte de mayo-octubre contra noviembre-abril; la
+   de SUSSANICH tiene los meses del avistaje embarcado y la fauna de la
+   estepa— y no comparten ni una pregunta. *(b)* **Los restaurantes de Trelew
+   no se tocaron, y no por falta de tiempo: no tienen de dónde sacar la
+   respuesta.** Los diez (`sugar`, `blest-cerveceria`, `jyglo-bar`, `bulevu`,
+   `roselli-pizza-bar`, `genesis-resto-bar`, `maximino-bistro-cafe`,
+   `fidel-cafe-concert`, `delicias-de-la-fuente-cafe`, `super-magic`) y
+   `cantina-marcelino` tienen cuerpo de folleto —adjetivos, ningún horario,
+   ninguna dirección, ningún plato con nombre—, y la regla (a) de
+   `src/lib/faq.js` dice que la respuesta sale sólo del cuerpo. Escribirles
+   FAQ sería inventar. **Quedan esperando que el admin les cargue datos
+   duros.** Los dos de Dolavon sí entraron en este lote justamente porque los
+   tienen: El Viejo Molino trae horarios día por día, dirección y platos, y La
+   Quesería trae las fechas del edificio y el nombre del maestro quesero.
+   *(c)* **Los cuatro alquileres de equipo de La Hoya tampoco se tocaron, y es
+   el mismo caso que las habitaciones del AGUADA:** `alquiler-equipo-de-ski-por-1-dia`,
+   `...-por-3-dias`, `alquiler-equipo-de-snowboard-por-1-dia` y `...-por-3-dias`
+   son calcos entre sí —cambia la lista de tres o cuatro ítems y el número de
+   días—, y el único dato propio que traen es que el equipo se prueba la tarde
+   anterior. Cuatro bloques de FAQ casi iguales serían contenido duplicado. Los
+   combos sí entraron porque tienen qué incluye y qué NO incluye completos.
+
+   **Quedan 87 fichas**, y el orden sugerido pasa a ser: **Trevelin con sus 24**
+   (el bloque más grande que queda, aunque buena parte son las variantes de
+   ruta galesa, tulipanes y peonías que cuelgan de la decisión de catálogo),
+   **el Parque Nacional Los Alerces con sus 6**, **Esquel con las de montaña**
+   (cabalgatas, raquetas de nieve, panorámicas, bicicletas), **las sueltas de
+   Chubut** (dique Ameghino, bird watching, turismo ancestral, astroturismo de
+   Lago Rosario) y las dos de El Calafate. Al final, y sólo si el admin les
+   carga datos duros, los restaurantes y las habitaciones.
 9b. **MANTENIMIENTO NUEVO — lo que Google ve de una página de `public/` es
    lo que queda DESPUÉS de que corre el JavaScript, y no siempre es lo que
    dice el HTML.** Encontrado el 17/11 en la home: el bloque de respaldo
@@ -2086,6 +2133,31 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **21/12/2026** — **El eje Puerto Madryn – Península Valdés – valle inferior
+  del Chubut estrena preguntas frecuentes, y con él los combos de La Hoya.**
+  Tercer lote del pendiente 9: **12 fichas y 48 preguntas** escritas a mano,
+  de 33 a **45 fichas de 132** con bloque y con `FAQPage`. Las nueve del eje
+  son `peninsula-valdes` (Forastero tour, 5 preguntas),
+  `peninsula-valdes-sussanich-turismo` (4), `doradillo` (SUSSANICH, 5),
+  `valle-inferior` (SUSSANICH, 6), `tour-valle-inferior-rio-chubut`
+  (Forastero tour, 4), `finca-caballo-blanco` (4), `abelino-puerto-madryn`
+  (3), `el-viejo-molino-de-dolavon` (4) y `la-queseria-pastas-artesanales`
+  (4); las tres de La Hoya son
+  `traslados-a-la-hoya-ida-y-vuelta-desde-esquel` (3),
+  `combo-2-dias-de-nieve-con-traslado` (3) y
+  `combo-2-dias-de-esqui-o-snowboard-con-traslado` (3). **Las dos fichas de
+  Península Valdés y las dos del valle inferior no comparten ni una
+  pregunta**: son el mismo paseo de dos prestadores y un bloque calcado sería
+  contenido duplicado. **Ningún precio ni porcentaje**: los términos de
+  Forastero tour dicen "seña del 20%" en las dos fichas y eso no se copió.
+  Diff de un solo archivo (`src/data/faq-es.json`), reversible borrando las
+  claves. Verificado con build de datos reales (305 páginas, 45 con bloque y
+  45 con `FAQPage`), JSON-LD parseado en cuatro
+  (`Organization, Product, BreadcrumbList, FAQPage`), render con Chromium a
+  1280 y 390 px sobre seis fichas (un solo `h1`, cero desbordes, cero errores
+  de consola, un solo enlace a la app de reservas por ficha) y las 12
+  verificadas contra producción con `curl`.
 
 - **20/12/2026** — **Las fichas de Ushuaia estrenan preguntas frecuentes: el
   destino queda al 100%.** Segundo lote del pendiente 9: **20 fichas y 78
@@ -6963,3 +7035,98 @@ las decisiones que no son mías: **Caviahue–Copahue (3b)**, los tres
 solapamientos de All Patagonia del 28/11, las dos cosas chicas del 03/12, las
 dos erratas de la guía del dragón del 12/12 y el **Browser Cache TTL de
 Cloudflare**.
+
+### Corrida del 21/12/2026 — el eje Madryn–Valdés–valle del Chubut, con FAQ
+
+**Qué agarré y por qué.** Primero el mantenimiento de siempre (pendientes 13 y
+15), limpio: **132 fichas publicables y 132 metas en español**, **59 de 59
+guías con title y description a mano y dentro de rango**, cero fichas nuevas
+sin description, cero `slugPt` duplicados o faltantes, cero URLs de ficha que
+desaparecerían en el próximo deploy y cero títulos a los que la tabla
+`ACENTOS` les cambiaría algo. Siguen los dos de siempre —el `slugPt` con `-2`
+de la ruta galesa con peonías y `cabalgatas-familiares-esquel`, que no es
+errata— y los tres nombres de prestador sucios en el admin. El hueco de
+portugués quedó igual que ayer: **37 fichas**. Después seguí con el **9**, que
+es lo de más arriba que está abierto y no depende de una decisión de Marcelo
+(lo de arriba —1, 2, 3, 3b, 7, 8, 11— sigue siendo decisión suya).
+
+**Qué hice.** El tercer lote de FAQ en español: **12 fichas, 48 preguntas**, y
+lo armé siguiendo el orden que el lote anterior dejó sugerido. Nueve son el
+**eje Puerto Madryn – Península Valdés – valle inferior del Chubut**, que es la
+región más buscada del catálogo en español —las dos Península Valdés del grupo
+duplicado, El Doradillo de SUSSANICH, los dos valle inferior, Finca Caballo
+Blanco, Abelino, El Viejo Molino de Dolavon y La Quesería—. Las otras tres son
+el **cluster de logística de La Hoya**: los traslados desde Esquel y los dos
+combos de dos días. Con eso el catálogo va en **45 de 132**.
+
+**Por qué el eje entero y no las de más volumen sueltas.** Por la misma razón
+que Ushuaia ayer, más una propia: acá hay **cuatro fichas que son dos paseos
+vendidos por dos prestadores cada uno** —las dos Península Valdés y los dos
+valle inferior—, y si el bloque de preguntas se escribe una vez y se calca, lo
+que se suma no es cola larga sino contenido duplicado, que es justo lo que el
+pendiente 2 viene peleando. Escritas de a una desde su propio cuerpo, no
+comparten ni una pregunta: la de Forastero tour tiene el istmo Carlos
+Ameghino, el puesto El Desempeño y el corte de mayo–octubre contra
+noviembre–abril; la de SUSSANICH tiene los meses del avistaje embarcado
+(junio a diciembre) y la fauna de la estepa. Lo mismo entre los dos valle
+inferior: uno sale de Trelew y pasa por Dolavon y su chacra de fruta fina, el
+otro sale de Puerto Madryn y ofrece el avistaje de toninas en Playa Unión.
+
+**El diff es de un solo archivo** (`src/data/faq-es.json`): la capa de código
+ya estaba escrita del 19/12, así que esta corrida fue sólo carga de datos y se
+revierte borrando las claves.
+
+**Lo que cuidé y conviene que quede escrito.** *(a)* **Los términos de
+Forastero tour dicen "seña del 20%" en sus dos fichas, y eso no se copió**: un
+porcentaje es zona prohibida. Ninguna de las 48 respuestas lleva un número de
+precio, de seña ni de porcentaje, y lo verifiqué con un chequeo automático
+antes de escribir el archivo. *(b)* **Los once restaurantes de Trelew y Rawson
+quedaron afuera a propósito, y no por falta de tiempo: no tienen de dónde
+sacar la respuesta.** Les leí el cuerpo a los once y son folleto —adjetivos,
+ningún horario, ninguna dirección, ningún plato con nombre—, y la regla (a) de
+`src/lib/faq.js` dice que la respuesta sale sólo del cuerpo de la ficha:
+escribirles FAQ sería inventar. Quedan esperando que el admin les cargue datos
+duros. Los dos de Dolavon sí entraron justamente porque los tienen (El Viejo
+Molino trae horarios día por día y dirección; La Quesería, las fechas del
+edificio y el maestro quesero sueco Axel Busch). *(c)* **Los cuatro alquileres
+de equipo de La Hoya tampoco se tocaron, y es el caso de las habitaciones del
+AGUADA:** son calcos entre sí y el único dato propio que traen es que el
+equipo se prueba la tarde anterior. Cuatro bloques casi iguales serían
+duplicado. Los combos sí entraron porque tienen qué incluye y qué NO incluye
+completos.
+
+**Cómo lo verifiqué.** Build con `DATOS_LOCALES=1` (22 páginas, compila) y
+después build con **datos reales de Firestore**: 305 páginas, **45 con bloque
+y 45 con `FAQPage`**, y las 12 nuevas con 3 a 6 `<details>` según la ficha.
+JSON-LD parseado a mano en cuatro (`Organization, Product, BreadcrumbList,
+FAQPage`). Render con Chromium a 1280 y 390 px sobre seis fichas —cinco nuevas
+y una del primer lote—: **un solo `h1`, los `<details>` cerrados, `scrollWidth`
+igual a `innerWidth` en las dos anchuras, cero errores de consola y un solo
+enlace a la app de reservas por ficha**, o sea que el camino a la venta no
+cambió. Después del deploy, las 12 verificadas una por una contra producción
+con `curl`: **12 de 12**, con la cantidad de preguntas esperada en cada una.
+
+**Qué mido como resultado esperado.** La cola larga del eje Madryn–Valdés, que
+es la región de más volumen del catálogo en español, y la de la logística de
+nieve, que es estacional y muy concreta. Las 48 preguntas suman a 12 páginas
+de venta las palabras con las que se busca *antes* de reservar y que hoy el
+cuerpo contesta con otras palabras: "¿la entrada a la reserva está incluida?",
+"¿en qué meses se ven ballenas desde el barco?", "¿a qué hora sale el traslado
+a La Hoya?", "¿qué días abre El Viejo Molino?", "¿el té galés está incluido?".
+Son además el formato que citan las respuestas generadas por IA. **Lo que no
+hay que esperar** es movimiento en la consulta principal: el `h1`, el `<title>`
+y la description no se tocaron, y tampoco el acordeón de Google, que no existe
+para nadie desde el recorte anotado el 07/11.
+
+**Qué quedó pendiente.** Del 9 faltan **87 fichas**, y el orden sugerido pasa a
+ser: Trevelin con sus 24 (el bloque más grande, aunque buena parte cuelga de la
+decisión de catálogo), el Parque Nacional Los Alerces con sus 6, Esquel con las
+de montaña, las sueltas de Chubut (dique Ameghino, bird watching, turismo
+ancestral, astroturismo de Lago Rosario) y las dos de El Calafate; y al final,
+**sólo si el admin les carga datos duros**, los restaurantes y las
+habitaciones. IndexNow avisó por `experiencias`: **Yandex 200 OK, Bing 403 por
+vigésima séptima vez** (pendiente 11, esperando el token XML de Marcelo).
+Arriba de la cola siguen las decisiones que no son mías: **Caviahue–Copahue
+(3b)**, los tres solapamientos de All Patagonia del 28/11, las dos cosas chicas
+del 03/12, las dos erratas de la guía del dragón del 12/12 y el **Browser Cache
+TTL de Cloudflare**.

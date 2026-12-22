@@ -509,6 +509,25 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    contenido, no por la description. **Esto no se arregla desde el código:**
    la decisión de catálogo está en "Para Marcelo" con los slugs grupo por
    grupo. Mientras siga abierta, cada grupo le resta posiciones al otro.
+
+   **MEDIDO DE NUEVO EL 22/12/2026, y el problema es más grande de lo que dice
+   este pendiente: no son 7 grupos, son 18.** El barrido comparó el cuerpo de
+   las 132 fichas publicables entre sí, normalizado (sin HTML, sin acentos,
+   sin mayúsculas). Resultado: **7 parejas publican el texto EXACTO, palabra
+   por palabra** —`comarca-andina-full-day`/`comarca-andina`,
+   `trevelin-full-day-con-visita-al-campo-de-peonias-merakisur`/`…-peonias`,
+   `ruta-galesa-con-complejo-hidroelectrico-futaleufu-merakisur`/`…-futaleufu`,
+   `parque-nacional-los-alerces-portada-centro-…-merakisur`/`…-centro-…`,
+   `ruta-galesa-…-peonias-limits-adventure`/`ruta-galesa-…-peonias`,
+   `alquiler-de-bicicletas-merakisur`/`alquiler-de-bicicletas` y
+   `parque-nacional-los-alerces-half-day-limits-adventure`/`…-half-day`— y
+   **18 grupos arrancan con los mismos 200 caracteres, que entre todos son 43
+   fichas, o sea un tercio del catálogo**. Las 7 parejas exactas son todas
+   MerakiSur ↔ LIMITS ADVENTURE: el mismo paseo cargado por los dos
+   prestadores con el mismo texto. **Ojo que la lista de 7 grupos que está en
+   "Para Marcelo" no es ésta**: aquélla se armó a ojo en octubre y sólo dos de
+   sus grupos aparecen acá. La lista de arriba es la medida y es la que
+   conviene usar cuando se tome la decisión de catálogo.
 3. **19 fichas no tienen versión en portugués, y de las 19 ninguna es de
    impacto alto.** (Eran 28 al 06/11 y 20 al 14/11.) **Revisión del 16/11: las
    dos variantes que encabezaban este pendiente —`comarca-andina-full-day` y
@@ -1248,6 +1267,61 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    Chubut** (dique Ameghino, bird watching, turismo ancestral, astroturismo de
    Lago Rosario) y las dos de El Calafate. Al final, y sólo si el admin les
    carga datos duros, los restaurantes y las habitaciones.
+
+   **CUARTO LOTE, 22/12/2026: Parque Nacional Los Alerces, Esquel de montaña
+   y las sueltas de Chubut. Van 59 fichas de 132.** Se escribieron **14 fichas
+   y 48 preguntas**, siguiendo el orden que dejó sugerido el tercer lote y
+   salteando Trevelin, que es el bloque más grande pero también el que más
+   cuelga de la decisión de catálogo. Las 14 son: del **Parque Nacional Los
+   Alerces**, `trekking-glaciar-torrecillas-glaxiar`,
+   `expedicion-menendez-glaxiar` y
+   `parque-nacional-los-alerces-full-day-merakisur`; de **Esquel de montaña**,
+   `senderismo-con-raquetas-de-nieve-por-la-curva-de-los-guanacos`,
+   `cabalgatas-en-esquel`, `cabalgatas-familiares`, `panoramicas-de-esquel`,
+   `panoramicas-de-esquel-merakisur` y
+   `panoramicas-de-esquel-con-degustacion-de-yerba-mate`; y de las **sueltas de
+   Chubut**, `dique-florentino-ameghino-lugar-de-ensueno`,
+   `bird-watching-half-day`, `canopy-tour`, `paseos-aereos-y-de-bautismo` y
+   `astroturismo-en-lago-rosario-lodge`.
+
+   **Lo nuevo del método, y es lo que conviene llevarse de este lote: el
+   bloque de preguntas es la única herramienta que tiene el código para
+   diferenciar dos fichas que publican el mismo texto.** Tres de las 14 son la
+   hermana de una ficha que ya tenía FAQ —el full day del parque de MerakiSur
+   contra el de LIMITS, y las dos panorámicas de Esquel— y en las tres se
+   escribió el bloque **sólo desde lo que la hermana tiene de propio**: el
+   full day de MerakiSur trae un bloque entero que el de LIMITS no tiene
+   (modalidad terrestre sin navegación, entrada al parque no incluida, vianda,
+   picnic en la temporada de tulipanes y peonías), y la panorámica de MerakiSur
+   trae los dos turnos (9:30 y 15:00) y las recomendaciones de abrigo y
+   binoculares que la de LIMITS no trae. Resultado: ninguna de las tres parejas
+   comparte una sola pregunta, y cada página tiene hoy un párrafo que la otra
+   no tiene. **No arregla el duplicado de fondo —eso sigue siendo catálogo—
+   pero lo afloja sin tocar nada de venta.**
+
+   **Lo que quedó afuera a propósito.** *(a)* Las dos **safari lacustre**
+   (`safari-lacustre-al-alerce-milenario-cleona` y
+   `safari-lacustre-bosque-de-alerces-milenarios-glaxiar`): son el grupo 1 de
+   los repetidos y su texto es el mismo que el de
+   `bosque-de-alerces-milenarios-glaxiar`, que ya tiene FAQ del primer lote;
+   escribirles preguntas sería calcarlas. *(b)* Las dos **portada centro y
+   complejo hidroeléctrico** y las dos **Los Alerces half day**: texto
+   idéntico palabra por palabra entre MerakiSur y LIMITS, sin un solo dato
+   propio del que sacar preguntas distintas. *(c)* **`caminata-con-raquetas`**:
+   es del mismo prestador que el senderismo por La Curva de los Guanacos y
+   cuenta el mismo circuito más corto; se escribió el largo, que es el que
+   trae el equipo incluido y el refrigerio. *(d)* Las dos **turismo ancestral**
+   y las dos **astroturismo**: se escribió sólo la principal de cada par
+   (`astroturismo-en-lago-rosario-lodge`), el resto cuelga del catálogo.
+
+   **Quedan 73 fichas**, y el orden sugerido pasa a ser: **Trevelin con sus 24**
+   (que ahora es lo único grande que queda, y conviene agarrarlo con el método
+   de este lote: escribir cada hermana sólo desde lo que tiene de propio),
+   las **sueltas que quedaron de Chubut** (Piedra Parada de MerakiSur, rafting
+   en Corcovado, comarca andina y valle de Cholila, lago Bagillt, observación
+   de aves full day, mini ski week), y al final, **sólo si el admin les carga
+   datos duros**, los once restaurantes de Trelew y Comodoro y las seis
+   habitaciones del AGUADA.
 9b. **MANTENIMIENTO NUEVO — lo que Google ve de una página de `public/` es
    lo que queda DESPUÉS de que corre el JavaScript, y no siempre es lo que
    dice el HTML.** Encontrado el 17/11 en la home: el bloque de respaldo
@@ -7130,3 +7204,112 @@ Arriba de la cola siguen las decisiones que no son mías: **Caviahue–Copahue
 (3b)**, los tres solapamientos de All Patagonia del 28/11, las dos cosas chicas
 del 03/12, las dos erratas de la guía del dragón del 12/12 y el **Browser Cache
 TTL de Cloudflare**.
+
+### Corrida del 22/12/2026 — Los Alerces, Esquel de montaña y las sueltas de Chubut
+
+**Qué agarré y por qué.** Primero el mantenimiento de siempre (pendientes 13 y
+15), limpio: **132 fichas publicables y 132 metas en español**, **59 de 59
+guías con title y description a mano y dentro de rango**, cero fichas nuevas
+sin description, cero claves de sobra, cero `slugPt` duplicados o faltantes,
+cero URLs de ficha que desaparecerían en el próximo deploy y cero títulos a
+los que la tabla `ACENTOS` les cambiaría algo. Siguen los dos de siempre —el
+`slugPt` con `-2` de la ruta galesa con peonías y `cabalgatas-familiares-esquel`,
+que no es errata— y los tres nombres de prestador sucios en el admin. El hueco
+de portugués quedó igual que ayer: **37 fichas**. Después seguí con el **9**,
+que es lo de más arriba que está abierto y no depende de una decisión de
+Marcelo (lo de arriba —1, 2, 3, 3b, 7, 8, 11— sigue siendo decisión suya).
+
+**Qué hice.** El cuarto lote de FAQ en español: **14 fichas, 48 preguntas**, y
+con eso el catálogo va en **59 de 132**. Tres son del **Parque Nacional Los
+Alerces** (el trekking al glaciar Torrecillas, la Expedición Menéndez —que
+combina el alerzal y el glaciar en una salida— y el full day del parque de
+MerakiSur), seis son **Esquel de montaña** (el senderismo con raquetas por La
+Curva de los Guanacos, las dos cabalgatas y las tres panorámicas) y cinco son
+las **sueltas de Chubut** que el lote anterior había dejado anotadas: el dique
+Florentino Ameghino, el bird watching de la laguna La Zeta, el canopy de
+Pueblo Alto Lodge, los paseos aéreos de bautismo desde el aeródromo de
+Trevelin y el astroturismo en Lago Rosario Lodge.
+
+**Por qué salteé Trevelin, que era lo primero de la cola.** Porque de sus 24
+fichas la mayoría son las variantes de ruta galesa, tulipanes y peonías que
+cuelgan de la decisión de catálogo, y hoy medí que esa decisión es más grande
+de lo que decía la bitácora (ver abajo). Entre escribir 24 bloques sobre
+fichas que quizá se consoliden y cerrar dos destinos enteros que no dependen
+de nadie, elegí lo segundo.
+
+**El hallazgo del día, y es el que más conviene leer: el duplicado del
+catálogo no son 7 grupos, son 18.** Comparé el cuerpo de las 132 fichas entre
+sí, normalizado. **Siete parejas publican el texto exacto palabra por
+palabra**, y las siete son el mismo paseo cargado por MerakiSur y por LIMITS
+ADVENTURE: comarca andina, Trevelin full day con peonías, ruta galesa con
+Futaleufú (dos variantes), Los Alerces portada centro, alquiler de bicicletas
+y Los Alerces half day. Y **18 grupos arrancan con los mismos 200 caracteres,
+que entre todos suman 43 fichas: un tercio del catálogo.** La lista de 7
+grupos que está en "Para Marcelo" se armó a ojo en octubre y sólo dos de sus
+grupos aparecen en la medición; la lista nueva quedó escrita en el pendiente 2
+y es la que conviene usar cuando se tome la decisión. **No toqué nada de
+catálogo:** es decisión de Marcelo.
+
+**Lo que aprendí escribiendo y conviene que quede como método.** El bloque de
+preguntas es, hoy, **la única herramienta que tiene el código para diferenciar
+dos fichas que publican el mismo texto**. Tres de las 14 son la hermana de una
+ficha que ya tenía FAQ —el full day de Los Alerces de MerakiSur contra el de
+LIMITS y las dos panorámicas de Esquel— y en las tres escribí el bloque sólo
+desde lo que la hermana tiene de propio: el full day de MerakiSur trae un
+bloque entero que el otro no tiene (excursión enteramente terrestre sin
+navegación, entrada al parque no incluida, vianda, picnic en la temporada de
+tulipanes y peonías) y la panorámica de MerakiSur trae los dos turnos —9:30 y
+15:00— y las recomendaciones de abrigo y binoculares. Las tres parejas no
+comparten una sola pregunta, y cada página tiene ahora un párrafo que la otra
+no tiene. No arregla el duplicado de fondo, pero lo afloja sin tocar venta.
+
+**Lo que dejé afuera a propósito.** Las dos safari lacustre (mismo texto que
+`bosque-de-alerces-milenarios-glaxiar`, que ya tiene FAQ), las dos portada
+centro y las dos Los Alerces half day (texto idéntico entre sí, sin un dato
+propio del que sacar preguntas distintas), `caminata-con-raquetas` (el mismo
+circuito que el senderismo largo, del mismo prestador) y las hermanas de
+turismo ancestral y astroturismo. Y, como siempre, **ninguna de las 48
+respuestas lleva número de precio, de seña ni de porcentaje**: lo verifiqué
+con un chequeo automático antes de escribir el archivo, que me frenó una
+respuesta que decía "excursión 100% terrestre" —no era zona prohibida, pero la
+reescribí igual para que el chequeo quede limpio—. Tampoco copié la tabla de
+tarifas de ingreso al Parque Nacional que trae el cuerpo del full day de
+MerakiSur: la respuesta dice que la entrada no está incluida y se abona al
+ingresar, sin un solo número.
+
+**Cómo lo verifiqué.** Build con `DATOS_LOCALES=1` (22 páginas, compila) y
+después build con datos reales de Firestore: **305 páginas, 59 con bloque y 59
+con `FAQPage`**, y las 14 nuevas con 3 o 4 `<details>` según la ficha. JSON-LD
+parseado a mano en cuatro (`Organization, Product, BreadcrumbList, FAQPage`).
+Chequeo automático de que ninguna respuesta nueva se calca con otra ya escrita
+—encontró dos arranques repetidos entre fichas de Los Alerces y los reescribí—.
+Render con Chromium a 1280 y 390 px sobre cinco fichas: **un solo `h1`, los
+`<details>` cerrados, un único enlace a la app de reservas por ficha, cero
+desborde horizontal y cero errores de consola**, o sea que el camino a la
+venta no cambió. Después del deploy, las 14 verificadas una por una contra
+producción con `curl`: **14 de 14**, 200 OK y con la cantidad de preguntas
+esperada en cada una.
+
+**Qué mido como resultado esperado.** La cola larga de la cordillera de Chubut
+—Esquel, Trevelin y el Parque Nacional Los Alerces—, que es la región del
+catálogo con más fichas y la que peor cubierta estaba de preguntas. Las 48
+suman a 14 páginas de venta las palabras con las que se busca *antes* de
+reservar: "¿la entrada al Parque Los Alerces está incluida?", "¿hace falta
+llevar raquetas?", "¿a qué hora sale el city tour panorámico?", "¿cuánto dura
+un vuelo de bautismo en Trevelin?", "¿qué aves se ven en la laguna La Zeta?",
+"¿cuántos metros tiene el canopy?". Son además el formato que citan las
+respuestas generadas por IA. **Lo que no hay que esperar** es movimiento en la
+consulta principal: el `h1`, el `<title>` y la description no se tocaron, y
+tampoco el acordeón de Google, que no existe para nadie desde el recorte
+anotado el 07/11.
+
+**Qué quedó pendiente.** Del 9 faltan **73 fichas**, y la única grande que
+queda es Trevelin con sus 24, que conviene agarrar con el método de hoy
+(escribir cada hermana sólo desde lo que tiene de propio). IndexNow avisó por
+`experiencias`: **Yandex 202 Accepted, Bing 403 por vigésima octava vez**
+(pendiente 11, esperando el token XML de Marcelo). Arriba de la cola siguen
+las decisiones que no son mías, y una de ellas se agrandó hoy: **el duplicado
+del catálogo, que ahora está medido y son 18 grupos / 43 fichas**, más
+**Caviahue–Copahue (3b)**, los tres solapamientos de All Patagonia del 28/11,
+las dos cosas chicas del 03/12, las dos erratas de la guía del dragón del
+12/12 y el **Browser Cache TTL de Cloudflare**.

@@ -780,5 +780,225 @@
       "pregunta": "¿Qué no incluye?",
       "respuesta": "No incluye los pases de esquiador para los medios de elevación en La Hoya, ni las viandas o comidas. Los traslados a La Hoya de ida y vuelta desde el alojamiento sí están incluidos, los dos días."
     }
+  ],
+  "trekking-glaciar-torrecillas-glaxiar": [
+    {
+      "pregunta": "¿Cómo se llega al inicio del trekking al glaciar Torrecillas?",
+      "respuesta": "Se cruza la pasarela del río Arrayanes y se hace una caminata sencilla por la margen del río Menéndez hasta Puerto Chucao, sobre el brazo sureste del lago Menéndez. Desde allí se navega unos 40 minutos hasta Puerto Nuevo, donde empieza la senda de montaña."
+    },
+    {
+      "pregunta": "¿Qué dificultad tiene el ascenso y cuánto lleva?",
+      "respuesta": "El ascenso es de dificultad alta y se hace en unas dos horas. El primer tramo transcurre en bosque valdiviano y después se sigue un arroyo de montaña hasta su naciente, la Laguna del Antiguo, ubicada a los pies del glaciar Torrecillas."
+    },
+    {
+      "pregunta": "¿Qué calzado y qué equipo hay que llevar?",
+      "respuesta": "Calzado de trekking con suela de buen agarre —bota alta, de media caña o zapatilla de aproximación—, que es excluyente en invierno y con suelo mojado, hielo o nieve; ropa cómoda de primera capa sintética, mejor que algodón; botella de al menos un litro de agua; mochila de 15 a 30 litros; gorro, sombrero de sol, anteojos de sol, protector solar y repelente. En primavera, otoño, invierno o días fríos se suman guantes y campera impermeable."
+    },
+    {
+      "pregunta": "¿La salida puede suspenderse o cambiar?",
+      "respuesta": "Sí, puede hacerlo: la empresa que realiza la excursión se reserva el derecho de alterar, cambiar o eliminar partes del itinerario sin previo aviso por el bienestar y la seguridad de los pasajeros, y las salidas quedan supeditadas a los alertas por fuertes vientos del Servicio Meteorológico Nacional. Como la embarcación es semicubierta, conviene llevar campera de abrigo, cuellito y gorra."
+    }
+  ],
+  "expedicion-menendez-glaxiar": [
+    {
+      "pregunta": "¿Qué incluye la Expedición Menéndez?",
+      "respuesta": "Combina en una sola salida las dos excursiones del área norte del lago Menéndez: la caminata al bosque de alerces milenarios y el trekking al glaciar Torrecillas, recorridas con guía y en embarcación."
+    },
+    {
+      "pregunta": "¿Cómo es el recorrido paso a paso?",
+      "respuesta": "La expedición explora el área norte del lago Menéndez en embarcación. Después de la caminata inicial de unos 2.000 metros hasta Puerto Chucao se navega hasta Puerto Sagrario, donde se desembarca para conocer el alerzal milenario; de ahí se vuelve a embarcar hacia Puerto Nuevo, donde empieza la segunda parte, el ascenso al glaciar Torrecillas, y al terminar el trekking la embarcación traslada de regreso a Puerto Chucao."
+    },
+    {
+      "pregunta": "¿Qué dificultad tiene la parte del glaciar?",
+      "respuesta": "El ascenso al glaciar Torrecillas es de dificultad alta y lleva unas dos horas: arranca en bosque valdiviano y sigue un arroyo de montaña hasta su naciente, la Laguna del Antiguo, al pie del glaciar."
+    },
+    {
+      "pregunta": "¿Qué hay que llevar para la expedición?",
+      "respuesta": "Calzado de trekking con buena suela —excluyente en invierno o con suelo mojado, hielo o nieve—, ropa cómoda de primera capa sintética, botella de al menos un litro de agua, mochila de 15 a 30 litros, gorro, anteojos de sol, protector solar y repelente. La embarcación es semicubierta, así que conviene sumar campera de abrigo y cuellito, y en días fríos guantes y campera impermeable."
+    }
+  ],
+  "parque-nacional-los-alerces-full-day-merakisur": [
+    {
+      "pregunta": "¿La entrada al Parque Nacional Los Alerces está incluida?",
+      "respuesta": "No. El ticket de ingreso al parque no está incluido y se abona al ingresar al área. Conviene llevar el DNI y las credenciales o comprobantes que correspondan —residentes nacionales, provinciales o locales, estudiantes, jubilados, personas con discapacidad, veteranos de Malvinas— para presentarlos en la portada."
+    },
+    {
+      "pregunta": "¿Incluye almuerzo?",
+      "respuesta": "No incluye almuerzo ni refrigerios: se recomienda llevar vianda y bebida. En octubre, por los tulipanes, y en diciembre, por las peonías, la excursión suma un picnic de almuerzo con bebida y refrigerio para disfrutar en plena naturaleza."
+    },
+    {
+      "pregunta": "¿Tiene tramos de navegación?",
+      "respuesta": "No. Es una excursión enteramente terrestre, en vehículo habilitado, que recorre la Portada Centro y el acceso a la Portada Norte por ruta y caminos internos del parque, bajando en cada punto de interés para caminar los senderos. Los senderos son de dificultad baja —el más largo es el de 1,5 km en el río Arrayanes— y la salida es apta para todas las edades."
+    },
+    {
+      "pregunta": "¿Cómo conviene vestirse?",
+      "respuesta": "Se sugiere vestirse en capas para adaptarse a los cambios de temperatura durante el día, con abrigo liviano, gorro, guantes y protección solar —gorra y protector— en cualquier estación. Las salidas quedan supeditadas a los alertas meteorológicos por fuertes vientos del Servicio Meteorológico Nacional."
+    }
+  ],
+  "senderismo-con-raquetas-de-nieve-por-la-curva-de-los-guanacos": [
+    {
+      "pregunta": "¿Hace falta experiencia o equipo propio para las raquetas de nieve?",
+      "respuesta": "No. En el punto de partida el guía entrega todo el equipo necesario —raquetas de nieve, bastones y polainas— y da unas nociones breves para usarlo. Es sumamente fácil y apto para todos."
+    },
+    {
+      "pregunta": "¿Dónde empieza la excursión y cómo es el traslado?",
+      "respuesta": "Pasan a buscarte por tu hospedaje en Esquel a la hora acordada y se viaja en vehículos 4x4 unos 7 kilómetros rumbo al Centro de Actividades de Montaña La Hoya. A medio camino está La Curva de los Guanacos, el punto de partida de la travesía."
+    },
+    {
+      "pregunta": "¿Cómo es la caminata?",
+      "respuesta": "La travesía empieza bordeando un arroyo congelado y se adentra de a poco en un bosque nevado, mientras el guía cuenta sobre la flora y la fauna autóctonas de la Patagonia argentina. Al terminar el circuito hay un refrigerio para entrar en calor y después el regreso en 4x4 a los puntos de encuentro en Esquel."
+    }
+  ],
+  "cabalgatas-en-esquel": [
+    {
+      "pregunta": "¿Dónde se hacen las cabalgatas en Esquel?",
+      "respuesta": "En Chacra Los Álamos, ubicada a 7 kilómetros de Esquel sobre la ruta 259, a pocos metros del control policial en la entrada a la ciudad."
+    },
+    {
+      "pregunta": "¿Qué circuitos hay?",
+      "respuesta": "Chacra Los Álamos ofrece varios circuitos de cabalgatas, entre ellos los de medio día y los de día completo."
+    },
+    {
+      "pregunta": "¿Qué se ve durante el paseo?",
+      "respuesta": "Los senderos ascienden entre los cerros y regalan vistas magníficas de la cordillera y de los valles que rodean a Esquel. Además de la aventura y la naturaleza, la cabalgata acerca a la vida cotidiana de los pobladores de la zona."
+    }
+  ],
+  "cabalgatas-familiares": [
+    {
+      "pregunta": "¿Sirve para principiantes o para ir con chicos?",
+      "respuesta": "Sí. Es una cabalgata apta para principiantes y la puede realizar todo público, incluidos los menores."
+    },
+    {
+      "pregunta": "¿Cuánto dura y qué días sale?",
+      "respuesta": "El paseo dura de una a dos horas y hay salidas todos los días con reserva previa."
+    },
+    {
+      "pregunta": "¿Incluye el traslado hasta el punto de encuentro?",
+      "respuesta": "No. El punto de encuentro está a 7 kilómetros del centro de Esquel y el traslado no está incluido, aunque se puede cotizar aparte según la cantidad de personas."
+    },
+    {
+      "pregunta": "¿Qué paisaje se recorre?",
+      "respuesta": "Los senderos ascienden entre los cerros de los alrededores de Esquel y dejan vistas de la cordillera y de los valles que rodean la ciudad, con una parada en la vida cotidiana de los pobladores, como ocurre en Chacra Los Álamos."
+    }
+  ],
+  "panoramicas-de-esquel": [
+    {
+      "pregunta": "¿Qué se visita en el centro de Esquel?",
+      "respuesta": "El recorrido empieza en el centro con el Reloj de Sol de la plaza San Martín, la escuela N.º 76 —la más antigua de la ciudad— y el primer almacén de ramos generales."
+    },
+    {
+      "pregunta": "¿Hasta dónde llega el recorrido panorámico?",
+      "respuesta": "Sigue camino al Centro de Actividades de Montaña La Hoya, a 13 kilómetros de Esquel, con paradas en distintos puntos panorámicos para ver desde la altura los valles cordilleranos, las lagunas La Zeta y Caradog y los cordones montañosos de los Andes patagónicos. Una de las paradas es el mirador donde está el cartel de Esquel."
+    },
+    {
+      "pregunta": "¿Se pueden ver aves?",
+      "respuesta": "Sí. El recorrido termina en la Reserva Natural Urbana Laguna La Zeta, un lugar de gran biodiversidad con posibilidad de avistar especies de la avifauna de la región; el camino en ascenso hasta la reserva deja además excelentes vistas de la ciudad."
+    }
+  ],
+  "panoramicas-de-esquel-merakisur": [
+    {
+      "pregunta": "¿A qué hora sale el tour panorámico?",
+      "respuesta": "Hay dos turnos para elegir el que mejor se adapte al itinerario: por la mañana a las 9:30 o por la tarde a las 15:00."
+    },
+    {
+      "pregunta": "¿Qué conviene llevar?",
+      "respuesta": "Un abrigo liviano o rompevientos, porque al ascender hacia La Hoya y la Reserva La Zeta el viento suele ser más intenso y la temperatura baja respecto del centro; gorra y protector solar por el sol de montaña; la cámara o el celular para el cartel de Esquel y los miradores; y binoculares si tenés, para observar la biodiversidad de la Laguna La Zeta."
+    },
+    {
+      "pregunta": "¿Hay que caminar mucho?",
+      "respuesta": "No. Se camina muy poco y por terrenos sencillos, así que alcanza con calzado urbano cómodo o zapatillas deportivas. El recorrido se hace en vehículos habilitados con paradas estratégicas en los miradores y es de baja dificultad, apto para todas las edades y estados físicos."
+    }
+  ],
+  "panoramicas-de-esquel-con-degustacion-de-yerba-mate": [
+    {
+      "pregunta": "¿En qué consiste la degustación de yerba mate?",
+      "respuesta": "En la plaza de los mates, dentro de la Reserva Natural Urbana Laguna La Zeta, hay una cata y degustación de yerbas orgánicas con merienda a cargo de Gustavo Di Rosa, que cuenta los orígenes del mate, su proceso productivo, los distintos tipos de yerba y los secretos para ser un buen cebador."
+    },
+    {
+      "pregunta": "¿Qué se visita antes de la degustación?",
+      "respuesta": "El recorrido arranca en el centro de Esquel: el Reloj de Sol de la plaza San Martín, la escuela N.º 76 —la más antigua de la ciudad—, el primer almacén de ramos generales, la capilla Seion, galesa, y el Museo Municipal de Esquel."
+    },
+    {
+      "pregunta": "¿Hay que caminar?",
+      "respuesta": "Sí, una caminata dentro de la Reserva Natural Urbana Laguna La Zeta, desde el acceso hasta la plaza de los mates. El camino hasta la reserva es en ascenso y deja excelentes vistas de la ciudad, con posibilidad de avistar aves de la región."
+    }
+  ],
+  "dique-florentino-ameghino-lugar-de-ensueno": [
+    {
+      "pregunta": "¿Por dónde pasa el recorrido hasta el dique Florentino Ameghino?",
+      "respuesta": "Se sale hacia el sur por la ruta 3 y se atraviesa toda la ciudad de Trelew; después de varios kilómetros se llega al paraje Las Chapas y desde allí un desvío acerca hasta el dique."
+    },
+    {
+      "pregunta": "¿Qué se ve en el dique?",
+      "respuesta": "La quebrada rojiza con sus sauces verdes, el río de aguas claras y la villa que se levanta a su lado. Se atraviesan varios túneles y se sube hasta la cima de la pared de hormigón, el punto más alto, para ver el embalse y la villa desde arriba."
+    },
+    {
+      "pregunta": "¿Qué se hace al mediodía y a la tarde?",
+      "respuesta": "Al mediodía se almuerza el típico cordero patagónico y por la tarde la excursión visita la localidad de Dolavon."
+    }
+  ],
+  "bird-watching-half-day": [
+    {
+      "pregunta": "¿Dónde se hace el avistaje de aves?",
+      "respuesta": "En la Reserva Natural Urbana Laguna La Zeta, un espejo de agua de 60 hectáreas declarado reserva natural urbana por el municipio de Esquel, rodeado de forestaciones de pinos de distintas especies y con una superficie importante de flora nativa."
+    },
+    {
+      "pregunta": "¿Cuántas especies de aves hay en la laguna La Zeta?",
+      "respuesta": "Están registradas y censadas alrededor de 150 especies de aves, lo que convierte a la laguna en un humedal de suma importancia para la conservación."
+    },
+    {
+      "pregunta": "¿Qué aves se pueden ver?",
+      "respuesta": "Partiendo del mirador conocido como la glorieta se observan especies del juncal ribereño como el tachurí siete colores y el varillero ala amarilla, y entre las acuáticas el biguá, el macá grande o huala, el macá común, la gallareta chica, la gaviota capucho café y patos barcino, maicero y overo. También conviven allí los coipos, un roedor parecido a la nutria pero de dieta exclusivamente vegetariana."
+    }
+  ],
+  "canopy-tour": [
+    {
+      "pregunta": "¿Cómo es el circuito de canopy?",
+      "respuesta": "Son 8 estaciones, 5 cables y un recorrido total de 2.000 metros. Los cables son dobles, hilados especialmente para máxima seguridad, y se usan poleas dobles para cable de acero, arneses cómodos, guantes de protección y cascos con protecciones laterales, todo homologado para uso intensivo en la actividad."
+    },
+    {
+      "pregunta": "¿Dónde queda el canopy?",
+      "respuesta": "En Pueblo Alto Lodge, a 35 kilómetros de Esquel, a 11 de Trevelin y a 5 del Parque Nacional Los Alerces."
+    },
+    {
+      "pregunta": "¿Qué se ve desde los cables?",
+      "respuesta": "Ejemplares de vegetación nativa como ñires, coihues y maitenes, y vistas del Cordón Situación, el lago Futalaufquen, la cuenca y el cañadón del arroyo Fontana, el lejano macizo del cerro Tres Picos y la cordillera de los Andes."
+    },
+    {
+      "pregunta": "¿Se puede sumar algo al terminar?",
+      "respuesta": "Sí. Al finalizar, Pueblo Alto Lodge ofrece de manera opcional un té de campo completo en el mismo marco escénico; conviene consultarlo al reservar."
+    }
+  ],
+  "paseos-aereos-y-de-bautismo": [
+    {
+      "pregunta": "¿Cuánto dura un vuelo de bautismo y desde dónde sale?",
+      "respuesta": "El vuelo completo dura media hora, con el chequeo del avión, la puesta en marcha, el carreteo y poco más de un cuarto de hora en el aire. Los vuelos parten del aeródromo de Trevelin, a unos 27 kilómetros de Esquel. La duración de los paseos depende del destino y del recorrido elegido."
+    },
+    {
+      "pregunta": "¿Qué se ve desde el aire?",
+      "respuesta": "Hacia el sur, el valle con sus campos de tulipanes y viñedos, el río Grande y la represa de la hidroeléctrica Futaleufú. Virando al este, los campos de peonías, las cascadas Nant y Fall y el campo de tulipanes junto al viñedo Nant y Fall. Al frente, el pueblo de Trevelin con la costanera del río Percy, el edificio municipal, el molino harinero y la plaza central, con el cerro Nahuel Pan, el cerro 21 y el centro de ski La Hoya de fondo. Hacia el oeste, la laguna Brychan y el viñedo de Patagonia River Guides."
+    },
+    {
+      "pregunta": "¿En qué meses se ven los campos de flores desde el avión?",
+      "respuesta": "Los campos de tulipanes se ven en octubre y los campos de peonías, en diciembre."
+    }
+  ],
+  "astroturismo-en-lago-rosario-lodge": [
+    {
+      "pregunta": "¿Qué actividad de aventura se hace durante el día?",
+      "respuesta": "Se elige una de tres, seleccionada según las condiciones de la temporada: paseo con raquetas de nieve —con raquetas, polainas y bastones incluidos—, senderismo por senderos boscosos o cabalgata con caballos mansos y baqueanos expertos."
+    },
+    {
+      "pregunta": "¿Dónde se observa el cielo y cómo es el lugar?",
+      "respuesta": "En Lago Rosario Lodge, a 48 kilómetros de Esquel. Al caer el sol se llega al lodge, donde la bienvenida es en un espacio cerrado, confortable y calefaccionado, con una infusión caliente y una introducción de los guías; después se sale al aire libre, lejos de toda contaminación lumínica, para la observación."
+    },
+    {
+      "pregunta": "¿Qué se ve en el cielo de Lago Rosario?",
+      "respuesta": "Constelaciones australes, planetas y la Vía Láctea en su máximo brillo, junto con los mitos ancestrales que esconden los cielos del hemisferio sur, explicados por los guías."
+    },
+    {
+      "pregunta": "¿Incluye cena y traslado?",
+      "respuesta": "Sí. Pasan a buscarte por tu hotel en Esquel o Trevelin por la tarde y, para cerrar la noche, hay una cena gourmet de tres pasos elaborada con ingredientes regionales y con bebidas incluidas en el lodge, antes del regreso al hospedaje."
+    }
   ]
 }

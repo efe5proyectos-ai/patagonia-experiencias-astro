@@ -88,6 +88,24 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
   ella. **No necesitás decidir nada**; lo dejo anotado para que no quede la
   pregunta de ayer dando vueltas.
 
+- **Dos fichas de MerakiSur traen HTML de Word pegado en el campo de términos,
+  y una de las dos muestra texto basura en la app de reservas (23/12).** Son
+  *Lago Bagillt* (**35,8 KB** de XML de Word dentro del campo
+  `terminosExcursion`, contra los 450 bytes que trae una ficha normal) y
+  *Ruta Galesa con Complejo Hidroeléctrico Futaleufú* (1,4 KB con la hoja de
+  estilos de Word adentro). En el caso del Lago Bagillt, parte de esa basura
+  **se lee en pantalla**: el bloque de términos de la app muestra "Normal 0 21
+  false false false ES-AR X-NONE X-NONE" en el medio de la frase que explica
+  qué cubre la tarifa. **No lo toqué porque el campo se renderiza dentro de
+  `public/patagonia-experiencias.html`, que es zona prohibida**, y porque el
+  texto bueno está ahí mismo mezclado y borrar a ciegas podría llevarse una
+  condición de venta. **No afecta al SEO**: ese campo no sale en las páginas
+  de `/experiencias/`, sólo en la app. **El arreglo es de admin y lleva dos
+  minutos:** copiar el texto de términos de esas dos fichas, pegarlo como
+  texto plano (Ctrl+Shift+V) y volver a guardarlo. Si preferís que lo haga yo
+  desde el código, decímelo y armo una limpieza que saque sólo los comentarios
+  condicionales de Word sin tocar una palabra del texto.
+
 - **Dos textos de guías de la revista tienen erratas que se ven en el sitio, y
   se arreglan desde el admin en dos minutos (12/12).** Las dos están en la
   guía *"Escultura del Dragón"* de Esquel: *(a)* una oración queda cortada en
@@ -1322,6 +1340,62 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    de aves full day, mini ski week), y al final, **sólo si el admin les carga
    datos duros**, los once restaurantes de Trelew y Comodoro y las seis
    habitaciones del AGUADA.
+   **QUINTO LOTE, 23/12/2026: Trevelin y la Ruta Galesa, el bloque grande que
+   faltaba. Van 72 fichas de 132.** Se escribieron **13 fichas y 45
+   preguntas**, agarrando lo que el lote anterior dejó sugerido y con el
+   método que dejó escrito: cada hermana sólo desde lo que tiene de propio.
+   Las 13 son los **dos Trevelin Full Day** (`trevelin-full-day-limits-adventure`
+   y `trevelin-full-day`), la **Ruta Galesa** de MerakiSur (`ruta-galesa-trevelin`)
+   y la **half day** de LIMITS (`ruta-galesa-half-day`), el **Lago Baggilt** de
+   LIMITS (`lago-bagillt`), el **turismo ancestral de Sierra Colorada**
+   (`turismo-ancestral-sierra-colorada-lago-rosario`), la **observación de aves
+   full day** (`observacion-de-aves-full-day`), el **paquete de peonías de 3
+   noches** (`peonias-3-noches-de-alojamiento`) y las **cinco variantes de
+   tulipanes y peonías con texto propio**:
+   `ruta-galesa-con-complejo-hidroelectrico-futaleufu-con-visita-al-campo-de-tulipanes`,
+   `trevelin-full-day-con-campo-de-tulipanes`,
+   `trevelin-full-day-con-visita-al-campo-de-tulipanes`,
+   `ruta-galesa-medio-dia-con-visita-al-campo-de-peonias` y
+   `ruta-galesa-medio-dia-con-visita-al-campo-de-tulipanes`.
+
+   **Lo que quedó afuera a propósito, y conviene leerlo antes de volver a
+   Trevelin: de las 25 fichas del destino sin FAQ, 12 no se pueden escribir
+   sin duplicar.** Son **cuatro parejas de texto exacto** entre MerakiSur y
+   LIMITS —Trevelin full day con peonías, ruta galesa con complejo
+   hidroeléctrico, la misma con peonías, y Los Alerces half day (ésta ya
+   estaba anotada el 22/12)—, más **dos calcos con una línea de diferencia**:
+   `lago-bagillt-merakisur`, que sólo agrega la caminata al "Falso Baggilt",
+   y `turismo-ancestral-sierra-colorada-y-lago-rosario` de LIMITS, que sólo
+   agrega la aclaración de que la visita depende de la disponibilidad de los
+   pobladores de la comunidad. Las 12 **cuelgan de la decisión de catálogo**
+   del pendiente 2 y no de falta de tiempo: con una sola línea propia no hay
+   de dónde sacar tres preguntas que no sean las de la otra.
+
+   **Dos cosas del método que vale la pena guardar.** *(a)* **Cuatro fichas
+   del mismo destino se pelean los mismos cuatro atractivos** (Cascadas Nant
+   y Fall, Molino Nant Fach, Viñas Nant y Fall y el Museo del Molino Andes),
+   así que cada atractivo se explicó en UNA sola ficha y las demás lo nombran
+   de pasada: el Museo Histórico quedó en el full day de LIMITS, el Molino
+   Nant Fach también, las tres cascadas por su nombre en el full day con
+   tulipanes de MerakiSur y la Capilla Bethel en la half day. Sin ese reparto,
+   trece bloques nuevos habrían sido trece veces el mismo párrafo. *(b)* El
+   chequeo de calcos **encontró un duplicado viejo, del segundo lote**: la
+   respuesta de ropa de `lagos-4x4-off-road` era casi palabra por palabra la
+   de `trekking-laguna-esmeralda-all-patagonia`, las dos de All Patagonia en
+   Ushuaia. Se reescribió la del 4x4 con los mismos datos y otra redacción.
+   Conviene correr ese chequeo contra TODO el archivo, no sólo contra el lote
+   nuevo.
+
+   **Quedan 60 fichas**, y ya no queda ningún bloque grande: el orden sugerido
+   pasa a ser **las sueltas de Chubut que siguen abiertas** (Piedra Parada de
+   MerakiSur, rafting en Corcovado, comarca andina y valle de Cholila, mini ski
+   week), **las dos de El Calafate**, **las tres de Caviahue–Copahue** (que
+   esperan la decisión del pendiente 3b) y, al final, **sólo si el admin les
+   carga datos duros**, los once restaurantes de Trelew y Comodoro, las seis
+   habitaciones del AGUADA y los cuatro alquileres de equipo de La Hoya. El
+   resto de las 60 son las parejas de texto exacto del pendiente 2: ésas no se
+   escriben hasta que haya decisión de catálogo.
+
 9b. **MANTENIMIENTO NUEVO — lo que Google ve de una página de `public/` es
    lo que queda DESPUÉS de que corre el JavaScript, y no siempre es lo que
    dice el HTML.** Encontrado el 17/11 en la home: el bloque de respaldo
@@ -7313,3 +7387,105 @@ del catálogo, que ahora está medido y son 18 grupos / 43 fichas**, más
 **Caviahue–Copahue (3b)**, los tres solapamientos de All Patagonia del 28/11,
 las dos cosas chicas del 03/12, las dos erratas de la guía del dragón del
 12/12 y el **Browser Cache TTL de Cloudflare**.
+
+### Corrida del 23/12/2026 — Trevelin entero, y los calcos que no se pueden escribir
+
+**Qué agarré y por qué.** El mantenimiento de siempre (pendientes 13 y 15),
+limpio: **132 fichas publicables y 132 metas en español**, **59 de 59 guías con
+title y description a mano y en rango**, cero fichas nuevas sin description,
+cero claves de sobra, cero `slugPt` duplicados o faltantes, cero URLs que
+desaparecerían en el próximo deploy y cero títulos que la tabla `ACENTOS`
+cambiaría. Siguen los dos de siempre —el `slugPt` con `-2` de la ruta galesa
+con peonías y `cabalgatas-familiares-esquel`— y los tres nombres de prestador
+sucios en el admin. El hueco de portugués quedó en **37 fichas**, igual que
+ayer. Después seguí con el **9**, que es lo de más arriba que está abierto y
+no depende de una decisión de Marcelo.
+
+**Qué hice.** El quinto lote de FAQ en español: **13 fichas, 45 preguntas**, y
+con eso el catálogo va en **72 de 132**. Las 13 son **Trevelin**, que era el
+bloque grande que quedaba: los dos Trevelin Full Day, la Ruta Galesa de
+MerakiSur y la half day de LIMITS, el Lago Baggilt, el turismo ancestral de
+Sierra Colorada, la observación de aves full day, el paquete de peonías de
+3 noches y las cinco variantes de tulipanes y peonías que tienen texto propio.
+
+**El hallazgo del día: de las 25 fichas de Trevelin sin FAQ, 12 no se pueden
+escribir sin duplicar.** Son cuatro parejas que publican el texto exacto entre
+MerakiSur y LIMITS, más dos calcos que se diferencian en una sola línea
+—`lago-bagillt-merakisur` agrega la caminata al "Falso Baggilt" y el turismo
+ancestral de LIMITS agrega que la visita depende de la disponibilidad de los
+pobladores de la comunidad—. Con una línea propia no hay de dónde sacar tres
+preguntas que no sean las de la otra. Las 12 quedan colgadas de la decisión de
+catálogo del pendiente 2, que hoy suma argumentos: **Trevelin es el destino
+donde más se nota el duplicado de todo el sitio.**
+
+**Lo que aprendí escribiendo y conviene que quede como método.** Cuatro fichas
+del mismo destino se pelean los mismos cuatro atractivos —Cascadas Nant y
+Fall, Molino Nant Fach, Viñas Nant y Fall y el Museo del Molino Andes—, así
+que **cada atractivo se explicó en una sola ficha** y las demás lo nombran de
+pasada: el Museo Histórico y el Molino Nant Fach quedaron en el full day de
+LIMITS, las tres cascadas por su nombre en el full day con tulipanes de
+MerakiSur y la Capilla Bethel en la half day. Sin ese reparto, trece bloques
+nuevos habrían sido trece veces el mismo párrafo. Y el chequeo de calcos
+**conviene correrlo contra todo el archivo, no sólo contra el lote nuevo**:
+así apareció un duplicado viejo del segundo lote —la respuesta de ropa de
+`lagos-4x4-off-road` era casi palabra por palabra la de
+`trekking-laguna-esmeralda-all-patagonia`, las dos de All Patagonia en
+Ushuaia—, que se reescribió con los mismos datos y otra redacción.
+
+**Lo que encontré de paso, y es para Marcelo.** Dos fichas de MerakiSur traen
+HTML de Word pegado en el campo de términos: *Lago Bagillt* con **35,8 KB** de
+XML de Word (contra los 450 bytes de una ficha normal) y la *Ruta Galesa con
+Complejo Hidroeléctrico* con la hoja de estilos de Word adentro. En el Lago
+Bagillt parte de esa basura **se lee en pantalla** en la app de reservas:
+"Normal 0 21 false false false ES-AR X-NONE X-NONE" en el medio de la frase
+que explica qué cubre la tarifa. **No lo toqué:** ese campo se renderiza dentro
+de `public/patagonia-experiencias.html`, que es zona prohibida. No afecta al
+SEO —no sale en las páginas de `/experiencias/`— y se arregla desde el admin
+pegando el texto como texto plano. Quedó anotado en "Para Marcelo".
+
+**Lo que dejé afuera a propósito.** Además de los 12 calcos, las dos Ruta
+Galesa de medio día de MerakiSur con flores (`ruta-galesa-con-peonias` y
+`ruta-galesa-con-visita-al-campo-de-tulipanes`): lo único propio que traen es
+la aclaración del té galés, que ya quedó escrita en `ruta-galesa-trevelin`, y
+repetirla en tres fichas del mismo destino es justo lo que este trabajo
+intenta evitar. Y, como siempre, **ninguna de las 45 respuestas lleva número
+de precio, seña ni porcentaje**: lo verifiqué con un chequeo automático antes
+de escribir el archivo. Ojo que la ficha de observación de aves trae dos
+precios escritos a mano en el cuerpo —no los copié ni los toqué, pero es otra
+muestra del pendiente 13b.
+
+**Cómo lo verifiqué.** Build con `DATOS_LOCALES=1` (22 páginas, compila) y
+después build con datos reales de Firestore: **305 páginas, 72 con bloque y 72
+con `FAQPage`**. JSON-LD parseado a mano en cuatro fichas
+(`Organization, Product, BreadcrumbList, FAQPage`, con 4 preguntas cada una).
+Chequeo automático de zona prohibida (limpio) y de respuestas calcadas contra
+todo el archivo (limpio después de las cuatro reescrituras). Render con
+Chromium a 1280 y 390 px sobre cinco fichas: **un solo `h1`, los `<details>`
+cerrados, un único enlace a la app de reservas por ficha, cero desborde
+horizontal y cero errores de consola**, o sea que el camino a la venta no
+cambió. Después del deploy, las 13 verificadas una por una contra producción
+con `curl`: **13 de 13**, 200 OK y con la cantidad de preguntas esperada.
+
+**Qué mido como resultado esperado.** Trevelin y el valle 16 de Octubre, que
+es la segunda región del catálogo por cantidad de fichas y la que peor cubierta
+estaba. Las 45 preguntas suman a 13 páginas de venta las palabras con las que
+se busca *antes* de reservar: "¿la excursión incluye el té galés?", "¿qué ropa
+llevar a la Ruta Galesa?", "¿en qué mes florecen los tulipanes en Trevelin?",
+"¿cuántas variedades de peonías tiene Taiyō?", "¿cómo se llega al Lago
+Baggilt?", "¿qué aves se ven en el Parque Nacional Los Alerces?". **Lo que no
+hay que esperar** es movimiento en la consulta principal: el `h1`, el `<title>`
+y la description no se tocaron.
+
+**Qué quedó pendiente.** Del 9 faltan **60 fichas**, y ya no hay ningún bloque
+grande: quedan las sueltas de Chubut (Piedra Parada de MerakiSur, rafting en
+Corcovado, comarca andina y valle de Cholila, mini ski week), las dos de El
+Calafate, las tres de Caviahue–Copahue y, al final y sólo si el admin les carga
+datos duros, los restaurantes, las habitaciones y los alquileres de equipo. El
+resto de las 60 son las parejas de texto exacto del pendiente 2. IndexNow avisó
+por `experiencias`: **Yandex 200 OK, Bing 403 por vigésima novena vez**
+(pendiente 11, esperando el token XML de Marcelo). Arriba de la cola siguen las
+decisiones que no son mías: el duplicado del catálogo —**18 grupos / 43 fichas**,
+y Trevelin es su epicentro—, **Caviahue–Copahue (3b)**, los tres solapamientos
+de All Patagonia del 28/11, las dos cosas chicas del 03/12, las dos erratas de
+la guía del dragón del 12/12, el HTML de Word de hoy y el **Browser Cache TTL
+de Cloudflare**.

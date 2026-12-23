@@ -525,8 +525,8 @@
       "respuesta": "Dura entre 7 y 8 horas aproximadamente, de 09:00 a 16:00, con salida desde el hotel y dificultad baja. Incluye guía-chofer, snack y almuerzo con bebidas en el refugio. Opera todo el año."
     },
     {
-      "pregunta": "¿Qué ropa se recomienda?",
-      "respuesta": "Ropa cómoda, de abrigo e impermeable, calzado cómodo de trekking o con suela de goma antideslizante —no botas de goma, calzado con taco ni de tela—, gorro de lana, guantes, anteojos y protector solar."
+      "pregunta": "¿Qué hay que llevar para la travesía?",
+      "respuesta": "Conviene ir con calzado de trekking o con suela de goma antideslizante —evitando las botas de goma, el calzado con taco y el de tela—, sumar abrigo e impermeable, y llevar gorro de lana, guantes, anteojos y protector solar."
     }
   ],
   "cabalgata-en-lago-escondido-1-hora": [
@@ -999,6 +999,212 @@
     {
       "pregunta": "¿Incluye cena y traslado?",
       "respuesta": "Sí. Pasan a buscarte por tu hotel en Esquel o Trevelin por la tarde y, para cerrar la noche, hay una cena gourmet de tres pasos elaborada con ingredientes regionales y con bebidas incluidas en el lodge, antes del regreso al hospedaje."
+    }
+  ],
+  "trevelin-full-day-limits-adventure": [
+    {
+      "pregunta": "¿Qué se ve en el Museo Histórico Regional de Trevelin?",
+      "respuesta": "El museo funciona en el edificio del Molino Harinero Andes, fundado por John Daniel Evans y con más de un siglo de vida, que dejó de moler en la década de 1950. Lo crearon en 1971 colonos galeses y vecinos del pueblo que fueron juntando artículos y documentos del pasado del valle 16 de Octubre, y se inauguró en su sede actual en 1985."
+    },
+    {
+      "pregunta": "¿Qué es el Molino Nant Fach?",
+      "respuesta": "Es una réplica de los antiguos molinos harineros de principios del siglo XX, de cuando este valle producía trigo de gran calidad. En su museo se ven artefactos que formaban parte de la vida cotidiana de los primeros galeses."
+    },
+    {
+      "pregunta": "¿Qué son las Viñas Nant y Fall?",
+      "respuesta": "Es un emprendimiento familiar pionero en el valle de Trevelin, que logró elaborar vinos de altísima calidad. La visita a las viñas cierra el recorrido de la excursión."
+    }
+  ],
+  "trevelin-full-day": [
+    {
+      "pregunta": "¿Qué es la Ruta 259?",
+      "respuesta": "Es el camino que une Esquel con Trevelin y sigue hasta el límite con Chile. La excursión lo recorre y reúne en un mismo día la historia, la producción, los sabores y los paisajes del valle."
+    },
+    {
+      "pregunta": "¿Qué lugares se recorren en el Trevelin Full Day?",
+      "respuesta": "El recorrido visita las Cascadas Nant y Fall, las Viñas Nant y Fall, el Molino Harinero y el Museo Andes."
+    },
+    {
+      "pregunta": "¿Hay que pagar las entradas aparte?",
+      "respuesta": "No. La tarifa ya cubre los ingresos a las Cascadas Nant y Fall, a las Viñas Nant y Fall, al Museo Andes y al Molino Harinero."
+    },
+    {
+      "pregunta": "¿Cuánto dura la salida?",
+      "respuesta": "Unas 8 horas aproximadamente."
+    }
+  ],
+  "ruta-galesa-trevelin": [
+    {
+      "pregunta": "¿La excursión incluye la merienda en una casa de té galesa?",
+      "respuesta": "No. Por las demoras y los tiempos de espera, que pueden ser prolongados en temporada alta, el recorrido no incluye la merienda en las casas de té. Si querés vivir esa experiencia, al terminar la excursión te pueden dejar en una casa de té de Trevelin, pero el regreso al alojamiento corre por tu cuenta."
+    },
+    {
+      "pregunta": "¿Qué ropa y qué calzado conviene llevar?",
+      "respuesta": "Las caminatas son cortas y de dificultad baja —Cascadas Nant y Fall y Cauce Viejo—, así que alcanza con unas zapatillas cómodas. Conviene sumar un abrigo liviano o un rompevientos para adaptarse a los cambios de temperatura."
+    },
+    {
+      "pregunta": "¿Cambia el recorrido en octubre y en diciembre?",
+      "respuesta": "Sí. En las salidas de octubre, el mes de los tulipanes, se suma la visita al Campo de Tulipanes; en diciembre, el mes de las peonías, el recorrido incluye Taiyō Jardín Cordillerano. Son fechas que suelen completarse con mucha antelación."
+    },
+    {
+      "pregunta": "¿Todos los puntos del recorrido abren en temporada baja?",
+      "respuesta": "No siempre. En los meses de temporada baja algunos puntos, como el Museo Molino Nant Fach y los museos locales, pueden reducir sus días de visita o cerrar durante la semana, así que conviene consultar los días de salida confirmados."
+    }
+  ],
+  "ruta-galesa-half-day": [
+    {
+      "pregunta": "¿Qué se conoce en la Ruta Galesa de medio día?",
+      "respuesta": "El recorrido arranca en Trevelin, el pueblo del Molino, donde se aprecia la centenaria Capilla Bethel y la plaza principal; sigue por las Cascadas Nant y Fall, continúa hacia el Molino Nant Fach con su museo y termina en las Viñas Nant y Fall."
+    },
+    {
+      "pregunta": "¿Qué entradas están incluidas en la tarifa?",
+      "respuesta": "Los ingresos a las Cascadas Nant y Fall, a las Viñas Nant y Fall y al Molino Harinero, además del traslado desde Esquel y Trevelin, los seguros y el guía profesional en español."
+    },
+    {
+      "pregunta": "¿Cuánto dura y desde dónde sale el traslado?",
+      "respuesta": "Son unas 5 horas y el traslado sale de Esquel y de Trevelin."
+    }
+  ],
+  "lago-bagillt": [
+    {
+      "pregunta": "¿Cómo se llega al Lago Baggilt?",
+      "respuesta": "Se sale de Esquel, se pasa por Trevelin y se sigue por la ruta 259 hasta tomar el camino que lleva al Área Natural Protegida. El ascenso se hace en vehículo 4x4 y, al llegar al área, hay que dejar el vehículo y caminar unos 2 km por una senda bien consolidada hasta el lago."
+    },
+    {
+      "pregunta": "¿A qué altura está el lago y qué se ve desde sus orillas?",
+      "respuesta": "El Lago Baggilt está a 1100 metros sobre el nivel del mar. Es un lugar prístino, de aguas verdes y cristalinas, y desde sus orillas se ven las montañas con sus picos nevados y el Cerro Cónico, hito natural con Chile."
+    },
+    {
+      "pregunta": "¿Qué vegetación se reconoce durante el ascenso?",
+      "respuesta": "El camino se interna en el bosque andino patagónico, donde se reconoce vegetación nativa como ñires, lengas y coihues. Según la época en que se suba, el bosque se ve como un tapiz de colores."
+    },
+    {
+      "pregunta": "¿El almuerzo está incluido?",
+      "respuesta": "Sí. La salida incluye un picnic de almuerzo en el lago y un refrigerio al regreso, además del traslado desde Esquel y Trevelin en vehículo 4x4, los seguros y el guía profesional en español."
+    }
+  ],
+  "turismo-ancestral-sierra-colorada-lago-rosario": [
+    {
+      "pregunta": "¿Quiénes guían la experiencia?",
+      "respuesta": "El recorrido por los campos ancestrales se hace acompañado por los descendientes mapuches-tehuelches que habitan el paraje de Sierra Colorada y Lago Rosario y mantienen viva su tradición, junto con los guías de sitio de la propia comunidad. Durante toda la experiencia hay oportunidad de intercambiar palabras en lengua mapuzungun."
+    },
+    {
+      "pregunta": "¿Qué se come durante el día?",
+      "respuesta": "El almuerzo es en Ruka Küwu, la Casa de las manos, donde Daniela recibe al grupo —según la temporada— con un típico guiso de maíz acompañado de pan casero, agua, vino y postre. Más tarde llega la merienda: Doña Nancy espera con algún panificado tradicional, mermelada casera y un té de hierbas autóctonas."
+    },
+    {
+      "pregunta": "¿Cuánto se camina y qué senderos hay?",
+      "respuesta": "Los senderos son de dificultad media. Uno recorre 4 kilómetros hasta la Laguna Canoa, con distintos puntos panorámicos; el otro es un circuito más largo, de 5 kilómetros, hasta la Piedra del Ñanco, desde donde se ven una vivienda antigua construida enteramente de adobe y miradores al Arroyo Grande."
+    },
+    {
+      "pregunta": "¿Qué se visita además de los senderos?",
+      "respuesta": "La casa de las artesanas, Amuan Ñi Rukamó, donde se puede experimentar la práctica del tejido en telar y adquirir chalecos, bufandas, medias y mantas tejidos por ellas. También abre sus puertas Albarino Chequehuala, el único luthier de la zona, que presenta los instrumentos típicos de la cultura mapuche hechos con sus propias manos."
+    }
+  ],
+  "observacion-de-aves-full-day": [
+    {
+      "pregunta": "¿Qué aves se pueden ver en el Parque Nacional Los Alerces?",
+      "respuesta": "En la pasarela y la primera parte del recorrido aparecen el martín pescador grande, biguáes y macáes. Ya dentro del bosque se escuchan picoleznas, rayaditos, comesebos, carpinteros, peutrenes, picaflor rubí, huet huet y chucaos. Sobre los rápidos del río Menéndez fue avistado el pato de torrente, en el lago Menéndez suele acompañar el quetro volador y el carpintero gigante es otra de las especies emblemáticas del ambiente."
+    },
+    {
+      "pregunta": "¿Qué recorrido se hace dentro del parque?",
+      "respuesta": "El circuito cruza la pasarela sobre el río Arrayanes, bordea el río Menéndez por un sendero entre gigantescos coihues, cipreses y radales, con paradas en los miradores sobre los rápidos, y llega a Puerto Chucao, sobre el lago Menéndez, con el glaciar Torrecillas de fondo. Después continúa hasta Puerto Mermoud, a orillas del Lago Verde, y vuelve a la pasarela."
+    },
+    {
+      "pregunta": "¿Hay una salida alternativa a Piedra Parada?",
+      "respuesta": "Sí. Parte de Esquel y recorre unos 90 kilómetros de ambiente de estepa por las rutas nacionales 259 y 40 y la provincial 12 hasta el pueblo de Gualjaina, donde es común observar rapaces; después sigue otros 40 km bordeando los ríos Gualjaina y Chubut, entre formaciones rocosas ocres, rojizas y verdosas, hasta la imponente Piedra Parada. Allí se camina unas dos horas por el Cañadón de la Buitrera, donde se ven la bandurrita pico recto, el comesebo patagónico, el comesebo andino, el tucúquere —uno de los búhos de mayor tamaño— y la bandurria austral."
+    },
+    {
+      "pregunta": "¿Hace falta llevar binoculares?",
+      "respuesta": "No. La excursión incluye binoculares y telescopio, además del traslado, los seguros, el guía profesional y el almuerzo en Piedra Parada."
+    }
+  ],
+  "peonias-3-noches-de-alojamiento": [
+    {
+      "pregunta": "¿Qué incluye el paquete de tres noches?",
+      "respuesta": "El transfer de entrada y salida desde el aeropuerto de Esquel o la terminal de ómnibus, la excursión al Parque Nacional Los Alerces full day con picnic de almuerzo —el ingreso al parque no está incluido—, el Trevelin full day con visita al campo de peonías e ingresos a Cascadas Nant y Fall, Molino Harinero, Viñas Nant y Fall y Taiyō Jardín Cordillerano, y tres noches de alojamiento en Alvear Suites sin desayuno."
+    },
+    {
+      "pregunta": "¿Cómo es el alojamiento?",
+      "respuesta": "Alvear Suites está en plena Avenida Alvear, a media cuadra de la calle principal del centro de Esquel. Es un edificio moderno con seis departamentos independientes, amplios y luminosos, equipados con cocina completa, vajilla moderna y lavadero, y con ascensor y escaleras en todas sus plantas."
+    },
+    {
+      "pregunta": "¿A qué hora son el check-in y el check-out?",
+      "respuesta": "El check-in es de 16:00 a 22:00 y el check-out hasta las 10:00. El ingreso anticipado y el late check out son sin cargo, según disponibilidad."
+    },
+    {
+      "pregunta": "¿Incluye desayuno y estacionamiento?",
+      "respuesta": "El desayuno no está incluido: los departamentos están equipados para prepararlo, con horno, microondas, cafetera, tostadora y un kit de bienvenida con café, té, yerba, azúcar, aceite, sal, edulcorante y leche en polvo. El edificio no cuenta con estacionamiento propio."
+    }
+  ],
+  "ruta-galesa-con-complejo-hidroelectrico-futaleufu-con-visita-al-campo-de-tulipanes": [
+    {
+      "pregunta": "¿Qué se conoce en el Complejo Hidroeléctrico Futaleufú?",
+      "respuesta": "La visita recorre el embalse Amutui Quimey, la presa General San Martín, la chimenea de equilibrio, el sector de máquinas y el puente de tuberías. El complejo está en la Portada Sur del Parque Nacional Los Alerces y el recorrido es circular: se vuelve al punto de partida."
+    },
+    {
+      "pregunta": "¿Cómo son las caminatas de esta excursión?",
+      "respuesta": "Todas son de baja dificultad. Una parte desde las cascadas de los tambores y tiene unos 100 metros de longitud; la otra es el sendero del Cauce Viejo, que se ingresa desde el mirador de los pozones y, bordeando un arroyito en medio del bosque, llega hasta donde estaba el cauce del río Futaleufú."
+    },
+    {
+      "pregunta": "¿Qué incluye la excursión?",
+      "respuesta": "Incluye el traslado desde Esquel y Trevelin con guía profesional en español, los seguros y las entradas a las Cascadas Nant y Fall, las Viñas Nant y Fall, el Molino Harinero y el Campo de Tulipanes."
+    },
+    {
+      "pregunta": "¿En qué mes se puede ver el campo de tulipanes?",
+      "respuesta": "En octubre, cuando estas flores florecen y visten el campo de diferentes colores. El cielo azul de la primavera y los picos que todavía se coronan de nieve completan el marco."
+    }
+  ],
+  "trevelin-full-day-con-campo-de-tulipanes": [
+    {
+      "pregunta": "¿En qué fechas se hace la excursión con campo de tulipanes?",
+      "respuesta": "La temporada va del 7 de octubre al 7 de noviembre."
+    },
+    {
+      "pregunta": "¿Qué se visita además del campo de tulipanes?",
+      "respuesta": "El recorrido pasa por las Cascadas Nant y Fall, el Molino Nant Fach y las Viñas Nant y Fall, y corona el día en el campo de tulipanes, con su explosión de colores y los picos nevados de fondo."
+    },
+    {
+      "pregunta": "¿Cómo es el sendero de las Cascadas Nant y Fall?",
+      "respuesta": "Nant y Fall es un Área Natural Protegida con tres saltos de agua: la cascada Larga, las Mellizas y la Petiza. Se recorren por un sendero de dificultad baja, accesible para personas de cualquier edad y estado físico."
+    }
+  ],
+  "trevelin-full-day-con-visita-al-campo-de-tulipanes": [
+    {
+      "pregunta": "¿El campo de tulipanes se visita al principio o al final del recorrido?",
+      "respuesta": "Al principio. La excursión inicia dirigiéndose al Campo de Tulipanes y recién después el itinerario avanza hacia las Cascadas Nant y Fall, el Molino Nant Fach y las Viñas Nant y Fall."
+    },
+    {
+      "pregunta": "¿Cuánto dura la excursión?",
+      "respuesta": "Unas 10 horas. La tarifa contempla el traslado desde Esquel y Trevelin, los seguros, el guía profesional en español y las entradas a las Cascadas Nant y Fall, el Molino Harinero, las Viñas Nant y Fall y el Campo de Tulipanes."
+    }
+  ],
+  "ruta-galesa-medio-dia-con-visita-al-campo-de-peonias": [
+    {
+      "pregunta": "¿En qué meses se ven las peonías?",
+      "respuesta": "En noviembre y diciembre, que es cuando el recorrido suma la visita a Taiyō Jardín Cordillerano."
+    },
+    {
+      "pregunta": "¿Cuántas variedades de peonías hay en Taiyō Jardín Cordillerano?",
+      "respuesta": "Siete variedades de peonías, además de una gran variedad de flores y plantas que forman un diseño increíble en un marco natural ideal para la toma de fotos."
+    },
+    {
+      "pregunta": "¿Hay que pagar aparte la entrada al campo de peonías?",
+      "respuesta": "No. La excursión incluye los ingresos a las Cascadas Nant y Fall, a las Viñas Nant y Fall y al Campo de Peonías, además del traslado desde Esquel y Trevelin, los seguros y el guía profesional en español."
+    }
+  ],
+  "ruta-galesa-medio-dia-con-visita-al-campo-de-tulipanes": [
+    {
+      "pregunta": "¿Cuánto dura la Ruta Galesa de medio día con tulipanes?",
+      "respuesta": "Cinco horas y media, con salida desde Esquel y Trevelin."
+    },
+    {
+      "pregunta": "¿Qué se recorre en esas horas?",
+      "respuesta": "Primero Trevelin, el pueblo del Molino, donde se visualiza la plaza principal; después la zona de las Cascadas Nant y Fall; luego el Campo de Tulipanes, que florece en octubre; y por último las Viñas Nant y Fall."
+    },
+    {
+      "pregunta": "¿Qué cubre la tarifa?",
+      "respuesta": "La tarifa cubre los ingresos a las Cascadas Nant y Fall, a las Viñas Nant y Fall y al campo de tulipanes, y también el traslado desde Esquel y Trevelin, los seguros y el guía profesional en español."
     }
   ]
 }

@@ -73,6 +73,22 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
 
 ## Para Marcelo
 
+- **Las tres fichas de Caviahue–Copahue están publicadas casi sin texto, y eso
+  se arregla en el admin en diez minutos (24/12).** Son `salto-del-agrio`
+  (**143 caracteres** de descripción), `ascenso-crater-volcan-copahue` (**142**)
+  y `ascenso-cumbre-volcan-copahue` (**363**), contra los 1.000 a 2.400 de una
+  ficha normal del catálogo. **Con eso no se puede escribir nada**: no tienen
+  FAQ en español ni traducción al portugués, no porque falte una decisión tuya
+  —que es lo que esta bitácora venía anotando en el pendiente 3b— sino porque
+  **no hay texto de dónde sacarlo sin inventarlo**, y la regla es que ninguna
+  palabra que publicamos salga de otro lado que no sea lo que carga el
+  prestador. Son el único destino de Neuquén del catálogo y dos de las tres son
+  ascensos a un volcán activo, o sea búsquedas que no tiene nadie más.
+  **Pedile a Geoturismo Caviahue un par de párrafos por ficha** —qué se
+  recorre, cuánto dura la caminata, qué dificultad tiene, qué hay que llevar—
+  y en la corrida siguiente les escribo las descripciones, las preguntas y la
+  versión en portugués. Sin eso, las tres se quedan como están.
+
 - **RESUELTO SOLO el 17/12: de las 16 notas sin enlace quedó UNA, y no hizo
   falta ninguna página nueva.** El bullet de ayer te pedía decidir si
   abríamos una informativa de la costa sur para levantar cinco notas
@@ -1396,6 +1412,68 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    resto de las 60 son las parejas de texto exacto del pendiente 2: ésas no se
    escriben hasta que haya decisión de catálogo.
 
+   **SEXTO LOTE, 24/12/2026: las sueltas del noroeste de Chubut y el primer
+   bloque gastronómico del catálogo. Van 82 fichas de 132.** Se escribieron
+   **10 fichas y 35 preguntas**, en dos mitades. *(a)* **Cuatro excursiones
+   con texto propio de verdad**, que eran las que el lote anterior dejó
+   sugeridas: el **Mini Ski Week de La Hoya**
+   (`mini-ski-week-3-noches-de-alojamiento-base-doble-triple-cuadruple`), la
+   **Piedra Parada de MerakiSur** (`piedra-parada-merakisur`), el **rafting en
+   Corcovado de LIMITS** (`rafting-en-corcovado`) y la **navegación full day
+   del Río Grande** (`navegacion-rio-grande-full-day`). *(b)* **El bloque
+   gastronómico de Comodoro Rivadavia y Rada Tilly**, que hasta hoy no tenía
+   ni una pregunta escrita: `hilario`, `molle-verde`, `tunet-restaurante`,
+   `cordano`, `puerto-cangrejo` e `in-rada-tilly`.
+
+   **La lección del lote, y cambia el orden de la cola: los restaurantes no
+   eran "valor bajo".** Este pendiente los venía mandando al final "sólo si el
+   admin les carga datos duros", y resulta que **seis ya los tienen**:
+   dirección exacta, horarios, si hace falta reservar, qué probar y hasta el
+   sitio donde se reserva. Son justo los datos que se buscan en lenguaje
+   natural —"¿a qué hora abre?", "¿hay que reservar?", "¿dónde comer pescado
+   en Comodoro?"— y que una ficha de venta nunca contesta en el cuerpo. **Las
+   seis que quedaron afuera** (`cantina-marcelino`, `blest-cerveceria`,
+   `super-magic` y los de Trelew) **no es que no sirvan: entran en el séptimo
+   lote**; se cortó en diez para no escribir de apuro.
+
+   **Lo que quedó afuera a propósito, con el motivo medido.** *(a)* **Cuatro
+   calcos nuevos**, los cuatro confirmados leyendo el cuerpo contra el de su
+   hermana: `astroturismo-y-aventura-en-lago-rosario` de MerakiSur es la
+   versión condensada de `astroturismo-en-lago-rosario-lodge` de LIMITS, que
+   ya tiene FAQ; `caminata-con-raquetas` es la versión corta de
+   `senderismo-con-raquetas-de-nieve-por-la-curva-de-los-guanacos`, **del
+   mismo prestador** (MerakiSur cargó el mismo circuito dos veces);
+   `turismo-ancestral-sierra-colorada-y-lago-rosario` y la pareja exacta de
+   `comarca-andina` ya estaban anotadas. *(b)* **Las dos del safari lacustre
+   del lago Menéndez** (`…-glaxiar` y `…-cleona`) publican el mismo texto
+   salvo una palabra ("escalones") y el bloque de SUGERENCIAS: son las dos
+   embarcaciones, no dos paseos, y hasta que no haya decisión de catálogo
+   escribirles FAQ sería escribir dos veces lo mismo. *(c)* **Las tres de
+   Caviahue–Copahue no se pueden escribir y no es por el pendiente 3b:** sus
+   cuerpos tienen **142, 143 y 363 caracteres**. Con eso no hay de dónde sacar
+   una respuesta sin inventarla, que es la regla *(a)*. **Necesitan texto del
+   admin antes que una decisión.**
+
+   **Trampa del chequeo de calcos, nueva:** el paquete de Mini Ski Week y el
+   `peonias-3-noches-de-alojamiento` **usan el mismo alojamiento** (Alvear
+   Suites), así que las primeras respuestas sobre el hotel salieron calcadas
+   de las del lote anterior y el chequeo las marcó al 57%. Se reescribieron
+   dejando el hotel en una sola pregunta y usando las otras tres para lo que
+   el paquete de nieve tiene de propio (el equipo, los traslados a La Hoya,
+   los pases que no incluye y los meses de temporada). **Cuando dos fichas
+   comparten un proveedor de servicio —hotel, embarcación, cerro—, el calco
+   no está en el paseo sino en el servicio compartido.**
+
+   **Quedan 50 fichas.** El orden que queda: **el séptimo lote es
+   gastronomía** (`cantina-marcelino` en el puerto de Rawson,
+   `blest-cerveceria`, `super-magic`, `genesis-resto-bar`, `fidel-cafe-concert`,
+   `roselli-pizza-bar`, `bulevu`, `maximino-bistro-cafe`, `sugar`, `jyglo-bar`
+   y `delicias-de-la-fuente-cafe`, los de Trelew, más `alojamiento` del Gema
+   Hotel), después las **seis habitaciones del AGUADA** y los **cuatro
+   alquileres de equipo** (cuerpos de 300 a 550 caracteres: puede que no
+   alcancen) y, sólo con decisión de catálogo, las parejas exactas del
+   pendiente 2 y las tres de Caviahue, que además necesitan texto.
+
 9b. **MANTENIMIENTO NUEVO — lo que Google ve de una página de `public/` es
    lo que queda DESPUÉS de que corre el JavaScript, y no siempre es lo que
    dice el HTML.** Encontrado el 17/11 en la home: el bloque de respaldo
@@ -2281,6 +2359,26 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **24/12/2026** — **Las sueltas del noroeste de Chubut y el primer bloque
+  gastronómico del catálogo estrenan preguntas frecuentes.** Sexto lote del
+  pendiente 9: **10 fichas y 35 preguntas** escritas a mano, de 72 a **82
+  fichas de 132** con bloque y con `FAQPage`. Las cuatro excursiones son
+  `mini-ski-week-3-noches-de-alojamiento-base-doble-triple-cuadruple` (4),
+  `piedra-parada-merakisur` (4), `rafting-en-corcovado` (4) y
+  `navegacion-rio-grande-full-day` (4); las seis gastronómicas de Comodoro
+  Rivadavia y Rada Tilly son `hilario` (3), `molle-verde` (4),
+  `tunet-restaurante` (3), `cordano` (3), `puerto-cangrejo` (3) e
+  `in-rada-tilly` (3). **La Piedra Parada de MerakiSur no comparte ni una
+  pregunta con la de LIMITS**, que ya tenía FAQ: son el mismo lugar con dos
+  recorridos distintos —140 km de ruta y ripio, 8 km de cañadón y los
+  chinchillones en una, 240 metros de piedra y 4 km de ida en la otra—.
+  **Cordano y Puerto Cangrejo tampoco**, aunque los dos vendan mariscos en
+  Comodoro. **Ningún precio, seña ni porcentaje**: verificado con un chequeo
+  automático antes de escribir el archivo (la ficha del rafting trae un precio
+  escrito a mano en el cuerpo y no se copió). Verificado en producción con
+  `curl`: **10 de 10**, 200 OK y con la cantidad de preguntas esperada.
+  IndexNow avisó por `experiencias`: Yandex 202, Bing 403 (pendiente 11).
 
 - **21/12/2026** — **El eje Puerto Madryn – Península Valdés – valle inferior
   del Chubut estrena preguntas frecuentes, y con él los combos de La Hoya.**
@@ -7489,3 +7587,88 @@ y Trevelin es su epicentro—, **Caviahue–Copahue (3b)**, los tres solapamient
 de All Patagonia del 28/11, las dos cosas chicas del 03/12, las dos erratas de
 la guía del dragón del 12/12, el HTML de Word de hoy y el **Browser Cache TTL
 de Cloudflare**.
+
+### Corrida del 24/12/2026 — sexto lote de FAQ: Chubut noroeste y la mesa de Comodoro
+
+**Con qué arranqué.** El barrido de mantenimiento (pendientes 13 y 15) dio
+**limpio**: 132 fichas publicables y **132 de 132 con meta description**, cero
+títulos gritados nuevos, cero acentos que corregir, cero slugs en peligro, 59
+de 59 guías con title y description escritos a mano. El admin no publicó nada
+desde el 23/12. Los únicos dos avisos son viejos y conocidos: el `slugPt` con
+sufijo numérico (`rota-galesa-represa-futaleufu-trevelin-2`, anotado el 10/11)
+y los tres nombres de prestador sucios en el admin, que el código ya publica
+limpios. Así que la corrida entera fue al pendiente 9.
+
+**Qué hice.** El sexto lote de FAQ en español: **10 fichas, 35 preguntas**, y
+con eso el catálogo va en **82 de 132**. Cuatro son las excursiones sueltas que
+el lote anterior dejó sugeridas —el Mini Ski Week de La Hoya, la Piedra Parada
+de MerakiSur, el rafting en Corcovado de LIMITS y la navegación full day del
+Río Grande a Puerto Ciprés— y **seis son el primer bloque gastronómico que
+tiene FAQ en todo el sitio**: Hilario, Molle Verde, Tunet, Cordano y Puerto
+Cangrejo en Comodoro Rivadavia, más IN en Rada Tilly.
+
+**El hallazgo del día, y cambia el orden de la cola.** Esta bitácora venía
+mandando los restaurantes al final, "sólo si el admin les carga datos duros".
+**Ya los tienen, y son mejores que los de muchas excursiones:** dirección
+exacta, horarios de apertura, si hace falta reservar, qué pedir y hasta el
+sitio donde se reserva. Son justo las preguntas que se hacen en lenguaje
+natural —"¿a qué hora abre?", "¿hay que reservar?", "¿dónde comer pescado en
+Comodoro?"— y que el cuerpo de una ficha de venta no contesta nunca. **Los
+restaurantes dejan de ser el final de la cola y pasan a ser el séptimo lote.**
+
+**La trampa nueva del método, que conviene guardar.** El paquete de Mini Ski
+Week y el de peonías de 3 noches **usan el mismo alojamiento** (Alvear Suites),
+así que las primeras respuestas sobre el hotel salieron calcadas de las del
+lote del 23/12 y el chequeo las marcó al 57%. Se reescribieron dejando el hotel
+en una sola pregunta y usando las otras tres para lo propio del paquete de
+nieve. La regla que queda: **cuando dos fichas comparten un proveedor de
+servicio —hotel, embarcación, cerro—, el calco no aparece en el paseo sino en
+el servicio compartido**, y hay que buscarlo ahí.
+
+**Lo que dejé afuera a propósito, con el motivo medido.** Cuatro calcos
+confirmados leyendo cuerpo contra cuerpo: `astroturismo-y-aventura-en-lago-rosario`
+es la versión condensada de la de LIMITS que ya tiene FAQ, y `caminata-con-raquetas`
+es la versión corta de `senderismo-con-raquetas-de-nieve-por-la-curva-de-los-guanacos`
+**del mismo prestador** —MerakiSur cargó el mismo circuito dos veces—. Las dos
+del safari lacustre del lago Menéndez publican el mismo texto salvo una palabra:
+son las dos embarcaciones, no dos paseos. Y **las tres de Caviahue–Copahue no se
+pueden escribir, y no es por la decisión del pendiente 3b**: sus cuerpos tienen
+**142, 143 y 363 caracteres**, así que necesitan texto del admin antes que una
+decisión de Marcelo.
+
+**Cómo lo verifiqué.** Chequeo automático de zona prohibida (precio, seña,
+porcentaje, tarifa) antes de escribir el archivo, y de respuestas calcadas por
+trigramas **contra las 301 respuestas del archivo entero**, no sólo contra el
+lote: limpio después de reescribir las cuatro del Mini Ski Week. Build con
+`DATOS_LOCALES=1` (22 páginas) y build con datos reales de Firestore: **305
+páginas, 82 con bloque y 82 con `FAQPage`**. JSON-LD parseado a mano en tres
+fichas. Render con Chromium a 1280 y 390 px sobre cuatro fichas servidas por
+HTTP: **un solo `h1`, los `<details>` cerrados, un único enlace a la app de
+reservas por ficha, cero desborde horizontal y cero errores de consola** — el
+camino a la venta no cambió. Después del deploy, las 10 verificadas una por una
+contra producción con `curl`: **10 de 10**, 200 OK y con la cantidad de
+preguntas esperada. (Ojo al render: con `file://` las hojas de Astro no cargan y
+el chequeo tira desborde y un error de consola falsos; hay que servir `dist` por
+HTTP.)
+
+**Qué mido como resultado esperado.** Dos cosas distintas. En las excursiones,
+las palabras con las que se busca antes de reservar: "¿desde qué edad se puede
+hacer rafting en Corcovado?", "¿a qué distancia de Esquel está Piedra Parada?",
+"¿qué incluye el Mini Ski Week de La Hoya?". En la gastronomía, la búsqueda
+local de Comodoro Rivadavia y Rada Tilly, que es un mercado entero que el sitio
+tenía publicado y mudo: horarios, reservas y qué comer. **Lo que no hay que
+esperar** es movimiento en la consulta principal: el `h1`, el `<title>` y la
+description no se tocaron.
+
+**Qué quedó pendiente.** Del 9 faltan **50 fichas** y el séptimo lote ya está
+armado: las once gastronómicas de Trelew más Cantina Marcelino en el puerto de
+Rawson y el Gema Hotel. Después, las seis habitaciones del AGUADA y los cuatro
+alquileres de equipo, que pueden no tener cuerpo suficiente (300 a 550
+caracteres). IndexNow avisó por `experiencias`: **Yandex 202 OK, Bing 403 por
+trigésima vez** (pendiente 11, esperando el token XML de Marcelo). Arriba de la
+cola siguen las decisiones que no son mías: el duplicado del catálogo —18
+grupos / 43 fichas—, **el texto que les falta a las tres fichas de
+Caviahue–Copahue** (nuevo, y es de admin, no de decisión), los tres
+solapamientos de All Patagonia del 28/11, las dos cosas chicas del 03/12, las
+dos erratas de la guía del dragón del 12/12, el HTML de Word del 23/12 y el
+**Browser Cache TTL de Cloudflare**.

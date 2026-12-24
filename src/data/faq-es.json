@@ -1206,5 +1206,165 @@
       "pregunta": "¿Qué cubre la tarifa?",
       "respuesta": "La tarifa cubre los ingresos a las Cascadas Nant y Fall, a las Viñas Nant y Fall y al campo de tulipanes, y también el traslado desde Esquel y Trevelin, los seguros y el guía profesional en español."
     }
+  ],
+  "mini-ski-week-3-noches-de-alojamiento-base-doble-triple-cuadruple": [
+    {
+      "pregunta": "¿Qué incluye el Mini Ski Week de Esquel?",
+      "respuesta": "Tres noches de alojamiento en Alvear Suites, en el centro de Esquel, y dos días completos en el Centro de Actividades de Montaña La Hoya: los dos días con traslado de ida y vuelta desde el alojamiento, con el equipo de ski —tablas, bastones, botas y casco— o de snowboard —tabla, botas y casco— y con indumentaria específica, 3 prendas a elección entre campera, guantes, antiparras, pantalón, enterito para niños y botas apreski."
+    },
+    {
+      "pregunta": "¿Qué no está incluido y hay que pagar aparte?",
+      "respuesta": "Quedan afuera los pases de los medios de elevación de La Hoya por los dos días, las clases de esquí y las viandas y comidas. El desayuno tampoco está incluido, aunque los departamentos están equipados para prepararlo."
+    },
+    {
+      "pregunta": "¿A qué distancia está La Hoya y cómo se llega cada día?",
+      "respuesta": "No hace falta auto ni alquilar nada en el cerro: el traslado al Centro de Actividades de Montaña La Hoya sale del alojamiento y vuelve a él los dos días, y el equipo y la indumentaria se entregan dentro del mismo paquete. Es una escapada de 3 noches y 2 días pensada para aprovechar la montaña sin ocuparse de la logística."
+    },
+    {
+      "pregunta": "¿En qué meses se puede tomar la escapada?",
+      "respuesta": "Está sujeta a la disponibilidad del alojamiento al momento de la reserva en julio, agosto o septiembre, que es la temporada de nieve de La Hoya. El late check out es sin cargo según disponibilidad y durante la estadía se puede solicitar limpieza diaria adicional, que se coordina en destino."
+    }
+  ],
+  "piedra-parada-merakisur": [
+    {
+      "pregunta": "¿A qué distancia de Esquel queda Piedra Parada y cómo es el camino?",
+      "respuesta": "Piedra Parada está a 140 km de la ciudad de Esquel y el trayecto es por ruta, en gran parte de ripio. La excursión sale bien temprano y el regreso se hace al atardecer, con el sol ocultándose detrás de la Cordillera."
+    },
+    {
+      "pregunta": "¿Cuánto se camina en el cañadón de La Buitrera?",
+      "respuesta": "El sendero del cañadón es de ripio y suma unos 8 km entre ida y vuelta, con una duración aproximada de 2 horas. Adentro del cañadón se pueden observar los chinchillones, que corren por paredes casi verticales."
+    },
+    {
+      "pregunta": "¿Qué conviene llevar en verano y en invierno?",
+      "respuesta": "Siempre calzado y ropa cómodos y abrigo en capas. En verano se suma protector solar, repelente, gorra y una botella personal con agua; en invierno, gorro, abrigo para el cuello, calzado abrigado y un par de medias de más."
+    },
+    {
+      "pregunta": "¿Qué más se conoce además de la Piedra Parada?",
+      "respuesta": "Durante la travesía por la estepa se hacen paradas para reconocer aves y flora adaptadas a condiciones extremas, y se baja al valle del Río Chubut, que aparece como un oasis entre tanta aridez. A la vuelta, después de un refrigerio, la excursión se detiene en Gualjaina, un poblado de menos de 1000 habitantes."
+    }
+  ],
+  "rafting-en-corcovado": [
+    {
+      "pregunta": "¿Qué grado tiene el río Corcovado y desde qué edad se puede hacer rafting?",
+      "respuesta": "El río Corcovado tiene grado III, lo que lo hace seguro e ideal tanto para disfrutar en familia como para los amantes de la adrenalina. La actividad se puede realizar desde los 4 años —siempre que el equipo de seguridad les quede bien— y hasta adultos mayores."
+    },
+    {
+      "pregunta": "¿Cuánto dura el descenso y qué tramo se navega?",
+      "respuesta": "El descenso dura unas 2 horas y recorre 12 km río abajo. Parte del sector CORFO, a las afueras del pueblo de Corcovado, y finaliza en el sector del puente Quilodrán, desde donde un transfer devuelve al grupo a la oficina."
+    },
+    {
+      "pregunta": "¿Qué incluye y qué hay que llevar?",
+      "respuesta": "Incluye el equipamiento completo —casco, remo, chaleco, chaqueta rompeviento y traje de neoprene—, el transfer de regreso y un refrigerio al finalizar con café, jugo o gaseosa según el clima y algún panificado. Cada pasajero lleva ropa de baño para mojarse, toalla, una muda seca de cambio, protector solar y calzado que se pueda mojar: zapatillas, alpargatas o botas de neoprene. Las ojotas y las crocs no son recomendables porque se pueden perder al nadar en el río."
+    },
+    {
+      "pregunta": "¿Se pueden tener fotos de la bajada?",
+      "respuesta": "Sí. Hay servicio de fotógrafo, que se contrata de manera particular en el lugar: acompaña al grupo en un kayak durante todo el recorrido, saca fotos en los rápidos y después de la excursión las envía por WhatsApp o e-mail."
+    }
+  ],
+  "navegacion-rio-grande-full-day": [
+    {
+      "pregunta": "¿Qué se recorre en la navegación full day del Río Grande?",
+      "respuesta": "El recorrido pasa por las Islas Las Hermanas y Las Torres, la desembocadura del Río Corintos, la Corredera de los Toros y la Bahía de los Cisnes. La excursión full day llega hasta Puerto Ciprés y suma 45 km de navegación entre ida y vuelta, con un break a mitad del camino."
+    },
+    {
+      "pregunta": "¿Cuánto dura y en qué horarios sale?",
+      "respuesta": "La navegación dura unas 6 horas y tiene dos turnos: el primero de 10:00 a 15:00 hs y el segundo de 12:30 a 17:30 hs aproximadamente. Durante el recorrido se ofrece un almuerzo y se navega con equipo de seguridad, en grupos de hasta 4 pasajeros."
+    },
+    {
+      "pregunta": "¿Qué aves se pueden ver desde la embarcación?",
+      "respuesta": "En las costas del río se observan aves acuáticas como el biguá, el martín pescador y los cisnes, además de la flora y las montañas que rodean todo el recorrido."
+    },
+    {
+      "pregunta": "¿Por qué el río se llama Futaleufú?",
+      "respuesta": "Futaleufú significa río grande en la lengua de los pueblos originarios: leufú es río y fütra, grande. Su naciente está embalsada desde 1976 en la represa hidroeléctrica Futaleufú y, después de torcer su curso en la pampa de los galeses —el río Corinto—, vuelve hacia el oeste para desembocar en el Lago Yelcho, en Chile. El nombre es también el del departamento de Futaleufú y el de la ciudad trasandina homónima."
+    }
+  ],
+  "hilario": [
+    {
+      "pregunta": "¿Dónde queda Hilario en Comodoro Rivadavia y qué tipo de lugar es?",
+      "respuesta": "Está en Belgrano 694, a pocas cuadras de la Terminal y de la costanera. Es a la vez cafetería y espacio cultural: cocina casera y fresca, pastelería artesanal y un salón que se vive como una galería, con un gran mural, obras de artistas locales y buena música. Funciona donde estuvo el antiguo cabaret Bagatelle, ícono de la noche comodorense en los años del boom petrolero."
+    },
+    {
+      "pregunta": "¿Qué conviene pedir en Hilario?",
+      "respuesta": "El plato que todos recomiendan es la cazuela de cordero en pan de campo: cordero patagónico de cocción lenta servido dentro de la hogaza. También se destacan las medialunas de manteca recién horneadas y la pastelería de la casa —red velvet, tartas de frutos rojos, tortas de chocolate—, las pastas caseras y los platos del día al mediodía, y para la merienda el brownie con helado y las limonadas de menta y jengibre."
+    },
+    {
+      "pregunta": "¿En qué momento del día se puede ir?",
+      "respuesta": "Funciona de la mañana a la noche, así que sirve para un desayuno sin apuro, una reunión de trabajo, la merienda con amigos o una salida nocturna, con vinos y tragos en la barra. Los fines de semana suele haber actividades culturales: muestras de arte, música en vivo y degustaciones de vinos con bodegas y vinotecas de la ciudad."
+    }
+  ],
+  "molle-verde": [
+    {
+      "pregunta": "¿Qué tipo de cocina propone Molle Verde?",
+      "respuesta": "Es la propuesta de autor del chef comodorense Pablo Soto, que se define como casa de comidas y bebidas y practica cocina de entorno: platos de tres o cuatro ingredientes construidos con lo que dan el mar, la huerta y la meseta de Chubut, comprados directo a productores. Soto se formó en el Instituto de Gastronomía de la Patagonia, fue chef ejecutivo de Tunet, cofundó CHUCARO y representó a la provincia en Madrid Fusión."
+    },
+    {
+      "pregunta": "¿Dónde queda y cómo es el lugar?",
+      "respuesta": "Ocupa una casa ypefiana de chapa de 1949 en el barrio General Mosconi, en Km 3, uno de los barrios que nacieron con el petróleo. La restauración llevó dos años y dejó un salón azul con ilustraciones de peces, una galería, un jardín de invierno con salamandra y un patio. Abrió al público en enero de 2023 y su nombre homenajea al molle, un arbusto nativo en riesgo cuya recuperación acompañan."
+    },
+    {
+      "pregunta": "¿Qué platos probar?",
+      "respuesta": "La mejor manera de entender la propuesta es el menú de pasos con maridaje. Entre los platos aparecen los langostinos salvajes del golfo San Jorge al ajillo o con salicornia, los agnolotti de centolla, las pastas rellenas de cordero y langostino, las lenguas de cordero, el pejerrey y la trucha del lago Musters. La barra suma coctelería patagónica de autor, vermuts, gines regionales y vinos de Chubut."
+    },
+    {
+      "pregunta": "¿Hace falta reservar?",
+      "respuesta": "Sí, conviene reservar con anticipación: son pocos cubiertos y hay siete lugares en la barra, frente al chef. Es un lugar pensado para una cena especial, en pareja o con amigos que disfrutan de la gastronomía."
+    }
+  ],
+  "tunet-restaurante": [
+    {
+      "pregunta": "¿Dónde está Tunet y qué cocina ofrece?",
+      "respuesta": "Funciona en el Hotel Austral, en Moreno 725, en pleno centro de Comodoro Rivadavia, y es desde hace años una de las referencias de la cocina de autor de la ciudad. Su propuesta fusiona los sabores de la Patagonia con la cocina mediterránea, española y francesa, con técnica cuidada y presentación de alta cocina. Por su cocina pasó, entre otros, Pablo Soto, hoy chef de Molle Verde."
+    },
+    {
+      "pregunta": "¿Qué platos y qué vinos tiene?",
+      "respuesta": "Pescados y mariscos del golfo San Jorge —langostinos, merluza negra y la parrillada de mar—, cordero patagónico y sorrentinos de cordero, carnes de cocción precisa como la entraña y el bife de chorizo, mollejas, risottos de langostinos o salmón y pastas con productos de mar. De postre, la crema catalana o el tiramisú. La bodega es uno de sus fuertes: más de 150 etiquetas de vinos de toda la Argentina."
+    },
+    {
+      "pregunta": "¿Tiene opciones vegetarianas o sin TACC y cómo se reserva?",
+      "respuesta": "Sí, tiene opciones vegetarianas y sin TACC. Las reservas se hacen por WhatsApp o en tunet.com.ar. El salón es amplio, de luz cálida y tranquilo, así que sirve tanto para una cena especial o una celebración como para un almuerzo de trabajo en el centro."
+    }
+  ],
+  "cordano": [
+    {
+      "pregunta": "¿Dónde queda Cordano y cómo es el ambiente?",
+      "respuesta": "Está en Punta Novales, camino a Caleta Córdova, la villa de pescadores de Comodoro Rivadavia. Es una empresa familiar con más de 20 años de trayectoria en la gastronomía local, de ambiente rústico y relajado, con porciones generosas y vista abierta al golfo San Jorge."
+    },
+    {
+      "pregunta": "¿Qué se come en Cordano?",
+      "respuesta": "El producto que los pescadores bajan en el muelle. La picada de mariscos viene en cazuelitas —mejillones, almejas, pulpo, vieiras y langostinos—, y uno de los platos más pedidos es el pulpo a la gallega. También están la tabla de frituras de mar con rabas, cornalitos, bastones de pescado y langostinos, la centolla gratinada y la merluza negra cuando hay, además de empanadas y filetes del pescado del día."
+    },
+    {
+      "pregunta": "¿Cuándo conviene ir?",
+      "respuesta": "Al mediodía, para aprovechar la luz sobre el mar, y conviene reservar sobre todo los domingos. Es ideal para un almuerzo de fin de semana en familia o con amigos, combinado con un paseo por Caleta Córdova, su puerto, la escultura de la centolla y la costanera de Rocas Coloradas."
+    }
+  ],
+  "puerto-cangrejo": [
+    {
+      "pregunta": "¿Dónde está Puerto Cangrejo en Comodoro Rivadavia?",
+      "respuesta": "En Luis Mora 1050, sobre la costanera y junto al Club Náutico. Nació en 1999 y se convirtió en el lugar de referencia para comer pescados y mariscos en la ciudad: desde sus ventanales se ve el golfo San Jorge y esa vista es parte de la experiencia."
+    },
+    {
+      "pregunta": "¿Qué platos tiene?",
+      "respuesta": "Su plato estrella es la picada de mariscos, con rabas, langostinos, mejillones y frituras para la mesa. También centolla al natural o gratinada con parmesano, langostinos salteados con alioli, ceviches, ostras y vieiras de entrada, paella de mariscos, risotto negro, cazuela de mariscos para los días fríos, ravioles con salsas de mar y pescados del día con guarniciones de la casa."
+    },
+    {
+      "pregunta": "¿Hay que reservar y qué servicios tiene?",
+      "respuesta": "Los fines de semana conviene reservar y pedir mesa junto al ventanal; al mediodía se disfruta mejor la luz sobre el golfo. El restaurante tiene opciones sin TACC, wifi y estacionamiento."
+    }
+  ],
+  "in-rada-tilly": [
+    {
+      "pregunta": "¿Dónde queda IN Rada Tilly y cómo es el edificio?",
+      "respuesta": "Está sobre la playa de Rada Tilly, en la Av. Armada Argentina 821, a cinco minutos del centro de la villa. Inaugurado en julio de 2014, su edificio de acero corten, diseñado por el estudio Freile Méndez, fue descripto como un barco hundido frente al mar: un salón vidriado y decks con vista abierta al golfo San Jorge."
+    },
+    {
+      "pregunta": "¿Qué conviene probar?",
+      "respuesta": "El cordero patagónico, en chuletas a la leña o paleta de cocción lenta, es el plato más recomendado —fue el favorito de Margot Robbie cuando almorzó acá en marzo de 2024—. También merluza negra, salmón rosado y abadejo con gremolata, sorrentinos de centolla y risotto de langostinos azafranado; de entrada, pulpo español, empanadas de cordero o de langostinos y pinchos de langostinos y ostiones. En la barra, Old Fashioned y gin tonic ahumados, Sparkling Martini y Aperol Spritz."
+    },
+    {
+      "pregunta": "¿Qué días hay sushi y merienda?",
+      "respuesta": "Los jueves hay barra libre de sushi y los fines de semana la merienda se sirve en formato degustación libre. Las reservas se hacen en inrestaurante.com.ar y conviene pedir mesa junto al ventanal, sobre todo para la cena o un trago al atardecer."
+    }
   ]
 }

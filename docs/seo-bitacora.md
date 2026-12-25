@@ -1474,6 +1474,88 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    alcancen) y, sólo con decisión de catálogo, las parejas exactas del
    pendiente 2 y las tres de Caviahue, que además necesitan texto.
 
+   **SÉPTIMO LOTE, 25/12/2026: la gastronomía de Trelew entera, el hotel de
+   grupos de Comodoro, y seis calcos viejos corregidos. Van 94 fichas de 132.**
+   Se escribieron **12 fichas y 35 preguntas**: los **once gastronómicos que
+   faltaban** —`super-magic`, `blest-cerveceria`, `jyglo-bar`,
+   `fidel-cafe-concert`, `bulevu`, `maximino-bistro-cafe`, `roselli-pizza-bar`,
+   `genesis-resto-bar`, `delicias-de-la-fuente-cafe` y `sugar` en Trelew, más
+   `cantina-marcelino` en el puerto de Rawson— y `alojamiento`, el hotel para
+   grupos y empresas del Gema Hotel de Comodoro. Con esto **el bloque
+   gastronómico del catálogo queda cerrado: los 17 restaurantes, bares y
+   cafeterías tienen preguntas frecuentes**.
+
+   **Lo que corrige este lote de lo que decía el pendiente, y conviene leerlo:
+   el tercer lote (21/12) dio por sentado que los de Trelew "no tienen de dónde
+   sacar la respuesta" y eso era cierto para una sola pregunta, no para todas.**
+   Ninguno de los diez trae horarios, pero **todos traen la dirección exacta en
+   el campo `destino`, que la ficha muestra en pantalla** junto al cuerpo, así
+   que "¿dónde queda?" —que es de las búsquedas más frecuentes de un
+   gastronómico— se contesta sin inventar nada. Y varios sí traen dato duro:
+   Blest tiene días y horarios (martes a sábado desde las 19:00, domingos desde
+   las 19:30) y happy hour de 19 a 21; Jyglo tiene happy hour de 17 a 20:30 y
+   sus 16 canillas; Super Magic abre del mediodía a las 21:30, está dentro del
+   Carrefour de Soberanía Nacional y tiene el límite de 10 años para los juegos;
+   Roselli tiene la pizza a la piedra y las pastas caseras; Fidel tiene el piano
+   de cola y la música en vivo; Génesis está pegado al cine. **La regla (a) no
+   dice "sólo el cuerpo": dice sólo lo que la ficha publica**, y la dirección es
+   parte de lo que la ficha publica.
+
+   **`sugar` quedó con dos preguntas y no con tres, a propósito:** su cuerpo
+   tiene 425 caracteres y, sacando los adjetivos, lo único duro es la dirección
+   (25 de Mayo 247, frente a la plaza principal) y que es un restaurante
+   gourmet. Dos preguntas verdaderas valen más que una tercera de relleno.
+
+   **Lo otro que hizo este lote: correr el chequeo de calcos contra TODO el
+   archivo, como pedía el quinto lote, y aparecieron seis de lotes anteriores.**
+   El quinto lote (23/12) dejó anotado que había que hacerlo y hasta hoy se
+   venía corriendo sólo contra el lote nuevo. Medido con similitud de palabras
+   sobre la respuesta normalizada, aparecieron **cinco pares entre 0,78 y 0,91**
+   —las dos navegaciones del Beagle de All Patagonia (`…-pinguinera` /
+   `…-lobos`, 0,91 en "qué incluye"), las dos Ruta Galesa de medio día de
+   LIMITS (peonías / tulipanes, 0,88 en "qué cubre la tarifa"), la half day
+   contra la de peonías (0,87), las dos de Puerto Almanza (0,82 en "qué
+   pingüinos se ven") y las dos de GLAXIAR del glaciar Torrecillas (0,78 en
+   "qué dificultad tiene")— **más uno de este mismo lote** (0,72 entre las dos
+   direcciones de una línea de Roselli y Delicias de la Fuente). Las seis se
+   reescribieron desde lo que cada ficha tiene de propio: el descenso a la Isla
+   Karelo y la vista panorámica del regreso en la de lobos, las Viñas Nant y
+   Fall en la de peonías, la Ruta 259 en la de tulipanes, el pueblo pesquero en
+   la de Puerto Almanza, y el encadenado de los tres tramos en la Expedición
+   Menéndez. **El par más alto que queda hoy es 0,70 y son dos respuestas de
+   una línea ("la entrada no está incluida") de destinos distintos**, que no es
+   contenido duplicado sino una frase corta que se parece a otra.
+
+   **Hallazgo de método, y es el que conviene llevarse:** el calco no se mete
+   por el paseo, se mete por el dato compartido. Los cinco pares viejos son los
+   cinco casos en que dos fichas comparten *el mismo dato administrativo* —qué
+   incluye la tarifa, qué especie se ve, qué dificultad tiene el ascenso—, y la
+   respuesta a esa pregunta sale casi igual por más que las fichas sean
+   distintas. **La regla práctica: cuando dos fichas hermanas comparten el
+   bloque de "incluye / no incluye", esa pregunta se escribe en UNA sola y en
+   la otra se usa el lugar para algo que sólo ella tiene.**
+
+   **Quedan 38 fichas, y de las 38 sólo diez se pueden escribir hoy.** Las
+   otras 28 son: **21 fichas de las parejas del pendiente 2** (las dos del
+   complejo hidroeléctrico, las de ruta galesa con peonías y con tulipanes, las
+   dos de Los Alerces portada-centro, las dos half day, las dos del safari
+   lacustre, las dos de comarca andina, las dos del valle de Cholila, las dos de
+   alquiler de bicicletas, `turismo-ancestral-sierra-colorada-y-lago-rosario`,
+   `astroturismo-y-aventura-en-lago-rosario`, `lago-bagillt-merakisur`,
+   `caminata-con-raquetas` y `rafting-en-corcovado-merakisur`), que **cuelgan de
+   la decisión de catálogo**; y **las tres de Caviahue**, que necesitan texto del
+   admin antes que una decisión (ver "Para Marcelo"). **Las diez escribibles son
+   las seis habitaciones del AGUADA HOTEL** (cuerpos de 604 a 767 caracteres) **y
+   los cuatro alquileres de equipo de La Hoya** (425 a 462), y las dos familias
+   son calcos entre sí, así que el octavo lote tiene que escribir **una o dos de
+   cada familia y no las diez**, con el criterio del 21/11 para el AGUADA:
+   la matrimonial superior cubre la búsqueda de pareja y la triple twin la de
+   familia, y entre ellas no se pisan. **Una excepción vale la pena mirar:**
+   `valle-de-cholila` de MerakiSur no es un calco redondo de la de LIMITS —le
+   suma un párrafo entero (lago Mosquito o Pellegrini, río Carrileufú y lago
+   Cholila) y dura 8 horas contra 10—, así que la principal se puede escribir
+   desde eso y dejar la hermana sin bloque.
+
 9b. **MANTENIMIENTO NUEVO — lo que Google ve de una página de `public/` es
    lo que queda DESPUÉS de que corre el JavaScript, y no siempre es lo que
    dice el HTML.** Encontrado el 17/11 en la home: el bloque de respaldo
@@ -7672,3 +7754,90 @@ Caviahue–Copahue** (nuevo, y es de admin, no de decisión), los tres
 solapamientos de All Patagonia del 28/11, las dos cosas chicas del 03/12, las
 dos erratas de la guía del dragón del 12/12, el HTML de Word del 23/12 y el
 **Browser Cache TTL de Cloudflare**.
+
+### Corrida del 25/12/2026 — la gastronomía queda cerrada, y el chequeo de calcos contra todo el archivo encontró cinco pares viejos
+
+**Qué hice.** El séptimo lote del pendiente 9, que estaba armado desde ayer:
+**12 fichas y 35 preguntas**, y con eso **94 de 132 fichas** tienen preguntas
+frecuentes en español. Entraron los **once gastronómicos que faltaban** —los
+diez de Trelew (`super-magic`, `blest-cerveceria`, `jyglo-bar`,
+`fidel-cafe-concert`, `bulevu`, `maximino-bistro-cafe`, `roselli-pizza-bar`,
+`genesis-resto-bar`, `delicias-de-la-fuente-cafe`, `sugar`) y
+`cantina-marcelino` en el puerto de Rawson— más `alojamiento`, el hotel para
+grupos y empresas del Gema Hotel de Comodoro. **El bloque gastronómico del
+catálogo queda cerrado: los 17 restaurantes, bares y cafeterías tienen bloque.**
+
+**El pendiente se equivocaba con los de Trelew, y vale corregirlo acá.** El
+tercer lote (21/12) los mandó al fondo de la cola con el argumento de que "no
+tienen de dónde sacar la respuesta": cuerpo de folleto, sin horarios, sin
+dirección, sin platos con nombre. Releídos uno por uno, **la mitad de eso no se
+sostiene**. Ninguno trae horarios, es cierto, pero **los diez traen la dirección
+exacta en el campo `destino`, que la ficha muestra en pantalla**, y "¿dónde
+queda?" es de las búsquedas más frecuentes de un gastronómico. Y varios traen
+dato duro de verdad: Blest tiene días, horarios y happy hour de 19 a 21; Jyglo
+tiene happy hour de 17 a 20:30 y 16 canillas; Super Magic abre del mediodía a
+las 21:30, está dentro del Carrefour de Soberanía Nacional y tiene el límite de
+10 años para los juegos; Roselli tiene la pizza a la piedra; Fidel tiene el
+piano de cola y la música en vivo; Génesis está pegado al cine. La regla (a) de
+`src/lib/faq.js` no dice "sólo el cuerpo", dice **sólo lo que la ficha
+publica**, y la dirección lo es. `sugar` quedó con dos preguntas y no tres a
+propósito: con 425 caracteres, la tercera habría sido relleno.
+
+**Lo otro de la corrida, y es lo que más va a servir más adelante: corrí el
+chequeo de calcos contra TODO el archivo, como pedía el quinto lote, y
+aparecieron cinco pares de lotes anteriores.** Hasta hoy se venía comparando
+sólo el lote nuevo contra sí mismo. Medido con similitud de palabras sobre la
+respuesta normalizada salieron **cinco pares entre 0,78 y 0,91**: las dos
+navegaciones del Beagle de All Patagonia (0,91 en "qué incluye"), las dos Ruta
+Galesa de medio día de LIMITS (0,88 en "qué cubre la tarifa"), la half day
+contra la de peonías (0,87), las dos de Puerto Almanza (0,82 en "qué pingüinos
+se ven") y las dos de GLAXIAR del glaciar Torrecillas (0,78 en "qué dificultad
+tiene"), **más uno de este mismo lote** (0,72 entre las direcciones de una línea
+de Roselli y Delicias de la Fuente). **Las seis se reescribieron desde lo que
+cada ficha tiene de propio** —el descenso a la Isla Karelo y la vista del
+regreso en la de lobos, las Viñas Nant y Fall en la de peonías, la Ruta 259 en
+la de tulipanes, el pueblo pesquero en la de Puerto Almanza, el encadenado de
+los tres tramos en la Expedición Menéndez— y hoy el par más alto del archivo es
+**0,70**, que son dos respuestas de una línea ("la entrada no está incluida") de
+destinos distintos: no es contenido duplicado, es una frase corta parecida a
+otra. **El patrón detrás de los cinco: el calco no se mete por el paseo, se mete
+por el dato administrativo compartido** —qué incluye la tarifa, qué especie se
+ve, qué dificultad tiene—. Cuando dos hermanas comparten el bloque de "incluye /
+no incluye", esa pregunta se escribe en UNA sola.
+
+**Qué verifiqué.** `DATOS_LOCALES=1 npx astro build` sin errores, y después del
+deploy, las seis fichas de muestra en producción: `super-magic`,
+`blest-cerveceria`, `cantina-marcelino`, `alojamiento`, `jyglo-bar` y `sugar`
+devuelven **200, con el bloque de preguntas renderizado y `FAQPage` declarado**
+(tres preguntas cada una, dos en `sugar`). El sitemap sigue en **329 URLs**: no
+se sumó ni se perdió ninguna página, el cambio es de contenido dentro de fichas
+que ya existían.
+
+**Qué mido como resultado esperado.** La búsqueda local de Trelew, que es un
+mercado que el sitio tenía publicado y mudo: "¿dónde queda Blest en Trelew?",
+"¿a qué hora es el happy hour?", "¿dónde comer pizza a la piedra en Trelew?",
+"¿hay un lugar con juegos para chicos en Trelew?". Son preguntas que una ficha
+de venta no contesta nunca en el cuerpo y que se escriben tal cual en el
+buscador. En el Gema Hotel, la búsqueda corporativa de Comodoro ("hotel para
+grupos", "alojamiento para empresas"). **Lo que no hay que esperar** es
+movimiento en la consulta principal: ni el `h1`, ni el `<title>`, ni la
+description se tocaron. De la reescritura de los seis calcos no espero tráfico
+nuevo: espero dejar de competir contra mí mismo en seis pares de páginas.
+
+**Qué quedó pendiente.** Del 9 faltan **38 fichas, y sólo diez se pueden
+escribir hoy**: las seis habitaciones del AGUADA HOTEL (604 a 767 caracteres) y
+los cuatro alquileres de equipo de La Hoya (425 a 462), que son calcos dentro de
+cada familia, así que el octavo lote tiene que escribir **una o dos de cada una
+y no las diez**. Las otras 28 son 21 fichas de las parejas del pendiente 2
+—cuelgan de la decisión de catálogo— y las tres de Caviahue, que necesitan texto
+del admin. **Una excepción que vale mirar:** `valle-de-cholila` de MerakiSur no
+es un calco redondo de la de LIMITS (le suma el lago Mosquito, el río Carrileufú
+y el lago Cholila, y dura 8 horas contra 10), así que la principal se puede
+escribir y dejar la hermana sin bloque. IndexNow avisó por `experiencias`:
+**Yandex 200 OK, Bing 403 por trigésima primera vez** (pendiente 11, esperando
+el token XML de Marcelo). Arriba de la cola siguen las decisiones que no son
+mías: el duplicado del catálogo —18 grupos / 43 fichas—, **el texto que les
+falta a las tres fichas de Caviahue–Copahue**, los tres solapamientos de All
+Patagonia del 28/11, las dos cosas chicas del 03/12, las dos erratas de la guía
+del dragón del 12/12, el HTML de Word del 23/12 y el **Browser Cache TTL de
+Cloudflare**.

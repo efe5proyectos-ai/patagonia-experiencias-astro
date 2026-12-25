@@ -309,8 +309,8 @@
       "respuesta": "No. El avistaje se hace desde el agua, sin desembarcar, navegando en barco pequeño con poca gente a bordo para que el paseo sea personalizado."
     },
     {
-      "pregunta": "¿Qué pingüinos se ven y en qué meses?",
-      "respuesta": "Se ven pingüinos papúa, y entre octubre y marzo también pingüinos magallánicos, por lo que en esos meses se pueden ver las dos especies."
+      "pregunta": "¿Cómo es Puerto Almanza?",
+      "respuesta": "Es uno de los pueblos pesqueros más australes del mundo. Se recorre su única calle hasta el muelle de pescadores, que es el punto donde se embarca, sobre la costa del Canal Beagle."
     },
     {
       "pregunta": "¿Qué es la Ruta de la Centolla?",
@@ -353,8 +353,8 @@
       "respuesta": "Esta navegación puede tener incluido un descenso en la Isla Karelo, donde se visitan concheros yámanas genuinos. Es una caminata guiada de unos 30 minutos que termina en un punto panorámico."
     },
     {
-      "pregunta": "¿Qué incluye y qué no?",
-      "respuesta": "Incluye el ticket de la navegación y la tasa de muelle. No incluye el transfer al muelle de ida y vuelta, que está disponible con costo adicional. La dificultad es baja."
+      "pregunta": "¿Hace falta contratar el traslado al muelle?",
+      "respuesta": "Sólo si no se llega por cuenta propia: el ticket de la navegación y la tasa de muelle ya están incluidos, pero el transfer al muelle de ida y vuelta se contrata aparte. La vuelta a la ciudad cierra con una vista panorámica de Ushuaia y del cordón montañoso que la rodea."
     }
   ],
   "navegacion-canal-beagle-en-yate": [
@@ -809,8 +809,8 @@
       "respuesta": "La expedición explora el área norte del lago Menéndez en embarcación. Después de la caminata inicial de unos 2.000 metros hasta Puerto Chucao se navega hasta Puerto Sagrario, donde se desembarca para conocer el alerzal milenario; de ahí se vuelve a embarcar hacia Puerto Nuevo, donde empieza la segunda parte, el ascenso al glaciar Torrecillas, y al terminar el trekking la embarcación traslada de regreso a Puerto Chucao."
     },
     {
-      "pregunta": "¿Qué dificultad tiene la parte del glaciar?",
-      "respuesta": "El ascenso al glaciar Torrecillas es de dificultad alta y lleva unas dos horas: arranca en bosque valdiviano y sigue un arroyo de montaña hasta su naciente, la Laguna del Antiguo, al pie del glaciar."
+      "pregunta": "¿Qué exigencia física tiene la expedición completa?",
+      "respuesta": "Es la salida más exigente del área norte del lago Menéndez, porque encadena en un mismo día la caminata inicial de unos 2.000 metros hasta Puerto Chucao, el recorrido del alerzal en Puerto Sagrario y, sobre el final, el ascenso al glaciar, que es de dificultad alta y lleva unas dos horas."
     },
     {
       "pregunta": "¿Qué hay que llevar para la expedición?",
@@ -1189,8 +1189,8 @@
       "respuesta": "Siete variedades de peonías, además de una gran variedad de flores y plantas que forman un diseño increíble en un marco natural ideal para la toma de fotos."
     },
     {
-      "pregunta": "¿Hay que pagar aparte la entrada al campo de peonías?",
-      "respuesta": "No. La excursión incluye los ingresos a las Cascadas Nant y Fall, a las Viñas Nant y Fall y al Campo de Peonías, además del traslado desde Esquel y Trevelin, los seguros y el guía profesional en español."
+      "pregunta": "¿Se visitan las viñas en la misma salida?",
+      "respuesta": "Sí: el recorrido cierra en las Viñas Nant y Fall, un emprendimiento familiar que fue pionero en elaborar vino en el Valle de Trevelin."
     }
   ],
   "ruta-galesa-medio-dia-con-visita-al-campo-de-tulipanes": [
@@ -1203,8 +1203,8 @@
       "respuesta": "Primero Trevelin, el pueblo del Molino, donde se visualiza la plaza principal; después la zona de las Cascadas Nant y Fall; luego el Campo de Tulipanes, que florece en octubre; y por último las Viñas Nant y Fall."
     },
     {
-      "pregunta": "¿Qué cubre la tarifa?",
-      "respuesta": "La tarifa cubre los ingresos a las Cascadas Nant y Fall, a las Viñas Nant y Fall y al campo de tulipanes, y también el traslado desde Esquel y Trevelin, los seguros y el guía profesional en español."
+      "pregunta": "¿Por qué camino se hace el recorrido?",
+      "respuesta": "Por la Ruta 259, el camino que une Esquel con Trevelin y sigue hasta el límite con Chile."
     }
   ],
   "mini-ski-week-3-noches-de-alojamiento-base-doble-triple-cuadruple": [
@@ -1365,6 +1365,170 @@
     {
       "pregunta": "¿Qué días hay sushi y merienda?",
       "respuesta": "Los jueves hay barra libre de sushi y los fines de semana la merienda se sirve en formato degustación libre. Las reservas se hacen en inrestaurante.com.ar y conviene pedir mesa junto al ventanal, sobre todo para la cena o un trago al atardecer."
+    }
+  ],
+  "super-magic": [
+    {
+      "pregunta": "¿Dónde queda Super Magic y en qué horario abre?",
+      "respuesta": "Está en Soberanía Nacional 140, dentro del Carrefour de Trelew, y abre desde el mediodía hasta las 21:30. Es el único salón de juegos de la ciudad con estas características: combina el sector de juegos para chicos con un patio de comidas en el mismo lugar."
+    },
+    {
+      "pregunta": "¿Hasta qué edad pueden usar los juegos los chicos?",
+      "respuesta": "El sector de juegos está diseñado para chicos de hasta 10 años. Tiene laberinto e inflable para los más aventureros, una plaza blanda cuidada y segura para los más chiquitos, y una sala de lectura con espacio de esparcimiento para los momentos más tranquilos."
+    },
+    {
+      "pregunta": "¿Qué se puede comer mientras los chicos juegan?",
+      "respuesta": "El patio de comidas sirve almuerzo, merienda y cena. Entre lo salado hay hamburguesas, pizzas, lomos, sándwiches, tostados y ensaladas frescas; para el café y la merienda, cafetería completa con jugos, licuados y la especialidad de la casa, la variedad de waffles dulces."
+    }
+  ],
+  "blest-cerveceria": [
+    {
+      "pregunta": "¿Dónde queda Cervecería Blest en Trelew y qué días abre?",
+      "respuesta": "Está en Gales 255, en pleno centro de la ciudad y de fácil acceso. Abre de martes a sábados desde las 19:00 y los domingos desde las 19:30."
+    },
+    {
+      "pregunta": "¿A qué hora es el happy hour?",
+      "respuesta": "El happy hour va de 19:00 a 21:00, justo al abrir, así que funciona tanto para el after office como para arrancar la noche."
+    },
+    {
+      "pregunta": "¿Qué se puede comer además de tomar cerveza?",
+      "respuesta": "Las canillas tienen variedad de estilos, desde las clásicas y refrescantes hasta las más intensas y lupuladas, y la cocina está pensada para maridarlas: hamburguesas imponentes, tablas para compartir, pizzas y picoteos. Blest es uno de los pioneros de la cerveza artesanal en la Patagonia y sus recetas son premiadas."
+    }
+  ],
+  "cantina-marcelino": [
+    {
+      "pregunta": "¿Dónde queda Cantina Marcelino?",
+      "respuesta": "Está en Av. Marcelino González 2474, en la zona del puerto de Rawson, muy cerca de Playa Unión. Es una parada clásica para comer frutos de mar con el ambiente portuario alrededor."
+    },
+    {
+      "pregunta": "¿Qué platos de mar tiene la carta?",
+      "respuesta": "Las especialidades son las paellas, las cazuelas, el pescado del día, los langostinos a la plancha y las ostras gratinadas. La cocina trabaja con materia prima de la pesca local y recetas de tradición pesquera."
+    },
+    {
+      "pregunta": "¿Hay opciones para compartir en grupo o en familia?",
+      "respuesta": "Sí: las picadas de mar son el plato pensado para compartir con amigos o en familia, y los platos de la casa son abundantes."
+    }
+  ],
+  "jyglo-bar": [
+    {
+      "pregunta": "¿Dónde queda Jyglo Bar y a qué hora es el happy hour?",
+      "respuesta": "Está en Belgrano 320, en Trelew, y el happy hour va de 17:00 a 20:30, así que es de los pocos que arrancan temprano a la tarde."
+    },
+    {
+      "pregunta": "¿Cuántas canillas de cerveza tiene?",
+      "respuesta": "Tiene 16 canillas con variedades seleccionadas de distintas cervecerías de Argentina, además de estilos propios de la casa."
+    },
+    {
+      "pregunta": "¿Qué se puede comer en Jyglo?",
+      "respuesta": "La carta va de montaditos y tapas para compartir a un menú ejecutivo, y la barra suma cócteles clásicos. El ambiente es relajado, con música, y es un buen lugar para cerrar el día antes de seguir viaje."
+    }
+  ],
+  "fidel-cafe-concert": [
+    {
+      "pregunta": "¿Dónde queda Fidel Café Concert y qué tiene de distinto?",
+      "respuesta": "Está en Fontana 432, en pleno centro de Trelew. No es sólo un lugar para comer: es un café concert, un espacio pensado a la vez para el público y para los artistas de la zona, con un salón cálido y prolijo."
+    },
+    {
+      "pregunta": "¿Hay música en vivo?",
+      "respuesta": "Sí, y es lo que define al lugar. El protagonista del salón es un imponente piano de cola, y desde ahí salen las noches de música en vivo: shows instrumentales y presentaciones de artistas locales y regionales."
+    },
+    {
+      "pregunta": "¿De dónde viene el nombre del lugar?",
+      "respuesta": "Es un proyecto de la familia Tolosa, que lo creó en homenaje a su abuelo Fidel. De ahí viene el carácter del espacio, pensado como un refugio cálido antes que como un salón comercial."
+    }
+  ],
+  "bulevu": [
+    {
+      "pregunta": "¿Dónde queda Bulevú en Trelew?",
+      "respuesta": "Está en San Martín 412, en el centro de Trelew."
+    },
+    {
+      "pregunta": "¿Cómo es el ambiente?",
+      "respuesta": "Es un salón retro y vintage, climatizado, con una decoración cuidada en el detalle: vajilla de calidad y flores naturales que se renuevan continuamente. La idea del lugar es esa atmósfera nostálgica y cálida."
+    },
+    {
+      "pregunta": "¿En qué momentos del día atiende?",
+      "respuesta": "Funciona todo el día y la carta está armada para cada momento: desayunos, meriendas, almuerzos y cenas, desde el café de la mañana hasta platos más sofisticados para cerrar la noche."
+    }
+  ],
+  "maximino-bistro-cafe": [
+    {
+      "pregunta": "¿Dónde queda Maximino?",
+      "respuesta": "Está en Belgrano 374, en Trelew, a media cuadra de la zona céntrica del valle."
+    },
+    {
+      "pregunta": "¿Qué se puede desayunar o merendar?",
+      "respuesta": "La propuesta de cafetería tiene una variedad alta de exquisiteces artesanales, dulces y saladas, varias de ellas en porciones pensadas para compartir. Es un lugar para arrancar el día o cortar la tarde."
+    },
+    {
+      "pregunta": "¿Sirve también para almorzar o cenar?",
+      "respuesta": "Sí: además de desayunos y meriendas tiene menú variado con almuerzos, cena y menú ejecutivo."
+    }
+  ],
+  "roselli-pizza-bar": [
+    {
+      "pregunta": "¿Dónde queda Roselli Pizza Bar?",
+      "respuesta": "Está en Italia 308, en Trelew. Es una de las pizzerías tradicionales de la ciudad."
+    },
+    {
+      "pregunta": "¿Cuál es la especialidad de la casa?",
+      "respuesta": "Las pizzas a la piedra, con masa trabajada, ingredientes de máxima calidad y una variedad amplia de sabores. Para quien busca otra cosa, también hay una selección de pastas caseras."
+    },
+    {
+      "pregunta": "¿Sirve para ir en familia o con amigos?",
+      "respuesta": "Sí: es una pizzería tradicional de la ciudad, con un salón agradable y atención cuidada, pensada para compartir la mesa en familia o con amigos. Es uno de los clásicos elegidos del valle."
+    }
+  ],
+  "genesis-resto-bar": [
+    {
+      "pregunta": "¿Dónde queda Génesis Resto Bar?",
+      "respuesta": "Está en Belgrano 350, en pleno centro de Trelew y justo al lado del cine."
+    },
+    {
+      "pregunta": "¿Se puede ir antes o después del cine?",
+      "respuesta": "Sí, y es uno de los usos más habituales del lugar justamente por estar pegado a la sala: sirve para cenar antes de la función o para seguir la charla después."
+    },
+    {
+      "pregunta": "¿Qué propuesta tiene la carta?",
+      "respuesta": "Hay un menú con platos variados y una barra con tragos. El lugar es un emblema tradicional de Trelew, con buena música y un ambiente familiar."
+    }
+  ],
+  "delicias-de-la-fuente-cafe": [
+    {
+      "pregunta": "¿Dónde queda Delicias de la Fuente Café?",
+      "respuesta": "Está en Pellegrini 2484, en Trelew, a unas cuadras del centro. Es una parada habitual para quien está de paso por el valle."
+    },
+    {
+      "pregunta": "¿Qué es lo que mejor hacen?",
+      "respuesta": "La alta pastelería: es su especialidad y la razón por la que se los reconoce como una de las mejores cafeterías del valle. Trabajan con calidad artesanal y tienen una variedad amplia de piezas dulces."
+    },
+    {
+      "pregunta": "¿Cómo es el lugar para sentarse a tomar un café?",
+      "respuesta": "El salón es cálido y moderno, pensado para quedarse: sirve tanto para una parada corta si se está de paso por el valle como para una merienda sin apuro."
+    }
+  ],
+  "sugar": [
+    {
+      "pregunta": "¿Dónde queda Sugar en Trelew?",
+      "respuesta": "Está en 25 de Mayo 247, en pleno centro de la ciudad y frente a la plaza principal."
+    },
+    {
+      "pregunta": "¿Qué tipo de restaurante es?",
+      "respuesta": "Es un restaurante gourmet, pensado para paladares exigentes, que combina productos de alta calidad con un servicio cuidado. Es uno de los emblemas gastronómicos de Trelew."
+    }
+  ],
+  "alojamiento": [
+    {
+      "pregunta": "¿Para qué tipo de huésped está pensado el Hotel Gema?",
+      "respuesta": "Para grupos: tiene espacios preparados para equipos de trabajo, delegaciones, grupos turísticos y eventos corporativos en Comodoro Rivadavia, con atención personalizada. Funciona tanto para una reunión de negocios o una capacitación como para una escapada grupal."
+    },
+    {
+      "pregunta": "¿Qué servicios tiene el hotel además de la habitación?",
+      "respuesta": "La estadía incluye desayuno, y el hotel sirve almuerzos y cenas. También tiene gimnasio, así que la gastronomía y la actividad física quedan resueltas en el mismo lugar."
+    },
+    {
+      "pregunta": "¿Tiene condiciones especiales para empresas y grupos?",
+      "respuesta": "Sí, el hotel maneja tarifas especiales para empresas y grupos, que se consultan directamente con ellos según la cantidad de personas y las noches."
     }
   ]
 }

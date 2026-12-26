@@ -1530,5 +1530,75 @@
       "pregunta": "¿Tiene condiciones especiales para empresas y grupos?",
       "respuesta": "Sí, el hotel maneja tarifas especiales para empresas y grupos, que se consultan directamente con ellos según la cantidad de personas y las noches."
     }
+  ],
+  "habitacion-matrimonial-superior": [
+    {
+      "pregunta": "¿Para cuántas personas es la Habitación Matrimonial Superior del AGUADA HOTEL?",
+      "respuesta": "Para dos: tiene una amplia cama matrimonial y está pensada como refugio de pareja, tanto para una escapada especial como para un viaje de descanso, con privacidad y silencio."
+    },
+    {
+      "pregunta": "¿El baño tiene bañera o ducha?",
+      "respuesta": "Tiene bañera. El baño es completo, con inodoro, bidet y bañera, y se llega a él por un antebaño que separa el dormitorio del baño."
+    },
+    {
+      "pregunta": "¿En qué ciudad está el hotel?",
+      "respuesta": "En Trelew, Chubut, el punto desde el que se sale a Punta Tombo, Gaiman y el valle inferior del río Chubut."
+    }
+  ],
+  "habitacion-triple-twin-superior": [
+    {
+      "pregunta": "¿Cuántas camas tiene la Habitación Triple Twin Superior?",
+      "respuesta": "Tres camas individuales, una por huésped, para que cada uno descanse por su cuenta. Es la opción del hotel para tres personas que no quieren compartir cama."
+    },
+    {
+      "pregunta": "¿Qué equipamiento trae la habitación?",
+      "respuesta": "Frigobar y Smart TV dentro del cuarto, más un antebaño y un baño privado completo con inodoro, bidet y bañera."
+    },
+    {
+      "pregunta": "¿Sirve para una familia o para un grupo de trabajo?",
+      "respuesta": "Para las dos cosas: está concebida para familias y para equipos de trabajo que viajan juntos y buscan amplitud, por el espacio del ambiente y por las tres camas separadas."
+    }
+  ],
+  "alquiler-equipo-de-ski-por-1-dia": [
+    {
+      "pregunta": "¿Qué incluye el alquiler de equipo de ski?",
+      "respuesta": "Tabla de esquí, bastones, botas de esquí y casco. Es el equipo completo para subir al centro de esquí: lo único que hay que llevar es la ropa de nieve."
+    },
+    {
+      "pregunta": "¿Cómo se coordinan los talles y cuándo se prueba el equipo?",
+      "respuesta": "Una vez hecha la reserva se contactan para coordinar los talles, y el equipo se prueba la tarde anterior a subir al centro de esquí, para asegurarse de que todo calce bien antes de la jornada."
+    },
+    {
+      "pregunta": "¿Cuánto tiempo cubre el alquiler por un día?",
+      "respuesta": "Una jornada de esquí completa, de unas ocho horas aproximadamente, con retiro en Esquel."
+    }
+  ],
+  "alquiler-equipo-de-snowboard-por-3-dias": [
+    {
+      "pregunta": "¿El equipo de snowboard trae bastones?",
+      "respuesta": "No, y no hacen falta: el equipo de snowboard son la tabla, las botas de snowboard y el casco. Los bastones van con el equipo de esquí, que es el otro alquiler."
+    },
+    {
+      "pregunta": "¿Los tres días tienen que ser seguidos?",
+      "respuesta": "Sí, el alquiler es por tres días consecutivos, así que conviene reservarlo para los días en que ya está definido subir al cerro."
+    }
+  ],
+  "valle-de-cholila": [
+    {
+      "pregunta": "¿Qué lagos y ríos se conocen en la excursión al Valle de Cholila?",
+      "respuesta": "Se conoce el lago Mosquito —también llamado Pellegrini—, el río Carrileufú con su color verde y el lago Cholila. En el camino se atraviesan los valles de El Cajón, El Rincón, Rivadavia y El Blanco."
+    },
+    {
+      "pregunta": "¿Cuánto dura el paseo y desde dónde sale?",
+      "respuesta": "Dura unas ocho horas y sale del valle de Esquel: se entra a la estepa bordeando el Cordón Montañoso de Esquel y se sigue por la Ruta 40 hasta la Estancia Leleque."
+    },
+    {
+      "pregunta": "¿Se pasa por las vías de La Trochita?",
+      "respuesta": "Sí, el recorrido cruza las vías del Viejo Expreso Patagónico y visita la estación Leleque, parte del trazado que hacía el tren de trocha angosta hacia El Maitén y Ingeniero Jacobacci."
+    },
+    {
+      "pregunta": "¿Qué tiene que ver Butch Cassidy con Cholila?",
+      "respuesta": "En Cholila se visita la cabaña donde vivieron Butch Cassidy y Sundance Kid, y en el Museo Leleque se cuenta parte de los negocios que la banda hacía en la zona como grandes hacendados. La tarde cierra en el Bar Museo La Legal, con objetos antiguos y una merienda."
+    }
   ]
 }

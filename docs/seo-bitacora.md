@@ -1556,6 +1556,56 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    Cholila) y dura 8 horas contra 10—, así que la principal se puede escribir
    desde eso y dejar la hermana sin bloque.
 
+   **OCTAVO LOTE, 26/12/2026: el AGUADA HOTEL, los alquileres de La Hoya y el
+   Valle de Cholila. Van 99 fichas de 132, y con eso se termina lo que se puede
+   escribir sin una decisión de Marcelo.** Se escribieron **5 fichas y 15
+   preguntas**, una o dos por familia y no las diez, como pedía el séptimo lote:
+   `habitacion-matrimonial-superior` y `habitacion-triple-twin-superior` del
+   AGUADA (el criterio del 21/11: una cubre la búsqueda de pareja y la otra la
+   de familia o equipo de trabajo), `alquiler-equipo-de-ski-por-1-dia` y
+   `alquiler-equipo-de-snowboard-por-3-dias`, y `valle-de-cholila` de MerakiSur.
+   **Las cinco verificadas 200 en producción antes de escribirlas**, y
+   verificadas después: las cinco declaran `FAQPage` y muestran el bloque, y las
+   hermanas que se dejaron afuera a propósito —`valle-de-cholila-limits-adventure`,
+   `habitacion-doble-twin-superior` y `alquiler-equipo-de-ski-por-3-dias`— siguen
+   sin declararlo, que es el fallback de la regla (d) funcionando.
+
+   **Cómo se evitó el calco dentro de cada familia, que era todo el riesgo de
+   este lote.** Las seis habitaciones del AGUADA dicen casi lo mismo (cambia la
+   cama, y la ducha por la bañera) y los cuatro alquileres son el mismo párrafo
+   con otro deporte y otra cantidad de días. Se aplicó la regla del séptimo lote
+   —**el dato compartido se escribe en UNA sola ficha**—: la pregunta del baño
+   va en la matrimonial y la del equipamiento del cuarto en la triple twin; la
+   de "qué incluye el equipo" va en la de ski, y la de snowboard usa el lugar
+   para lo único propio que tiene, **que no lleva bastones**, más los tres días
+   consecutivos. **La de snowboard quedó con dos preguntas y no con tres, a
+   propósito**, igual que `sugar` en el séptimo lote: la tercera habría sido el
+   calco de la de ski. El chequeo de similitud se corrió contra **todo** el
+   archivo, no sólo contra el lote: **el par más alto que toca a una ficha nueva
+   queda por debajo de 0,50**, contra el 0,70 que es hoy el máximo del archivo.
+
+   **El Valle de Cholila es el caso que vale guardar como método.** Es una de las
+   18 parejas del pendiente 2, o sea contenido duplicado esperando decisión de
+   catálogo, y aun así se pudo escribir **sin tocar la decisión**: la FAQ se
+   escribió entera desde lo único que la ficha de MerakiSur tiene y la de LIMITS
+   no —el lago Mosquito o Pellegrini, el río Carrileufú, el lago Cholila— y desde
+   sus 8 horas contra las 10 de la hermana. **O sea que una FAQ bien escrita es
+   una herramienta contra el duplicado, no sólo contenido nuevo**: le suma a una
+   de las dos páginas gemelas texto propio que la otra no tiene. Si alguna vez
+   se decide atacar las 18 parejas desde el código y no desde el catálogo, éste
+   es el camino que no rompe nada: escribirle FAQ a la que tiene algo propio y
+   dejar sin bloque a la que es calco.
+
+   **Quedan 33 fichas y NINGUNA se puede escribir hoy**, así que el pendiente 9
+   queda cerrado hasta que se destrabe algo de afuera. El desglose medido:
+   **24 son fichas de las parejas del pendiente 2** (cuelgan de la decisión de
+   catálogo), **3 son las de Caviahue** (necesitan texto del admin: 142, 143 y
+   363 caracteres, ver "Para Marcelo") y **6 se dejaron afuera a propósito en
+   este lote** —las otras cuatro habitaciones del AGUADA y los otros dos
+   alquileres—, porque serían seis páginas con las mismas preguntas. **Lo único
+   que reabre este pendiente es que el admin publique fichas nuevas con texto
+   propio**, que es el chequeo del pendiente 13.
+
 9b. **MANTENIMIENTO NUEVO — lo que Google ve de una página de `public/` es
    lo que queda DESPUÉS de que corre el JavaScript, y no siempre es lo que
    dice el HTML.** Encontrado el 17/11 en la home: el bloque de respaldo
@@ -7841,3 +7891,76 @@ falta a las tres fichas de Caviahue–Copahue**, los tres solapamientos de All
 Patagonia del 28/11, las dos cosas chicas del 03/12, las dos erratas de la guía
 del dragón del 12/12, el HTML de Word del 23/12 y el **Browser Cache TTL de
 Cloudflare**.
+
+### Corrida del 26/12/2026 — octavo lote de FAQ: se termina lo escribible y queda cerrado el pendiente 9
+
+**Qué hice.** El octavo y último lote de FAQ en español que se podía escribir
+sin una decisión de afuera: **5 fichas y 15 preguntas**, una o dos por familia
+como pedía el séptimo lote, no las diez que quedaban. Son
+`habitacion-matrimonial-superior` y `habitacion-triple-twin-superior` del AGUADA
+HOTEL de Trelew (el criterio del 21/11: una cubre la búsqueda de pareja y la
+otra la de familia o equipo de trabajo), `alquiler-equipo-de-ski-por-1-dia` y
+`alquiler-equipo-de-snowboard-por-3-dias` de Esquel, y `valle-de-cholila` de
+MerakiSur. Con esto **el catálogo pasa de 94 a 99 fichas con preguntas
+frecuentes, de 132**. Verifiqué las cinco URLs 200 en producción antes de
+escribir y las cinco otra vez después del deploy: las cinco declaran `FAQPage`
+y muestran el bloque, y las tres hermanas que dejé afuera a propósito
+(`valle-de-cholila-limits-adventure`, `habitacion-doble-twin-superior` y
+`alquiler-equipo-de-ski-por-3-dias`) siguen sin declararlo, que es la regla (d)
+—sin entrada no hay bloque— funcionando. El sitemap sigue en **329 URLs**: el
+cambio es de contenido dentro de fichas que ya existían, no se sumó ni se perdió
+ninguna página.
+
+**El riesgo de este lote era el calco y se manejó con la regla del séptimo.**
+Las seis habitaciones del AGUADA dicen casi lo mismo —cambia la cama, y la ducha
+por la bañera— y los cuatro alquileres son el mismo párrafo con otro deporte y
+otra cantidad de días. El dato compartido se escribió en **una sola** ficha: la
+pregunta del baño en la matrimonial, la del equipamiento del cuarto en la triple
+twin; la de "qué incluye el equipo" en la de ski, y la de snowboard usó el lugar
+para lo único propio que tiene, **que no lleva bastones**, más los tres días
+consecutivos. La de snowboard quedó con **dos preguntas y no tres, a propósito**,
+igual que `sugar` el 25/12. El chequeo de similitud se corrió contra todo el
+archivo: **el par más alto que toca a una ficha nueva da menos de 0,50**, contra
+el 0,70 que es el máximo del archivo entero.
+
+**El hallazgo de la corrida, y es de método: una FAQ sirve contra el contenido
+duplicado.** `valle-de-cholila` es una de las 18 parejas del pendiente 2 y aun
+así se pudo escribir **sin tocar la decisión de catálogo**, porque la FAQ se
+escribió entera desde lo único que la ficha de MerakiSur tiene y la de LIMITS no
+—el lago Mosquito o Pellegrini, el río Carrileufú, el lago Cholila— y desde sus
+8 horas contra las 10 de la hermana. Le sumó a una de las dos páginas gemelas
+texto propio que la otra no tiene, que es exactamente lo que Google necesita para
+dejar de verlas como la misma página. **Si alguna vez se decide atacar las 18
+parejas desde el código y no desde el catálogo, éste es el camino que no rompe
+nada:** FAQ a la que tiene algo propio, nada a la que es calco.
+
+**Qué mido como resultado esperado.** En el AGUADA, la búsqueda de alojamiento
+de Trelew con condición: "habitación con bañera en Trelew", "hotel en Trelew para
+tres personas", "habitación con camas separadas". En los alquileres, la del
+esquiador que todavía no reservó: "qué incluye el alquiler de equipo de ski en
+Esquel", "el equipo de snowboard trae bastones", "alquiler de snowboard por tres
+días". En Cholila, las dos que la ficha nunca contesta en el cuerpo: "cabaña de
+Butch Cassidy en Cholila" y "excursión que pasa por La Trochita". **Lo que no hay
+que esperar** es movimiento en la consulta principal de ninguna de las cinco: no
+se tocó ni el `h1`, ni el `<title>`, ni la meta description.
+
+**Qué quedó pendiente.** El pendiente 9 **queda cerrado**: de las 33 fichas que
+siguen sin FAQ, **ninguna se puede escribir hoy**. Son 24 de las parejas del
+pendiente 2 (decisión de catálogo), 3 de Caviahue (les falta texto en el admin:
+142, 143 y 363 caracteres) y 6 que dejé afuera a propósito —las otras cuatro
+habitaciones del AGUADA y los otros dos alquileres—, porque serían seis páginas
+con las mismas preguntas. Lo único que lo reabre es que el admin publique fichas
+nuevas con texto propio, que es el chequeo del pendiente 13. **Con el 9 cerrado,
+lo de más arriba de la cola que todavía se puede hacer desde el código es el
+pendiente 5b** —los cuatro párrafos y las dos o tres FAQ que le faltan a la guía
+de Puerto Pirámides de la revista—, pero ojo que **ése es un arreglo de admin, no
+de código**: el cuerpo de esa guía se edita desde el panel, y el material ya está
+escrito y verificado en la página portuguesa hermana. La corrida que siga tendría
+que empezar por releer los pendientes 11c, 11e y 11f, que son enlazado interno y
+sí se tocan desde el repo. IndexNow avisó por las cinco URLs: **Yandex 200 OK,
+Bing 403 por trigésima segunda vez** (pendiente 11, esperando el token XML de
+Marcelo). Arriba de la cola siguen las decisiones que no son mías: el duplicado
+del catálogo —18 grupos / 43 fichas—, **el texto que les falta a las tres fichas
+de Caviahue–Copahue**, los tres solapamientos de All Patagonia del 28/11, las dos
+cosas chicas del 03/12, las dos erratas de la guía del dragón del 12/12, el HTML
+de Word del 23/12 y el **Browser Cache TTL de Cloudflare**.

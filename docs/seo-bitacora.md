@@ -2154,6 +2154,25 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    `/que-hacer-patagonia/`. **Recomendación: hacerlo de yapa dentro de otra
    corrida, no como trabajo propio**, y no forzar ningún enlace más que esos.
 
+   **CERRADO el 27/12/2026, y la recomendación se cumplió al pie de la letra.**
+   `/que-comer-patagonia/` pasó de **cero enlaces a la revista a ocho**, en 6 de
+   sus 34 fichas, hechos de yapa dentro de la corrida del 11f y con el molde
+   `Para leer:` del calendario de fauna (ver "Hecho" del 27/12). Los ganchos
+   salieron todos de lo que la ficha dice: centolla → canal Beagle; mariscos del
+   Golfo Nuevo → Puerto Madryn y Cabo Dos Bahías (la ficha nombra Camarones);
+   sal marina y recorrida por las salinas → istmo Carlos Ameghino y Península
+   Valdés; trucha ahumada de arroyo → pesca con mosca en el río Senguer; frutos
+   finos → Parque Nacional Lago Puelo. **Aparecieron dos ganchos que este
+   pendiente no había visto** —la pesca del Senguer por la trucha de arroyo y el
+   Lago Puelo por la fruta fina de El Hoyo—, y son justamente dos de las siete
+   guías enlazadas que recibían **un solo enlace en todo el sitio**. El té galés
+   y el cordero quedaron sin enlace a propósito: ninguna guía habla de ellos.
+   **A diferencia de `/calendario-fauna/`, esta página no tiene generador de
+   HTML en el admin** (su array `GASTRO` vive adentro del HTML y no hay botón
+   que regenere `#fichas`), así que los enlaces escritos en el HTML no se
+   pierden; lo que sigue valiendo es el pendiente 14, que pide regenerar
+   `src/data/gastronomia-es.json` si alguna vez se toca el array.
+
 11f. **NUEVO — 12 de las 95 fichas en portugués no reciben enlace desde
    ninguna de las 11 páginas informativas de `/pt-br/`.** Medido el 19/12
    cruzando contra producción los `href="/pt-br/experiencias/<slug>/"` de las
@@ -2189,6 +2208,61 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    Colorada y la observación de aves de Los Alerces y Piedra Parada**, que
    son actividades propias y no calcos. Las tres de la ruta galesa cuelgan de
    la decisión de catálogo del pendiente 4.
+
+   **CERRADO el 27/12/2026: entraron las tres que valían y la cuarta resultó un
+   calco.** `/pt-br/o-que-fazer-em-esquel-e-trevelin/` pasó de **32 a 35 fichas
+   pt enlazadas** y el barrido bajó de **12 a 9** (ver "Hecho" del 27/12). Las
+   tres son el vuelo panorámico de Trevelin, las cabalgatas familiares de Esquel
+   y la observación de aves de día entero en Los Alerces y Piedra Parada, cada
+   una con su media frase en el texto del bloque que la aloja, para que el
+   enlace llegue con la palabra con la que se busca (*voo panorâmico*,
+   *observação de pássaros*). **La cuarta que este pendiente proponía —el
+   turismo ancestral de Sierra Colorada— NO se enlazó, y conviene dejar escrito
+   por qué:** `turismo-ancestral-sierra-colorada-y-lago-rosario` es el **calco**
+   de `turismo-ancestral-sierra-colorada-lago-rosario`, que ya estaba enlazada
+   en el bloque `cultura-ceu` de esa misma página — el mismo paseo del mismo
+   operador cargado por dos agencias, 1.665 y 1.737 caracteres que cuentan lo
+   mismo—. O sea que este pendiente, armado por cruce de slugs, **contaba como
+   "falta enlazar" algo que en realidad era un duplicado del pendiente 4**: la
+   lección para el próximo barrido de huecos es leer el texto antes de contar el
+   hueco. **De las 9 que quedan ninguna se puede hacer hoy:** cuatro son
+   alquiler de equipo y combos de nieve (valor bajo) y cuatro cuelgan de la
+   decisión de catálogo.
+
+11g. **NUEVO — 36 de las 132 fichas en español no reciben enlace desde ninguna
+   página que no sea otra ficha, y es el espejo en español del 11f.** Medido el
+   27/12 sobre el `dist` completo (305 páginas), cruzando las 132 fichas
+   publicadas contra los `href="/experiencias/<slug>/"` de **todas** las páginas
+   que no son fichas ni `/pt-br/`: 96 reciben al menos uno y **36 no reciben
+   ninguno**. No son huérfanas —les llega el enlace del listado `/experiencias/`
+   y el del bloque "seguí explorando la zona" de sus hermanas—, pero **no
+   reciben nada de las páginas con texto largo, datos estructurados y visitas**,
+   que es lo que el pendiente 3c vino a arreglar para las otras 96.
+   **De las 36, la mitad no se toca:** 16 son las variantes de ruta galesa,
+   tulipanes y peonías y los calcos de los pendientes 2 y 4 (decisión de
+   catálogo), 3 son las de Caviahue sin texto, y `navegacion-rio-grande-full-day`
+   es el duplicado de carga que hay que borrar en el admin.
+   **Las que sí se pueden enlazar hoy, agrupadas por la informativa que las
+   recibiría:** *(a)* **Ushuaia**, desde `/que-hacer-en-ushuaia/` —
+   `navegacion-canal-beagle-en-yate`, `navegacion-canal-beagle-lobos`,
+   `parque-nacional-tierra-del-fuego-con-tren` y
+   `trekking-laguna-esmeralda-all-patagonia`, las cuatro de All patagonia, que
+   son justamente las que el 28/11 quedaron sin traducir por pisarse con otras:
+   **en español el solapamiento es de catálogo y el enlace no lo empeora**, y la
+   página ya nombra el Beagle, el tren y la Esmeralda en su texto; y *(b)* **la
+   cordillera de Chubut**, desde `/esquel-trevelin` y
+   `/guias-de-viaje/esquel-trevelin/` — `expedicion-menendez-glaxiar` (el
+   alerzal, que es la visita más buscada del destino),
+   `paseos-aereos-y-de-bautismo`, `caminata-con-raquetas`,
+   `traslados-a-la-hoya-ida-y-vuelta-desde-esquel`,
+   `combo-2-dias-de-esqui-o-snowboard-con-traslado`,
+   `mini-ski-week-3-noches-de-alojamiento-base-doble-triple-cuadruple` y
+   `peonias-3-noches-de-alojamiento`. **Ojo con dos:** `alojamiento` es una
+   ficha con nombre genérico que conviene mirar en el admin antes de enlazarla,
+   y `expedicion-menendez-glaxiar` ya está enlazada desde la página **pt** de
+   Esquel pero no desde ninguna española, que es el desbalance al revés del
+   habitual. **Impacto esperado: medio-alto y barato**, porque es el mismo molde
+   del 3c y del 11c y las páginas que reparten ya existen. Una corrida.
 
 11d. **NUEVO — dos solapamientos en español entre una guía de la revista y una
    informativa, los dos descubiertos en el cruce del 12/12 y ninguno
@@ -2491,6 +2565,57 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **27/12/2026** — **Los dos últimos pendientes de enlazado interno que se
+  podían tocar desde el repo quedan cerrados: 11f (portugués) y 11e (español).**
+  *(a)* **Pendiente 11f.** `/pt-br/o-que-fazer-em-esquel-e-trevelin/` pasó de
+  **32 a 35 fichas pt enlazadas** y el barrido de fichas pt sin enlace desde
+  ninguna informativa portuguesa bajó de **12 a 9**. Las tres que entraron son
+  las que el pendiente marcaba como de valor real: el vuelo panorámico de
+  Trevelin (`voo-panoramico-trevelin-patagonia`, media hora desde el aeródromo,
+  por encima de los tulipanes y las peonías), las cabalgatas familiares de
+  Esquel (`cabalgatas-familiares-esquel`, aptas para principiantes y menores) y
+  la observación de aves de día entero en Los Alerces y Piedra Parada
+  (`observacao-de-passaros-dia-inteiro-los-alerces-e-piedra-parada`). A cada
+  una se le sumó además su media frase en el texto del bloque que la aloja, así
+  que el enlace llega con contexto y con la palabra con la que se busca
+  (*voo panorâmico*, *observação de pássaros*). **La cuarta que proponía el
+  pendiente NO se enlazó, y es el hallazgo de la corrida:**
+  `turismo-ancestral-sierra-colorada-y-lago-rosario` resultó ser el **calco**
+  de `turismo-ancestral-sierra-colorada-lago-rosario`, que ya estaba enlazada
+  en el bloque `cultura-ceu` de esa misma página — el mismo paseo del mismo
+  operador (la Ruka Küwu de Daniela, el guiso de maíz, los descendientes
+  mapuche-tehuelches de Sierra Colorada) cargado por dos agencias, 1.665 y
+  1.737 caracteres que dicen lo mismo con otras palabras—. Enlazar las dos
+  desde el mismo bloque era reforzar la competencia interna que esa página
+  evita por regla escrita desde el 10/11. **De las 9 que quedan no se puede
+  hacer ninguna hoy:** cuatro son alquiler de equipo de esquí y snowboard y
+  combos de nieve (valor bajo, dejadas afuera a propósito) y cuatro cuelgan de
+  la decisión de catálogo del pendiente 4 (las tres de ruta galesa y la portada-centro
+  de Los Alerces).
+  *(b)* **Pendiente 11e.** `/que-comer-patagonia/` pasó de **cero enlaces a la
+  revista a ocho**, repartidos en 6 de sus 34 fichas y **con el molde `Para
+  leer:` del calendario de fauna**: centolla fueguina → el canal Beagle;
+  mariscos del Golfo Nuevo → Puerto Madryn y Cabo Dos Bahías (Camarones, que la
+  propia ficha nombra); sal marina y recorrida por las salinas → el istmo
+  Carlos Ameghino y Península Valdés; trucha ahumada de arroyo → pesca con
+  mosca en el río Senguer; frutos finos → el Parque Nacional Lago Puelo.
+  **Los ocho salen de lo que la ficha dice, no de una asociación de tema**, y
+  no se forzó ninguno más: el té galés y el cordero al asador quedaron sin
+  enlace porque ninguna de las 59 guías habla de ellos, que es exactamente lo
+  que el pendiente recomendaba. Dos de las siete guías enlazadas —la pesca en
+  el río Senguer y el Parque Nacional Lago Puelo— **recibían un solo enlace en
+  todo el sitio** y ahora reciben dos.
+  **Verificado antes y después:** las siete URLs de guía responden 200 en
+  producción; el build completo compila 305 páginas; el barrido de enlaces
+  muertos sobre el `dist` da **cero** (las dos líneas que marca son plantillas
+  de JavaScript, no enlaces); el render con Playwright confirma que **los ocho
+  enlaces y las seis líneas sobreviven al montaje del JavaScript** de
+  `/que-comer-patagonia/`, que era la trampa del pendiente 9b; y en producción,
+  después del deploy, las seis líneas y las tres fichas pt están. **No se tocó
+  ni un enlace a `/patagonia-experiencias#tour/`, ni el diseño, ni la app.**
+  El sitemap sigue en **329 URLs**. IndexNow: Yandex 200/202, Bing 403 por
+  trigésima tercera vez (pendiente 11).
 
 - **24/12/2026** — **Las sueltas del noroeste de Chubut y el primer bloque
   gastronómico del catálogo estrenan preguntas frecuentes.** Sexto lote del
@@ -7964,3 +8089,81 @@ del catálogo —18 grupos / 43 fichas—, **el texto que les falta a las tres f
 de Caviahue–Copahue**, los tres solapamientos de All Patagonia del 28/11, las dos
 cosas chicas del 03/12, las dos erratas de la guía del dragón del 12/12, el HTML
 de Word del 23/12 y el **Browser Cache TTL de Cloudflare**.
+
+### 27/12/2026 — Se cierran los dos últimos pendientes de enlazado interno que tocaba el repo (11f y 11e), y aparece su espejo en español
+
+**Qué hice.** Los dos huecos de enlazado que el cierre del pendiente 9 dejó
+arriba de la cola, en una sola corrida porque el segundo era media hora de yapa.
+**El 11f**, que es el de Brasil: `/pt-br/o-que-fazer-em-esquel-e-trevelin/` —la
+página pt que más reparte— pasó de **32 a 35 fichas portuguesas enlazadas**, y
+el barrido de fichas pt que no reciben enlace desde ninguna de las 11
+informativas portuguesas bajó de **12 a 9**. Las tres que entraron son las que
+el pendiente marcaba como de valor real y no calco: el vuelo panorámico de
+Trevelin, las cabalgatas familiares de Esquel y la observación de aves de día
+entero en Los Alerces y Piedra Parada. A cada una le escribí además su media
+frase en el texto del bloque que la aloja, así el enlace no llega pelado y la
+página gana las palabras con las que el brasileño busca eso (*voo panorâmico*,
+*observação de pássaros*). **El 11e**: `/que-comer-patagonia/` pasó de **cero
+enlaces a la revista a ocho**, en 6 de sus 34 fichas, con el molde `Para leer:`
+que ya usa el calendario de fauna.
+
+**El hallazgo de la corrida, y es el de siempre dado vuelta: un hueco de
+enlazado que en realidad era un duplicado.** La cuarta ficha que el 11f pedía
+enlazar, `turismo-ancestral-sierra-colorada-y-lago-rosario`, **no se enlazó**:
+al leerle el texto resultó ser el calco de
+`turismo-ancestral-sierra-colorada-lago-rosario`, que ya estaba enlazada **en
+esa misma página**, en el bloque `cultura-ceu`. Es el mismo paseo del mismo
+operador —la Ruka Küwu de Daniela, el guiso de maíz, los descendientes
+mapuche-tehuelches— cargado por dos agencias: 1.665 y 1.737 caracteres que
+cuentan lo mismo con otras palabras. O sea que el barrido del 19/12, armado por
+cruce de slugs, contaba como "falta enlazar" algo que es del pendiente 4.
+**La regla que queda escrita: antes de tapar un hueco de enlazado, leer el texto
+de lo que se va a enlazar**, porque enlazar las dos caras de un duplicado desde
+la misma página es reforzar justo la competencia interna que esa página evita
+por regla desde el 10/11.
+
+**Lo nuevo que encontré, y es lo que más vale de la corrida: el pendiente 11g.**
+Midiendo el `dist` entero me pregunté si el hueco del 11f existía también en
+español, y existe y es más grande: **36 de las 132 fichas en español no reciben
+enlace desde ninguna página que no sea otra ficha**. No son huérfanas —les
+llega el listado y el bloque de hermanas— pero no reciben nada de las páginas
+con texto largo y visitas, que es exactamente lo que el 3c arregló para las
+otras 96. La mitad no se toca (variantes de ruta galesa, calcos, Caviahue, el
+duplicado de carga a borrar), pero **once se enlazan hoy desde páginas que ya
+existen**: cuatro de Ushuaia de All patagonia desde `/que-hacer-en-ushuaia/`
+—el Beagle en yate, el Beagle con lobos, el Parque Nacional con tren y el
+trekking a la Esmeralda, las tres cosas que el texto de esa página ya nombra— y
+siete de la cordillera desde `/esquel-trevelin` y `/guias-de-viaje/esquel-trevelin/`,
+entre ellas `expedicion-menendez-glaxiar`, que **está enlazada desde la página
+portuguesa de Esquel y desde ninguna española**: el desbalance al revés del
+habitual, y encima sobre el alerzal milenar, que es la visita más buscada del
+destino. Es el molde del 3c y del 11c, las páginas ya existen, y es una corrida.
+
+**Qué mido como resultado esperado.** En portugués, las tres consultas que las
+fichas nuevas ahora reciben con enlace y con contexto: "voo panorâmico
+Trevelin", "sobrevoo Patagônia", "cavalgada Esquel criança" y "observação de
+pássaros Los Alerces". En español, la gastronómica no va a moverse en su propia
+consulta —no se le tocó el `h1`, ni el `<title>`, ni la description— y no es lo
+que busco: lo que espero es que **las siete guías que ahora enlaza suban**, y en
+particular las dos que pasaron de un enlace a dos, la pesca con mosca del río
+Senguer y el Parque Nacional Lago Puelo, que son de las 16 notas que reciben un
+único enlace en todo el sitio.
+
+**Qué quedó pendiente.** Los pendientes **11f y 11e quedan cerrados**: de las 9
+fichas pt que siguen sin enlace, cuatro son alquiler de equipo y combos de nieve
+(valor bajo, dejadas afuera a propósito) y cuatro cuelgan de la decisión de
+catálogo; y en la gastronómica no hay un noveno gancho honesto —los 34 bloques
+son platos y productos, las 59 guías son lugares, y el té galés y el cordero no
+tienen nota que los cuente—. **Lo de más arriba de la cola que se puede hacer
+desde el código es ahora el 11g**, con las once fichas españolas ya listadas y
+agrupadas por la página que las recibiría. Detrás sigue el **5b**, que es
+arreglo de admin y no de código (los cuatro párrafos y las FAQ que le faltan a
+la guía de Puerto Pirámides de la revista, con el material ya escrito en la
+página portuguesa hermana). IndexNow avisó por las dos URLs: **Yandex 200/202,
+Bing 403 por trigésima tercera vez** (pendiente 11, esperando el token XML de
+Marcelo). Arriba de todo siguen las decisiones que no son mías: el duplicado del
+catálogo —18 grupos y 43 fichas, que esta corrida volvió a tropezar de frente—,
+**el texto que les falta a las tres fichas de Caviahue–Copahue**, los tres
+solapamientos de All patagonia del 28/11, las dos cosas chicas del 03/12, las
+dos erratas de la guía del dragón del 12/12, el HTML de Word del 23/12 y el
+**Browser Cache TTL de Cloudflare**.

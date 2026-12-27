@@ -20,6 +20,14 @@
 // cada grupo de fichas duplicadas de "Para Marcelo", para no reforzar la
 // competencia interna. No toca precios, ni el botón de reserva, ni el checkout.
 //
+// 27/12/2026 (pendiente 11f): se sumaron tres fichas pt que no recibían
+// enlace desde ninguna informativa portuguesa — el vuelo panorámico de Trevelin,
+// las cabalgatas familiares de Esquel y la observación de aves de día entero.
+// La cuarta que proponía el pendiente, turismo-ancestral-sierra-colorada-Y-lago-rosario,
+// NO se enlazó a propósito: es el calco de la que ya está en el bloque cultura-ceu
+// (mismo texto del mismo operador cargado por dos agencias), y enlazar las dos
+// sería reforzar la competencia interna que esta misma página evita por regla.
+//
 // hreflang recíproco con /esquel-trevelin: los tres <link rel="alternate">
 // se agregaron a mano al <head> de public/esquel-trevelin.html.
 // ─────────────────────────────────────────────────────────────
@@ -63,16 +71,16 @@ const BLOQUES = [
     etiqueta: 'Setembro a dezembro',
     titulo: 'Os campos de tulipas e as peônias de Trevelin',
     texto:
-      'Entre meados de setembro e meados de outubro os campos de Trevelin se cobrem de centenas de milhares de tulipas de todas as cores, com a cordilheira ainda nevada no fundo — é a floração mais fotografada da Patagônia e dura poucas semanas, então a data manda. Em dezembro vêm as peônias, que florescem em quantidade parecida e quase ninguém de fora conhece. As duas se visitam dentro do passeio de Trevelin ou da rota galesa, sem dia extra, e as datas mudam um pouco a cada temporada conforme o inverno.',
-    fichas: paseos('trevelin-full-day-con-visita-al-campo-de-tulipanes', 'ruta-galesa-medio-dia-con-visita-al-campo-de-tulipanes', 'trevelin-full-day-con-visita-al-campo-de-peonias', 'peonias-3-noches-de-alojamiento'),
+      'Entre meados de setembro e meados de outubro os campos de Trevelin se cobrem de centenas de milhares de tulipas de todas as cores, com a cordilheira ainda nevada no fundo — é a floração mais fotografada da Patagônia e dura poucas semanas, então a data manda. Em dezembro vêm as peônias, que florescem em quantidade parecida e quase ninguém de fora conhece. As duas se visitam dentro do passeio de Trevelin ou da rota galesa, sem dia extra, e as datas mudam um pouco a cada temporada conforme o inverno. Quem quiser ver os campos de outro ângulo tem o voo panorâmico: meia hora saindo do aeródromo de Trevelin, por cima das tulipas em outubro, das peônias em dezembro, das cascatas Nant y Fall e da represa de Futaleufú.',
+    fichas: paseos('trevelin-full-day-con-visita-al-campo-de-tulipanes', 'ruta-galesa-medio-dia-con-visita-al-campo-de-tulipanes', 'trevelin-full-day-con-visita-al-campo-de-peonias', 'peonias-3-noches-de-alojamiento', 'paseos-aereos-y-de-bautismo'),
   },
   {
     id: 'esquel',
     etiqueta: 'Todo o ano',
     titulo: 'Esquel, La Trochita e os arredores',
     texto:
-      'Esquel é a cidade-base: tem aeroporto, hotéis, restaurantes e as agências, e de lá sai tudo. Na própria cidade está La Trochita, o Viejo Expreso Patagónico — um trem a vapor de bitola estreita de 1945 que ainda circula até a estação de Nahuel Pan, e que inspirou "O Expresso da Patagônia" de Paul Theroux. Em meia manhã se fazem os miradouros panorâmicos da cidade, a Laguna La Zeta com observação de pássaros, cavalgadas no campo, bicicleta e canopy. É o que se encaixa no dia de chegada ou de partida, quando não dá tempo de um passeio de dia inteiro.',
-    fichas: paseos('panoramicas-de-esquel', 'cabalgatas-en-esquel', 'bird-watching-half-day', 'alquiler-de-bicicletas', 'canopy-tour', 'lago-bagillt'),
+      'Esquel é a cidade-base: tem aeroporto, hotéis, restaurantes e as agências, e de lá sai tudo. Na própria cidade está La Trochita, o Viejo Expreso Patagónico — um trem a vapor de bitola estreita de 1945 que ainda circula até a estação de Nahuel Pan, e que inspirou "O Expresso da Patagônia" de Paul Theroux. Em meia manhã se fazem os miradouros panorâmicos da cidade, a Laguna La Zeta com observação de pássaros — que tem também uma saída de dia inteiro até Los Alerces e Piedra Parada —, cavalgadas no campo aptas para iniciantes e crianças, bicicleta e canopy. É o que se encaixa no dia de chegada ou de partida, quando não dá tempo de um passeio de dia inteiro.',
+    fichas: paseos('panoramicas-de-esquel', 'cabalgatas-en-esquel', 'cabalgatas-familiares', 'bird-watching-half-day', 'observacion-de-aves-full-day', 'alquiler-de-bicicletas', 'canopy-tour', 'lago-bagillt'),
   },
   {
     id: 'aventura',

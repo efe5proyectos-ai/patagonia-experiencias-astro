@@ -2537,5 +2537,57 @@
         "resposta": "Não. A entrada do Parque Nacional Los Glaciares se paga à parte, na chegada. O passeio inclui guia e transporte com saída do hotel; o almoço também não está incluído."
       }
     ]
+  },
+  "navegacion-canal-beagle-lobos": {
+    "hash": "5f7e921531554408",
+    "slugPt": "navegacao-canal-beagle-ilha-dos-lobos-ushuaia",
+    "titulo": "Navegação pelo Canal Beagle até a Isla de los Lobos, Ushuaia",
+    "metaDescricao": "Navegação de 2h30 pelo Canal Beagle em Ushuaia: Isla de los Pájaros, Isla de los Lobos e o Faro Les Éclaireurs, com duas saídas diárias o ano todo.",
+    "descricao": "<p>A navegação começa zarpando do muelle turístico de Ushuaia e percorre a ampla Bahía de Ushuaia até alcançar o Canal Beagle pelo Paso Chico.</p><p>Ali se navega ao redor da Isla de los Pájaros, onde se observa a avifauna fueguina, com destaque para cauquenes e gaivotas. A navegação segue até a Isla de los Lobos, onde vivem lobos-marinhos de um e de dois pelos. As duas ilhas pertencem ao arquipélago Bridges.</p><p>Ao chegar ao Faro Les Éclaireurs é possível ver colônias de cormorões-imperiais e cormorões-de-crista, enquanto se conhece a história do naufrágio do SS Monte Cervantes, ocorrido ali em 1930.</p><p>Esta navegação pode ter incluída uma descida na Isla Karelo, onde se visitam concheiros yámanas genuínos. É uma caminhada guiada de cerca de 30 minutos até um ponto panorâmico.</p><p>Na volta para a cidade de Ushuaia, aprecia-se uma vista panorâmica da cidade e do cordão de montanhas que a rodeia.</p><h3>Detalhes do serviço</h3><ul><li>Opera o ano todo</li><li>Duração: 2 horas e meia aproximadamente</li><li>Duas saídas diárias. Horários de verão: 9:30 e 15:30. Horários de inverno: 10:00 e 15:00</li><li>Dificuldade: baixa</li><li>Saída do muelle turístico</li></ul><h3>Inclui</h3><ul><li>Ticket da navegação</li><li>Taxa de embarque (tasa de muelle)</li></ul><h3>Não inclui</h3><ul><li>Traslado até o muelle, ida e volta (disponível com custo adicional)</li></ul>",
+    "destino": "Ushuaia, Tierra del Fuego",
+    "categoria": "Excursões",
+    "duracao": "2 horas e 30 minutos",
+    "temporada": "Todo o ano",
+    "altImagem": "Lobos-marinhos sobre as rochas da Isla de los Lobos, no Canal Beagle, em Ushuaia",
+    "faq": [
+      {
+        "pergunta": "Quanto tempo dura a navegação e em que horários ela sai?",
+        "resposta": "A navegação dura cerca de 2 horas e meia e opera o ano todo, com duas saídas diárias: no verão às 9:30 e às 15:30, e no inverno às 10:00 e às 15:00. A partida é do muelle turístico de Ushuaia."
+      },
+      {
+        "pergunta": "O que se vê durante o passeio?",
+        "resposta": "A Isla de los Pájaros, com a avifauna fueguina, a Isla de los Lobos, onde vivem lobos-marinhos de um e de dois pelos, e o Faro Les Éclaireurs, com suas colônias de cormorões-imperiais e cormorões-de-crista. No faro se conta a história do naufrágio do SS Monte Cervantes, de 1930."
+      },
+      {
+        "pergunta": "O que está incluído e o que não está?",
+        "resposta": "Estão incluídos o ticket da navegação e a taxa de embarque. Não está incluído o traslado até o muelle, que pode ser contratado à parte com custo adicional. A dificuldade do passeio é baixa."
+      }
+    ]
+  },
+  "navegacion-canal-beagle-en-yate": {
+    "hash": "ee7a98422cf96667",
+    "slugPt": "navegacao-canal-beagle-de-iate-isla-bridges-ushuaia",
+    "titulo": "Navegação pelo Canal Beagle de iate com desembarque na Isla Bridges",
+    "metaDescricao": "Navegação de 4 horas pelo Canal Beagle de iate, em Ushuaia, com lobos-marinhos, o Faro Les Éclaireurs e caminhada na Isla Bridges com café a bordo.",
+    "descricao": "<p>A saída é do muelle turístico de Ushuaia em direção à Isla Alicia, onde se observa uma colônia de leões-marinhos de um pelo. Depois o iate segue para a Isla de los Pájaros, onde vivem colônias de cormorões-reais e cormorões-imperiais junto a seus ninhos: da primavera ao outono é possível avistar os filhotes.</p><p>Rumo a leste aparece outra pequena ilha onde, conforme a época do ano, há lobos-marinhos de dois pelos. Bem perto está o Faro Les Éclaireurs, símbolo de Ushuaia, construído em 1919, e dali se avista a ilha dos cormorões-de-crista.</p><p>Na volta há desembarque na Isla Bridges para percorrer um sendero de interpretação de flora e avifauna, com a história dos aborígenes yámanas. É nessa ilha que estão os maiores concheiros antropogênicos yámanas da região.</p><p>Por ser a ilha maior, a caminhada chega ao ponto panorâmico mais alto, de onde se vê a amplitude do Canal Beagle com a cidade de Ushuaia ao fundo.</p><p>Durante a travessia se compartilham café com licor, diferentes variedades de chá, chocolate quente com biscoitos doces e, claro, o mate argentino.</p><h3>Detalhes do serviço</h3><ul><li>Duração: 4 horas</li><li>Dificuldade: baixa</li><li>Saída do muelle turístico</li></ul><h3>Inclui</h3><ul><li>Taxa de embarque (tasa de muelle)</li><li>Serviço de cafeteria com doces e bebidas quentes</li><li>Caminhada na Isla Bridges</li></ul><h3>Não inclui</h3><ul><li>Traslado até o muelle turístico</li></ul>",
+    "destino": "Ushuaia, Tierra del Fuego",
+    "categoria": "Fauna",
+    "duracao": "4 horas",
+    "temporada": "",
+    "altImagem": "Iate navegando o Canal Beagle diante do Faro Les Éclaireurs, em Ushuaia",
+    "faq": [
+      {
+        "pergunta": "Dá para descer em alguma ilha nesta navegação?",
+        "resposta": "Sim. Na volta há desembarque na Isla Bridges, onde se percorre um sendero de interpretação de flora e avifauna e se conhece a história dos yámanas. Ali estão os maiores concheiros antropogênicos yámanas da região, e a caminhada chega ao ponto panorâmico mais alto da ilha."
+      },
+      {
+        "pergunta": "Qual é a diferença em relação à navegação em catamarã?",
+        "resposta": "Esta saída é de iate, dura 4 horas e inclui a caminhada na Isla Bridges, além da Isla Alicia com sua colônia de leões-marinhos de um pelo. A bordo se servem café com licor, chás, chocolate quente com biscoitos e mate argentino."
+      },
+      {
+        "pergunta": "O que está incluído no passeio?",
+        "resposta": "Estão incluídos a taxa de embarque, o serviço de cafeteria com doces e bebidas quentes e a caminhada na Isla Bridges. Não está incluído o traslado até o muelle turístico. A dificuldade é baixa e a duração, de 4 horas."
+      }
+    ]
   }
 }

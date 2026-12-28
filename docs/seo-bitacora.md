@@ -562,6 +562,25 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    "Para Marcelo" no es ésta**: aquélla se armó a ojo en octubre y sólo dos de
    sus grupos aparecen acá. La lista de arriba es la medida y es la que
    conviene usar cuando se tome la decisión de catálogo.
+
+   **SUMADO EL 28/12/2026 — dos pares más, y los dos los pasa por alto el
+   método de los 200 caracteres iniciales.** Los encontró el 11g al leer el
+   texto de lo que iba a enlazar, que es la regla escrita el 27/12. *(a)*
+   `caminata-con-raquetas` (683 caracteres) y
+   `senderismo-con-raquetas-de-nieve-por-la-curva-de-los-guanacos` (1.592) son
+   **del mismo prestador, MerakiSur**, y cuentan la misma excursión: el mismo
+   circuito de La Curva de los Guanacos, los mismos 7 kilómetros camino a La
+   Hoya, el mismo traslado en 4x4 y el mismo refrigerio al final. Arrancan
+   distinto, así que ningún barrido de prefijo los agrupa. **La buena es la
+   larga** —tiene itinerario, equipo incluido y está escrita para el lector—;
+   la corta es una carga vieja que conviene despublicar en el admin. *(b)*
+   `navegacion-canal-beagle-lobos` y `navegacion-canal-beagle-pinguinera`, de
+   **All patagonia**, comparten palabra por palabra los primeros tres párrafos
+   (92% de coincidencia): son la misma navegación, una de 2 h 30 que vuelve
+   desde el faro y otra de 5 h que sigue hasta la isla Martillo. **Acá no hay
+   nada que despublicar** —son dos productos y dos precios reales— pero el
+   texto habría que diferenciarlo desde el admin, porque hoy las dos páginas
+   compiten por la misma consulta con el mismo texto.
 3. **19 fichas no tienen versión en portugués, y de las 19 ninguna es de
    impacto alto.** (Eran 28 al 06/11 y 20 al 14/11.) **Revisión del 16/11: las
    dos variantes que encabezaban este pendiente —`comarca-andina-full-day` y
@@ -2229,8 +2248,12 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    alquiler de equipo y combos de nieve (valor bajo) y cuatro cuelgan de la
    decisión de catálogo.
 
-11g. **NUEVO — 36 de las 132 fichas en español no reciben enlace desde ninguna
-   página que no sea otra ficha, y es el espejo en español del 11f.** Medido el
+11g. **36 de las 132 fichas en español no reciben enlace desde ninguna
+   página que no sea otra ficha, y es el espejo en español del 11f.
+   — CERRADO el 28/12/2026** (ver "Hecho"): se enlazaron 9 de las 11 que el
+   pendiente listaba como accionables, y las otras dos se dejaron afuera a
+   propósito por ser caras de un duplicado. Lo que sigue abierto de este
+   problema es la página hermana, el 11h de acá arriba. Medido el
    27/12 sobre el `dist` completo (305 páginas), cruzando las 132 fichas
    publicadas contra los `href="/experiencias/<slug>/"` de **todas** las páginas
    que no son fichas ni `/pt-br/`: 96 reciben al menos uno y **36 no reciben
@@ -2263,6 +2286,21 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    Esquel pero no desde ninguna española, que es el desbalance al revés del
    habitual. **Impacto esperado: medio-alto y barato**, porque es el mismo molde
    del 3c y del 11c y las páginas que reparten ya existen. Una corrida.
+
+11g-bis / 11h. **NUEVO — `/guias-de-viaje/esquel-trevelin/` tampoco enlaza
+   ni una ficha, y es la página más grande del destino.** Medido el 28/12 al
+   cerrar el 11g: la guía de revista del micrositio de la cordillera (101 KB,
+   la de texto largo, mapas y fotos) tiene **cero** `href="/experiencias/…"` y
+   sus dos únicos enlaces a la oferta son `#prestador/limits-adventure` y
+   `#prestador/merakisur`, o sea anclas de la app, que para Google son una
+   sola URL. Es exactamente el problema del pendiente 3c, en la página que
+   quedó afuera de aquella tabla de ocho. **El molde ya está probado y las
+   fichas ya están elegidas:** sirve el mismo bloque que se le puso hoy a
+   `/esquel-trevelin` —una ficha por producto, los grupos duplicados afuera—
+   adaptado a los lugares que esa guía desarrolla (el Alerce Abuelo, el lago
+   Futalaufquen, el glaciar Torrecillas, la Trochita, el molino, las casas de
+   té). **Impacto esperado: medio-alto**, porque es la página con más texto y
+   más datos estructurados del destino. Media corrida.
 
 11d. **NUEVO — dos solapamientos en español entre una guía de la revista y una
    informativa, los dos descubiertos en el cruce del 12/12 y ninguno
@@ -2565,6 +2603,60 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **28/12/2026** — **Pendiente 11g cerrado, y de paso se corrigió una página
+  que le decía al lector que no vendíamos lo que sí vendemos.**
+  *(a)* **`/esquel-trevelin` pasó de CERO a SIETE fichas enlazadas.** Hasta hoy
+  la informativa del destino cordillerano mandaba todos sus caminos a la oferta
+  —las seis tarjetas de "Las experiencias imperdibles" y el CTA final— a
+  `/patagonia-experiencias` con filtro de destino, que para Google es **una
+  sola URL**: la página con más texto y más visitas de la cordillera no le
+  pasaba un gramo de autoridad interna a ninguna de las 55 fichas de la zona.
+  Se sumó un bloque indexable, con el molde del 3c y del 11c, agrupado en tres
+  zonas que son las de la propia página: **Parque Nacional Los Alerces**
+  (`expedicion-menendez-glaxiar`, la única de las tres variantes del alerzal
+  que combina el bosque milenario con el glaciar Torrecillas), **La Hoya y la
+  nieve** (`traslados-a-la-hoya-ida-y-vuelta-desde-esquel`,
+  `combo-2-dias-de-esqui-o-snowboard-con-traslado`,
+  `mini-ski-week-3-noches-de-alojamiento-base-doble-triple-cuadruple` y
+  `senderismo-con-raquetas-de-nieve-por-la-curva-de-los-guanacos`) y **Trevelin
+  y el valle 16 de Octubre** (`paseos-aereos-y-de-bautismo` y
+  `peonias-3-noches-de-alojamiento`). Cada enlace lleva su media frase de
+  contexto escrita desde el texto que cargó el prestador, nunca inventada. **No
+  se tocó ni se reemplazó un solo enlace existente**: el camino a la venta es
+  el mismo de antes y la app sigue recibiendo todo lo que recibía.
+  *(b)* **`/que-hacer-en-ushuaia/` decía que no vendíamos la navegación por el
+  canal Beagle.** Era verdad cuando la página se escribió, el 13/11 —las fichas
+  estaban inactivas en Firestore y el comentario del archivo lo dejaba
+  anotado—, y dejó de serlo cuando All patagonia publicó tres navegaciones
+  activas. El bloque y la FAQ mandaban al lector a comprarla "en el puerto o en
+  las agencias de la avenida Maipú". Se reescribieron los dos con lo que
+  diferencia a cada salida y se enlazaron **Lobos** (2 h 30, catamarán, con la
+  posible bajada de media hora en la isla Karelo) y **en Yate** (4 h, grupo
+  chico, con desembarco en la isla Bridges y el sendero de interpretación hasta
+  el punto panorámico). Es, de las once del 11g, la que más vale: la navegación
+  por el Beagle es la búsqueda más grande del destino.
+  *(c)* **Las mismas dos navegaciones, traducidas a mano al portugués.** La
+  página pt de Ushuaia arrastraba el mismo error —"Não vendemos essa
+  navegação"— y en portugués pesa todavía más, porque "passeio de barco canal
+  Beagle Ushuaia" es de las consultas más grandes que hace el brasileño en toda
+  la Patagonia argentina. Se escribieron
+  `navegacao-canal-beagle-ilha-dos-lobos-ushuaia` y
+  `navegacao-canal-beagle-de-iate-isla-bridges-ushuaia`, las dos con cuerpo
+  completo, meta description de 147 caracteres, alt de foto y tres FAQ, con la
+  clave del slug único y el hash de la huella de Firestore para que el script
+  no las pise. `hreflang` recíproco verificado contra producción en los dos
+  pares. El sitemap pasó a **331 URLs**.
+  *(d)* **Las dos que NO se enlazaron, que es la parte que importa del método.**
+  `parque-nacional-tierra-del-fuego-con-tren` comparte **palabra por palabra el
+  primer párrafo** con `parque-nacional-tierra-del-fuego-all-patagonia`, del
+  mismo prestador, que ya estaba enlazada en esa misma página —y la página ya
+  ofrece cuatro puertas al mismo parque, una de ellas con el tren—.
+  `trekking-laguna-esmeralda-all-patagonia` habría sido el **tercer** enlace a
+  la misma laguna desde la misma página. En los dos casos la regla del 27/12
+  manda no enlazar: tapar el hueco habría sido fabricar competencia interna.
+  Quedan anotadas como no accionables, no como pendientes.
+  IndexNow: **Yandex 200 OK**; **Bing 403 por trigésima cuarta vez**.
 
 - **27/12/2026** — **Los dos últimos pendientes de enlazado interno que se
   podían tocar desde el repo quedan cerrados: 11f (portugués) y 11e (español).**
@@ -8167,3 +8259,75 @@ catálogo —18 grupos y 43 fichas, que esta corrida volvió a tropezar de frent
 solapamientos de All patagonia del 28/11, las dos cosas chicas del 03/12, las
 dos erratas de la guía del dragón del 12/12, el HTML de Word del 23/12 y el
 **Browser Cache TTL de Cloudflare**.
+
+### 28/12/2026 — Se cierra el 11g, y el hallazgo es una página que le decía al lector que no vendíamos lo que sí vendemos
+
+**Qué hice.** El pendiente de más arriba que se podía tocar desde el código: el
+espejo en español del hueco de enlazado. **`/esquel-trevelin` enlazaba cero
+fichas** —las seis tarjetas de "Las experiencias imperdibles" y el CTA final
+van todas a `/patagonia-experiencias` con filtro, que para Google es una sola
+URL— y ahora enlaza **siete**, con un bloque indexable agrupado en las tres
+zonas de la propia página y con media frase de contexto por enlace, sacada del
+texto que cargó el prestador. Sumado, nunca reemplazado: el camino a la venta
+no cambió en nada. Y **`/que-hacer-en-ushuaia/` enlaza dos navegaciones del
+canal Beagle**, que eran la parte de más valor de las once que listaba el 11g.
+
+**El hallazgo, y no estaba en ningún pendiente: la página de Ushuaia mentía, y
+lo hacía en los dos idiomas.** El bloque del Beagle y su FAQ decían "no es un
+paseo que vendamos: se contrata en el propio puerto o en las agencias de la
+avenida Maipú". Era cierto el 13/11 —el comentario del archivo lo dejaba
+anotado, las dos fichas estaban inactivas en Firestore— y dejó de serlo cuando
+All patagonia publicó **tres navegaciones activas**. O sea que durante un mes
+la guía de destino del único producto más buscado de Ushuaia derivaba al lector
+a comprarlo en la competencia. **En portugués era peor**, porque la página pt
+decía lo mismo y "passeio de barco canal Beagle Ushuaia" es de las consultas
+más grandes que hace el brasileño en toda la Patagonia argentina. Se arreglaron
+las dos páginas y, para que la portuguesa tuviera a dónde enlazar, **se
+tradujeron a mano las dos navegaciones** (Lobos de 2 h 30 e en Yate de 4 h) con
+cuerpo completo, meta de 147 caracteres, alt y tres FAQ cada una. El sitemap
+pasó a 331 URLs y el `hreflang` quedó recíproco, verificado contra producción.
+**La lección para las corridas que vienen:** cuando una página declara que algo
+no está en el catálogo, esa declaración tiene fecha de vencimiento y nadie la
+revisa. El pendiente 13 chequea fichas nuevas sin description; habría que
+chequear también si alguna de esas fichas nuevas desmiente lo que una
+informativa ya publicada afirma.
+
+**Lo que NO enlacé, que es la mitad del trabajo.**
+`parque-nacional-tierra-del-fuego-con-tren` comparte palabra por palabra el
+primer párrafo con `parque-nacional-tierra-del-fuego-all-patagonia`, del mismo
+prestador y ya enlazada en esa misma página, que además ofrece cuatro puertas
+al mismo parque; y `trekking-laguna-esmeralda-all-patagonia` habría sido el
+tercer enlace a la misma laguna desde la misma página. Es la regla del 27/12.
+En el camino aparecieron **dos pares duplicados nuevos que el método de los 200
+caracteres no ve** y que quedaron anotados en el pendiente 2:
+`caminata-con-raquetas` contra
+`senderismo-con-raquetas-de-nieve-por-la-curva-de-los-guanacos` —mismo
+prestador, misma excursión, arranques distintos: la corta conviene despublicarla
+en el admin— y `navegacion-canal-beagle-lobos` contra
+`navegacion-canal-beagle-pinguinera`, que son dos productos reales con el mismo
+texto en los primeros tres párrafos. Por eso la pinguinera **no** se tradujo al
+portugués: habría sido fabricar el duplicado en el otro idioma.
+
+**Qué mido como resultado esperado.** En español: que `/esquel-trevelin` empiece
+a repartir hacia las siete fichas, y en particular hacia
+`expedicion-menendez-glaxiar`, que hasta hoy estaba enlazada desde la página
+**portuguesa** de Esquel y desde ninguna española, siendo el alerzal milenario
+la visita más buscada del destino. En portugués, las consultas de las dos
+páginas nuevas: "passeio de barco canal Beagle", "navegação canal Beagle
+Ushuaia", "Faro Les Éclaireurs" y "Isla Bridges". Y en las dos lenguas, que la
+página de Ushuaia deje de perder el clic del Beagle.
+
+**Qué quedó pendiente.** El **11g queda cerrado**: de las once accionables se
+enlazaron nueve y las otras dos son caras de un duplicado. Lo que queda abierto
+del mismo problema es el **11h, nuevo**: `/guias-de-viaje/esquel-trevelin/`, la
+guía de revista de 101 KB del micrositio de la cordillera, tampoco enlaza ni una
+ficha —sus dos únicos enlaces a la oferta son anclas `#prestador/` de la app— y
+es la página con más texto y más datos estructurados del destino. Media corrida,
+con el bloque de hoy como molde. Detrás sigue el **5b**, que es arreglo de admin.
+IndexNow avisó por las trece URLs tocadas: **Yandex 200/202, Bing 403 por
+trigésima cuarta vez** (pendiente 11, esperando el token XML de Marcelo). Arriba
+de todo siguen las decisiones que no son mías: el duplicado del catálogo —que
+hoy sumó dos pares más—, **el texto que les falta a las tres fichas de
+Caviahue–Copahue**, los tres solapamientos de All patagonia del 28/11, las dos
+cosas chicas del 03/12, las dos erratas de la guía del dragón del 12/12, el HTML
+de Word del 23/12 y el **Browser Cache TTL de Cloudflare**.

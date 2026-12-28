@@ -73,6 +73,18 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
 
 ## Para Marcelo
 
+- **Hay una ficha de raquetas cargada dos veces por el mismo prestador, y una
+  de las dos sobra (28/12).** MerakiSur tiene publicadas `CAMINATA CON
+  RAQUETAS` (683 caracteres) y `Senderismo con raquetas de nieve por La Curva
+  de los Guanacos` (1.592): es **la misma excursión** —el mismo circuito de La
+  Curva de los Guanacos, los mismos 7 kilómetros camino a La Hoya, el mismo
+  traslado en 4x4, el mismo refrigerio—, cargada dos veces con otras palabras.
+  Las dos páginas compiten entre ellas por "raquetas de nieve Esquel". **La
+  buena es la larga**, que tiene itinerario y equipo incluido. **Despublicar la
+  corta en el admin es un minuto** y no se pierde nada: ya la dejé afuera del
+  bloque nuevo de `/esquel-trevelin`, que enlaza la larga. Si querés, en la
+  corrida siguiente armo el 301 de la vieja a la nueva.
+
 - **Las tres fichas de Caviahue–Copahue están publicadas casi sin texto, y eso
   se arregla en el admin en diez minutos (24/12).** Son `salto-del-agrio`
   (**143 caracteres** de descripción), `ascenso-crater-volcan-copahue` (**142**)

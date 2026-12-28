@@ -25,12 +25,23 @@
 // Va en Astro y no en public/ porque es página nueva: no hay HTML viejo que
 // respetar y así comparte layout, medición y footer con el resto.
 //
-// Honestidad de catálogo (igual que en la portuguesa): la navegación por el
-// canal Beagle y el esquí en el Cerro Castor son las dos búsquedas más
-// grandes del destino y no las vendemos —las dos fichas de "Navegación Canal
-// Beagle" están inactivas en Firestore—. Se cuentan igual, porque una guía
-// que las omite no le sirve al lector, pero sin enlace falso: se deriva a lo
-// que sí tenemos. El hueco está anotado en "Para Marcelo".
+// Honestidad de catálogo (igual que en la portuguesa): el esquí en el Cerro
+// Castor es una de las búsquedas grandes del destino y no lo vendemos. Se
+// cuenta igual, porque una guía que lo omite no le sirve al lector, pero sin
+// enlace falso: se deriva a lo que sí tenemos.
+//
+// ACTUALIZADO EL 28/12/2026 — la navegación por el canal Beagle SÍ se vende.
+// Cuando esta página se escribió (13/11) las dos fichas de "Navegación Canal
+// Beagle" estaban inactivas en Firestore y el bloque decía, con razón, que no
+// la vendíamos. All patagonia publicó en noviembre tres navegaciones activas
+// —Lobos (2 h 30, catamarán), en Yate (4 h, con desembarco en isla Bridges) y
+// Pinguinera (5 h, hasta isla Martillo)— así que el texto quedó viejo y, peor,
+// mandaba al lector a comprar en la avenida Maipú algo que está en el catálogo.
+// Se enlazan Lobos y Yate, que son dos productos distintos. Pinguinera NO se
+// enlaza acá: su texto es el de Lobos palabra por palabra en los primeros tres
+// párrafos (92% de coincidencia, mismo prestador), así que enlazar las dos
+// desde esta misma página es reforzar la competencia interna que la regla del
+// 27/12 manda evitar. Queda anotado en la bitácora como par duplicado.
 //
 // No toca precios, ni el botón de reserva, ni el checkout.
 // ─────────────────────────────────────────────────────────────
@@ -86,8 +97,8 @@ const BLOQUES = [
     etiqueta: 'El clásico de la ciudad',
     titulo: 'La navegación por el canal Beagle',
     texto:
-      'El canal que Darwin cruzó en 1833 a bordo del HMS Beagle es la imagen de Ushuaia. Las navegaciones salen del puerto, en pleno centro, y pasan por la isla de los Lobos y la isla de los Pájaros —lobos marinos de uno y dos pelos, cormoranes imperiales en colonia— hasta el faro Les Éclaireurs, el faro colorado y blanco que todos llaman "del fin del mundo" (el verdadero está en la isla de los Estados y no se visita). Duran entre dos y cuatro horas y salen casi todos los días del año, con viento. Esta navegación no la vendemos: se contrata en el puerto o en las agencias de la avenida Maipú, y es fácil de conseguir en el lugar. Lo que sí ofrecemos es el otro lado del mismo canal —Puerto Almanza, en barco chico y con la colonia de pingüinos—, que es el programa de quien prefiere grupo reducido a barco grande.',
-    fichas: paseos('puerto-almanza-ruta-de-la-centolla-y-avistaje-de-pinguinos-en-barco-pequeno'),
+      'El canal que Darwin cruzó en 1833 a bordo del HMS Beagle es la imagen de Ushuaia. Las navegaciones salen del puerto, en pleno centro, y pasan por la isla de los Lobos y la isla de los Pájaros —lobos marinos de uno y dos pelos, cormoranes imperiales en colonia— hasta el faro Les Éclaireurs, el faro colorado y blanco que todos llaman "del fin del mundo" (el verdadero está en la isla de los Estados y no se visita). Duran entre dos horas y media y cuatro horas y salen casi todos los días del año, con viento. Hay dos maneras de hacerla y no son la misma salida: en catamarán, dos horas y media desde el muelle turístico del centro, que rodea la isla de los Pájaros y la isla de los Lobos y llega al faro, y que en algunas salidas incluye un descenso de media hora en la isla Karelo para ver concheros yámanas genuinos; o en yate, cuatro horas y grupo chico, que suma la isla Alicia con su colonia de lobos de un pelo y desembarca en la isla Bridges para caminar un sendero de interpretación de flora y avifauna hasta el punto panorámico más alto, con café, té y mate a bordo. El catamarán es el clásico y el más corto; el yate es el programa de quien quiere pisar una isla y no ir en barco grande. Y si lo que se busca son los pingüinos, el otro lado del mismo canal —Puerto Almanza, en barco chico— está en el bloque de la isla Martillo, más arriba.',
+    fichas: paseos('navegacion-canal-beagle-lobos', 'navegacion-canal-beagle-en-yate', 'puerto-almanza-ruta-de-la-centolla-y-avistaje-de-pinguinos-en-barco-pequeno'),
     guias: [
       { url: '/guias/canal-beagle-navegando-la-frontera-azul-de-los-andes/', titulo: 'Canal Beagle: navegando la frontera azul de los Andes' },
       { url: '/guias/isla-de-los-lobos-e-isla-de-los-pajaros-los-santuarios-salvajes-del-canal-beagle/', titulo: 'Isla de los Lobos e isla de los Pájaros: los santuarios del canal' },
@@ -221,7 +232,7 @@ const faq = [
   },
   {
     p: '¿Cuánto dura la navegación por el canal Beagle y qué se ve?',
-    r: 'Entre dos y cuatro horas, según el recorrido. Las salidas pasan por la isla de los Lobos, con lobos marinos de uno y dos pelos, por la isla de los Pájaros, con colonia de cormoranes, y por el faro Les Éclaireurs, el faro colorado y blanco de las fotos. Sale del puerto, en el centro de la ciudad, casi todos los días del año. No es un paseo que vendamos: se contrata en el propio puerto o en las agencias de la avenida Maipú.',
+    r: 'Entre dos y cuatro horas, según el recorrido. Las salidas pasan por la isla de los Lobos, con lobos marinos de uno y dos pelos, por la isla de los Pájaros, con colonia de cormoranes, y por el faro Les Éclaireurs, el faro colorado y blanco de las fotos. Sale del muelle turístico, en el centro de la ciudad, casi todos los días del año. La versión corta es la de dos horas y media en catamarán; la de cuatro horas se hace en yate y con grupo chico, y desembarca en la isla Bridges para caminar un sendero de interpretación. Si lo que se quiere son los pingüinos, hay que ir por el lado de Puerto Almanza, que es otra salida.',
   },
   {
     p: '¿Hace falta alquilar auto en Ushuaia?',

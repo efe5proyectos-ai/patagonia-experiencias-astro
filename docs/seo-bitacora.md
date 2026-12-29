@@ -593,6 +593,28 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    nada que despublicar** —son dos productos y dos precios reales— pero el
    texto habría que diferenciarlo desde el admin, porque hoy las dos páginas
    compiten por la misma consulta con el mismo texto.
+
+   **SUMADO EL 29/12/2026 — dos grupos más, encontrados por el mismo método:
+   leer el texto antes de enlazarlo (11h).** *(a)* **El alerzal milenario está
+   cargado TRES veces.** `bosque-de-alerces-milenarios-glaxiar` (LIMITS
+   ADVENTURE, 5 horas) y `safari-lacustre-bosque-de-alerces-milenarios-glaxiar`
+   (MerakiSur, 5 horas) publican **el mismo texto palabra por palabra** —la
+   pasarela del río Arrayanes, los 2.000 m hasta Puerto Chucao, el cruce del
+   Menéndez, Puerto Sagrario—, y `safari-lacustre-al-alerce-milenario-cleona`,
+   del grupo duplicado 1, es la tercera. **Son la misma excursión de la misma
+   embarcación vendida por tres prestadores**, y la diferencia que el lector ve
+   es sólo el precio: $175.750, $316.825 y la de Cleona. Para "alerce milenario
+   Parque Nacional Los Alerces", que es la consulta más grande del destino, el
+   sitio presenta tres páginas idénticas. Por eso el bloque del 11h enlazó
+   `expedicion-menendez-glaxiar`, que combina el alerzal con el Torrecillas y
+   tiene texto propio, y dejó las tres afuera. *(b)* **`cabalgatas-en-esquel`
+   (LIMITS, 2 horas) y `cabalgatas-familiares` (MerakiSur, de 1 a 2 horas)
+   comparten el párrafo entero de Chacra Los Álamos** —los senderos que
+   ascienden entre los cerros, las vistas de la cordillera y los valles, la
+   vida cotidiana de los pobladores— y cuestan los dos $50.000: son el mismo
+   paseo de la misma chacra. Arrancan con oraciones distintas, así que **el
+   barrido de los 200 caracteres iniciales no las ve**, igual que el par de
+   raquetas del 28/12. Las dos quedaron afuera del bloque del 11h.
 3. **19 fichas no tienen versión en portugués, y de las 19 ninguna es de
    impacto alto.** (Eran 28 al 06/11 y 20 al 14/11.) **Revisión del 16/11: las
    dos variantes que encabezaban este pendiente —`comarca-andina-full-day` y
@@ -2299,8 +2321,14 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    habitual. **Impacto esperado: medio-alto y barato**, porque es el mismo molde
    del 3c y del 11c y las páginas que reparten ya existen. Una corrida.
 
-11g-bis / 11h. **NUEVO — `/guias-de-viaje/esquel-trevelin/` tampoco enlaza
-   ni una ficha, y es la página más grande del destino.** Medido el 28/12 al
+11g-bis / 11h. **`/guias-de-viaje/esquel-trevelin/` no enlazaba ni una ficha,
+   y es la página más grande del destino. — CERRADO el 29/12/2026** (ver
+   "Hecho"): se sumó el bloque "Para reservar" con **doce fichas** agrupadas en
+   los cuatro ejes que la propia guía desarrolla, y de paso quedó verificado
+   que las otras dos guías de micrositio —`/guias-de-viaje/peninsula-valdes/`
+   (11 fichas) y `/guias-de-viaje/valle-del-chubut/` (6)— **ya enlazaban bien**,
+   así que esta era la única de las tres con el hueco y **el problema del 3c
+   queda cerrado en todo `public/`**. Medido el 28/12 al
    cerrar el 11g: la guía de revista del micrositio de la cordillera (101 KB,
    la de texto largo, mapas y fotos) tiene **cero** `href="/experiencias/…"` y
    sus dos únicos enlaces a la oferta son `#prestador/limits-adventure` y
@@ -2615,6 +2643,42 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **29/12/2026** — **Pendiente 11h cerrado: la guía de revista de la cordillera
+  pasó de CERO a DOCE fichas enlazadas, y con eso no queda ninguna página de
+  `public/` que no reparta.** `/guias-de-viaje/esquel-trevelin/` es la página
+  con más texto y más datos estructurados del destino —101 KB, cuatro
+  estaciones, mapas y las diez notas de la revista— y sus dos únicos caminos a
+  la oferta eran `#prestador/limits-adventure` y `#prestador/merakisur`, o sea
+  anclas de la app, que para Google son **una sola URL**. Se sumó el bloque
+  **"Para reservar"**, con el molde del 3c, del 11c y del bloque que ayer
+  recibió `/esquel-trevelin`, agrupado en los cuatro ejes que la propia guía
+  desarrolla: **Parque Nacional Los Alerces** (`expedicion-menendez-glaxiar` y
+  `trekking-glaciar-torrecillas-glaxiar`), **La Hoya y la nieve**
+  (`traslados-a-la-hoya-ida-y-vuelta-desde-esquel`,
+  `combo-2-dias-de-esqui-o-snowboard-con-traslado`,
+  `mini-ski-week-3-noches-de-alojamiento-base-doble-triple-cuadruple` y
+  `senderismo-con-raquetas-de-nieve-por-la-curva-de-los-guanacos`), **Trevelin
+  y el valle 16 de Octubre** (`paseos-aereos-y-de-bautismo`, `lago-bagillt` y
+  `peonias-3-noches-de-alojamiento`) y **Esquel, la estepa y la cultura**
+  (`panoramicas-de-esquel-con-degustacion-de-yerba-mate`,
+  `turismo-ancestral-sierra-colorada-lago-rosario` y `piedra-parada`). **Tres
+  de los enlaces caen justo sobre una nota que la misma guía ya publica** —Lago
+  Baguilt, Sierra Colorada y Piedra Parada tienen su nota de revista arriba, y
+  ahora abajo tienen la excursión que las visita, con precio y reserva—, que es
+  el par que al lector le faltaba. Cada enlace lleva una o dos frases de
+  contexto escritas desde el texto que cargó el prestador, nunca inventadas.
+  **No se tocó ni se reemplazó un solo enlace, botón ni estilo**: el bloque
+  reutiliza las clases `.revista` y `.nota` de la sección de notas, no agrega
+  CSS y el camino a la venta es el mismo de antes. **Los duplicados quedaron
+  afuera a propósito** (ruta galesa, Trevelin full day, tulipanes y peonías
+  full day, los dos full day y half day del parque, las tres cargas del
+  alerzal, las dos cabalgatas de Chacra Los Álamos y las dos panorámicas de
+  Esquel), y de las dos panorámicas se eligió la de la degustación de yerba
+  mate porque es la que recorre la Laguna La Zeta y la capilla Seion, que la
+  guía desarrolla. Verificado en producción: 12 `href="/experiencias/…"`, los
+  doce slugs existen en el sitemap, el `ld+json` sigue parseando y el build
+  local compila. IndexNow: Yandex 200, Bing 403 (pendiente 11).
 
 - **28/12/2026** — **Pendiente 11g cerrado, y de paso se corrigió una página
   que le decía al lector que no vendíamos lo que sí vendemos.**
@@ -8343,3 +8407,53 @@ hoy sumó dos pares más—, **el texto que les falta a las tres fichas de
 Caviahue–Copahue**, los tres solapamientos de All patagonia del 28/11, las dos
 cosas chicas del 03/12, las dos erratas de la guía del dragón del 12/12, el HTML
 de Word del 23/12 y el **Browser Cache TTL de Cloudflare**.
+
+### 29/12/2026 — La guía más grande de la cordillera deja de ser un pozo, y el alerzal aparece cargado tres veces
+
+**Qué hice.** El pendiente de más arriba que se podía tocar desde el código era
+el **11h**, abierto ayer: `/guias-de-viaje/esquel-trevelin/`, la guía de revista
+del micrositio de la cordillera, **no enlazaba ni una sola ficha**. Ahora enlaza
+doce, en un bloque "Para reservar" agrupado en los cuatro ejes que la propia
+guía desarrolla, con una o dos frases de contexto por enlace sacadas del texto
+del prestador. Sumado, nunca reemplazado, y sin CSS nuevo: el bloque reutiliza
+las clases de la sección de notas de abajo. Con esto **el problema del 3c queda
+cerrado en todo `public/`**: chequeé las otras dos guías de micrositio y las dos
+ya enlazaban bien —Península Valdés 11 fichas, valle del Chubut 6—, así que la
+de la cordillera era la única con el hueco. En Valdés, además, los trece
+`#tour/<slug>` que van a la app apuntan a fichas que **esa misma página ya
+enlaza bien** por otro lado, así que ahí no hay nada que arreglar.
+
+**El hallazgo: el alerzal milenario está cargado tres veces, y es la consulta
+más grande del destino.** Siguiendo la regla del 27/12 —leer el texto antes de
+enlazarlo— apareció que `bosque-de-alerces-milenarios-glaxiar` (LIMITS, 5 h) y
+`safari-lacustre-bosque-de-alerces-milenarios-glaxiar` (MerakiSur, 5 h) publican
+**el mismo texto palabra por palabra**, y que `safari-lacustre-al-alerce-milenario-cleona`
+es la tercera carga del mismo paseo. La misma embarcación, el mismo circuito,
+tres páginas idénticas y tres precios. Por eso el bloque enlaza
+`expedicion-menendez-glaxiar`, que tiene texto propio y combina el alerzal con
+el glaciar. Apareció también un par nuevo que el barrido de los 200 caracteres
+no ve, igual que el de raquetas de ayer: `cabalgatas-en-esquel` y
+`cabalgatas-familiares` comparten el párrafo entero de Chacra Los Álamos y
+cuestan lo mismo. Los dos grupos quedaron anotados en el pendiente 2.
+
+**Qué mido como resultado esperado.** Que la guía empiece a repartir autoridad
+hacia las doce fichas, y en particular hacia las tres que hasta hoy sólo tenían
+una nota editorial y ningún camino a la compra desde esta página: `lago-bagillt`
+("lago Baguilt Trevelin excursión"), `piedra-parada` ("Piedra Parada cañadón de
+la Buitrera excursión") y `turismo-ancestral-sierra-colorada-lago-rosario`
+("turismo ancestral mapuche Trevelin"). Y que el `trekking-glaciar-torrecillas-glaxiar`,
+que la guía nombra tres veces en su texto y no enlazaba, empiece a aparecer en
+"trekking glaciar Torrecillas".
+
+**Qué quedó pendiente.** El **11h queda cerrado y con él la familia completa de
+pendientes de enlazado interno del repo (3c, 11c, 11e, 11f, 11g, 11h)**: no
+queda ninguna página informativa ni guía de micrositio que no enlace oferta.
+Lo que sigue abierto del tema es el **5b**, que es arreglo de admin. Arriba de
+todo siguen las decisiones que no son mías: el duplicado del catálogo —que hoy
+sumó dos grupos más, uno de ellos de tres caras—, **el texto que les falta a
+las tres fichas de Caviahue–Copahue**, la raqueta corta de MerakiSur que
+conviene despublicar, los tres solapamientos de All patagonia del 28/11, las
+dos cosas chicas del 03/12, las dos erratas de la guía del dragón del 12/12, el
+HTML de Word del 23/12 y el **Browser Cache TTL de Cloudflare**. IndexNow avisó
+por la URL tocada: **Yandex 200, Bing 403 por trigésima quinta vez** (pendiente
+11, esperando el token XML de Marcelo).

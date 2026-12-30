@@ -73,6 +73,22 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
 
 ## Para Marcelo
 
+- **El encabezado grande de `/valle-del-chubut` dice `CORREDOR Ruta 7`, y eso
+  no lo busca nadie (30/12).** Es la única de las tres landings de destino cuyo
+  `<h1>` no nombra el destino: `/puerto-madryn` dice "Excursiones en Puerto
+  Madryn" y `/esquel-trevelin` "Qué hacer en Esquel y Trevelin". El `<h1>` es la
+  línea más importante que lee Google de una página, y "corredor ruta 7" no es
+  una consulta que exista; lo que la gente escribe es "valle del Chubut", "qué
+  hacer en Gaiman", "Trelew turismo". **El cambio es una línea** y el texto
+  natural es `Qué hacer en el Valle del Chubut`, que es lo que desde hoy dice el
+  título de la página. **No lo toqué porque se ve**: es el encabezado blanco
+  grande arriba de la foto del hero, y cambiar lo que se ve en una página de
+  destino no es decisión mía. Decime que sí y lo hago en la corrida siguiente.
+  *(En la misma corrida sí corregí, sin preguntar, "Ruta de los **Galeces**" →
+  "Galeses", que estaba siete veces en esa página y era un error de tipeo: la
+  palabra no existe y no devuelve un solo resultado en Google. Si era a
+  propósito, avisame y lo vuelvo atrás.)*
+
 - **Hay una ficha de raquetas cargada dos veces por el mismo prestador, y una
   de las dos sobra (28/12).** MerakiSur tiene publicadas `CAMINATA CON
   RAQUETAS` (683 caracteres) y `Senderismo con raquetas de nieve por La Curva
@@ -1959,6 +1975,58 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    hero sin `max-width`. Valor bajo pero real: las dos son páginas de destino
    con intención de compra y el tráfico de destino es mayoritariamente móvil.
 
+   **RESUELTO EL 30/12/2026, y eran tres páginas, no dos.** El barrido de las
+   42 URLs del sitemap que no son fichas ni notas de la revista, renderizadas a
+   390 y a 360 px, encontró que `/puerto-madryn` tenía el mismo problema y que
+   **no hay ninguna otra página del sitio con desborde**. Las causas eran dos y
+   las dos están en la plantilla compartida de las tres landings: *(1)* el botón
+   `Ver excursiones` de la cabecera, que a 390 px terminaba en el píxel 420 —o
+   sea 30 px afuera de la pantalla— y además partía su texto en dos renglones, y
+   *(2)* la `.season-table`, que a 360 px mide entre 347 y 358 px de ancho
+   mínimo contra los 312 que le deja el `.wrap`. **El arreglo no achica la
+   marca: la apila.** `Patagonia` y `Experiencias` pasan a dos líneas en
+   celular (17 px, contra los 19 de escritorio), con lo que el logo baja de 275
+   a 162 px y el botón entra entero en un renglón; la tabla baja a 13 px con
+   11/8 de padding. Medido con Chromium a 320/360/390/412/480/520/521/768 y
+   1280 px: **desborde 0 en todos**, y arriba de 520 px no cambia un píxel.
+   Verificado contra producción después del deploy.
+
+   **Y el método quedó en el script, que es lo que evita que vuelva a pasar.**
+   El motivo por el que esto estuvo anotado desde el 14/12 sin que ningún
+   barrido lo levantara es que `scripts/barrido-render.mjs` renderiza a 1.280
+   px, que es ancho de escritorio, y **a 1.280 px ninguna página del sitio
+   desborda**. Ahora acepta `--movil`: renderiza a 390 px e informa cuántos
+   píxeles se sale la página y los cuatro primeros elementos que la sacan.
+   Conviene correrlo así cada vez que se toca una página de `public/`.
+
+10c. **NUEVO — el `<title>` y la meta description de `public/` no los mira
+   nadie, y tres páginas los tenían fuera de rango.** El barrido de
+   mantenimiento controla el largo del título y de la description **de las 59
+   guías de la revista** (`meta-guias.json`, rango 125–160) y de las 132 fichas,
+   pero **las 30 páginas sueltas de `public/` no las controla nada**: lo que se
+   escribió a mano el día que se creó la página se queda así para siempre. El
+   30/12 se midieron las 30 y aparecieron tres fuera de rango, las tres
+   arregladas en la misma corrida (ver "Hecho"): `/valle-del-chubut` (título de
+   93 caracteres y description de 275), `/puerto-madryn` (74 y 198) y
+   `/esquel-trevelin` (69 y 196). **Lo que queda, por orden y todo de valor
+   bajo:** `/cuotas` tiene description de 198 (pero es una landing de captación
+   fuera del interés orgánico), la home tiene 173 —17 de más, se corta la última
+   frase— y `/registro-agencias` 179. **Lo que convendría es sumarle el chequeo
+   al `scripts/barrido-mantenimiento.mjs`**, que es el que corre todas las
+   noches: leer el `<title>` y la `description` de los HTML de `public/` y
+   avisar si el título pasa de 65 o la description se va de 125–160. Son veinte
+   líneas y cierra el agujero para siempre.
+
+   **Y un hallazgo aparte del mismo barrido, que sí vale una decisión:** el
+   `<h1>` de `/valle-del-chubut` dice **`CORREDOR Ruta 7`**. Es la única página
+   de destino cuyo H1 no nombra el destino —`/puerto-madryn` dice "Excursiones
+   en Puerto Madryn" y `/esquel-trevelin` "Qué hacer en Esquel y Trevelin"—, y
+   "corredor ruta 7" no lo busca nadie: lo que se busca es "valle del Chubut",
+   "qué hacer en Gaiman", "Trelew turismo". El H1 es el encabezado grande que se
+   ve arriba de la foto, así que cambiarlo **se ve en la página** y por eso no
+   se tocó: va a "Para Marcelo". El cambio natural es `Qué hacer en el Valle del
+   Chubut`, que es lo que ahora dice el título.
+
 11. **Bing rechaza IndexNow.** Yandex acepta las URLs (200 OK); Bing y el
     endpoint compartido devuelven 403 `UserForbiddedToAccessSite` aunque la
     clave esté bien publicada y accesible. Falta reclamar el sitio en Bing
@@ -2643,6 +2711,33 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **30/12/2026** — **Las tres landings de destino dejaron de desbordarse a lo
+  ancho en celular (pendiente 10b-e), y el barrido aprendió a detectarlo.**
+  `/puerto-madryn`, `/esquel-trevelin` y `/valle-del-chubut` tenían
+  `scrollWidth` 420 contra 390 de pantalla: el lector tenía que arrastrar la
+  página de costado y el botón `Ver excursiones` se salía partido en dos
+  renglones. Eran el botón de la cabecera y la `.season-table`. La marca pasa a
+  dos líneas en celular en vez de achicarse y la tabla baja padding y cuerpo
+  sólo abajo de 520 px. Desborde 0 a 320/360/390/412/480/520/521/768/1280,
+  verificado contra producción. `scripts/barrido-render.mjs --movil` renderiza
+  ahora a 390 px e informa el desborde y quién lo causa, que es lo que faltaba
+  para que esto no se escapara: el barrido corría a 1.280 px, donde no desborda
+  ninguna página.
+
+- **30/12/2026** — **Títulos y meta descriptions de las tres landings, que
+  Google venía cortando (pendiente 10c).** `/valle-del-chubut` tenía título de
+  93 caracteres —se cortaba antes de nombrar Trelew, Gaiman y Dolavon— y
+  description de 275, casi el doble del límite; `/puerto-madryn` 74 y 198;
+  `/esquel-trevelin` 69 y 196. Quedaron en 64/154, 63/150 y 59/143, con el
+  destino al principio y los nombres propios que se buscan. Se actualizaron
+  también `og:title` y `twitter:title`, que repetían el título largo; el
+  `og:description` quedó como estaba porque es el corto y es el que se ve al
+  compartir. **Y se corrigió un error de tipeo que estaba siete veces en
+  `/valle-del-chubut`:** "Ruta de los **Galeces**" por "Galeses", una de ellas
+  adentro de una pregunta del `FAQPage`. Es una palabra que no existe y que no
+  busca nadie —cero resultados en Google—, así que no se perdió ninguna
+  consulta al cambiarla.
 
 - **29/12/2026** — **Pendiente 11h cerrado: la guía de revista de la cordillera
   pasó de CERO a DOCE fichas enlazadas, y con eso no queda ninguna página de
@@ -8457,3 +8552,62 @@ dos cosas chicas del 03/12, las dos erratas de la guía del dragón del 12/12, e
 HTML de Word del 23/12 y el **Browser Cache TTL de Cloudflare**. IndexNow avisó
 por la URL tocada: **Yandex 200, Bing 403 por trigésima quinta vez** (pendiente
 11, esperando el token XML de Marcelo).
+
+### 30/12/2026 — El celular dejó de tener que arrastrarse de costado, y tres títulos que Google cortaba
+
+**Qué hice.** El mantenimiento de cada corrida dio limpio —132 de 132 fichas con
+meta description escrita, ninguna ficha nueva del admin, nada que reabra el
+pendiente 9—, así que el de más arriba que se podía tocar desde el código era el
+**10b(e)**: el desborde horizontal anotado el 14/12 y nunca atacado. **Eran tres
+páginas y no dos**, y el barrido de las 42 URLs del sitemap que no son fichas ni
+notas confirmó que no hay ninguna otra. Las causas, las dos de la plantilla que
+comparten: el botón `Ver excursiones` de la cabecera terminaba en el píxel 420 de
+una pantalla de 390 —y encima partido en dos renglones— y la tabla de temporadas
+es más ancha que un teléfono de 360. **La marca ahora se apila en dos líneas en
+vez de achicarse**, con lo que el logo baja de 275 a 162 px y el botón entra
+entero; la tabla baja cuerpo y padding sólo abajo de 520 px. Desborde 0 a nueve
+anchos distintos y ni un píxel de cambio arriba de 520.
+
+**Lo que hace que esto no vuelva a pasar, que es la mitad del trabajo.** Esto
+estuvo quince días anotado sin que ningún barrido lo levantara, y el motivo es
+que `barrido-render.mjs` renderiza a 1.280 px, donde **ninguna** página del sitio
+desborda. Ahora tiene `--movil`: renderiza a 390 px, informa cuántos píxeles se
+sale la página y nombra los primeros cuatro elementos que la sacan. Con eso el
+chequeo entra en la rutina y no depende de que alguien se acuerde.
+
+**El hallazgo, del mismo barrido: a las 30 páginas sueltas de `public/` no les
+mira el título nadie.** El mantenimiento controla el largo del `<title>` y la
+description de las 59 guías de la revista y de las 132 fichas, pero lo que se
+escribió a mano el día que nació una landing se queda así para siempre. Medidas
+las 30, tres estaban fuera de rango y son justo las tres de destino:
+`/valle-del-chubut` con un título de **93 caracteres** —se cortaba antes de
+nombrar Trelew, Gaiman y Dolavon, que es lo que la gente busca— y una
+description de **275**, casi el doble de lo que Google muestra; `/puerto-madryn`
+74 y 198; `/esquel-trevelin` 69 y 196. Las tres quedaron adentro del rango con el
+destino al principio. Y apareció un error de tipeo repetido siete veces:
+**"Ruta de los Galeces"** por "Galeses", una de ellas adentro de una pregunta del
+`FAQPage`. Es una palabra que no existe —cero resultados en Google—, así que
+corregirla no pierde ninguna consulta y gana las de "ruta de los galeses".
+
+**Qué mido como resultado esperado.** En móvil, que las tres landings dejen de
+dar señal de mobile-friendly roto, que es donde cae la mayoría del tráfico de
+destino. En el buscador, que el fragmento de `/valle-del-chubut` empiece a
+mostrar los tres pueblos que ahora entran en el título —"qué hacer en Gaiman",
+"Trelew turismo", "Dolavon molino"—, que hasta hoy Google cortaba antes de
+llegar, y que las tres descriptions se vean enteras en vez de terminar en
+puntos suspensivos.
+
+**Qué quedó pendiente.** El **10c, nuevo**: sumarle al barrido de mantenimiento
+el control de título y description de los HTML de `public/`, que son veinte
+líneas y cierran el agujero —quedan `/cuotas` con 198, la home con 173 y
+`/registro-agencias` con 179, los tres de valor bajo—. Y en "Para Marcelo", el
+`<h1>` de `/valle-del-chubut`, que dice **`CORREDOR Ruta 7`**: es la única
+landing cuyo encabezado no nombra el destino y "corredor ruta 7" no lo busca
+nadie, pero cambiarlo se ve en la página y no es mío. Arriba de todo siguen las
+decisiones que no son mías: el duplicado del catálogo con sus 20 grupos, el
+texto que les falta a las tres fichas de Caviahue–Copahue, la raqueta corta de
+MerakiSur que conviene despublicar, los tres solapamientos de All patagonia del
+28/11, las dos erratas de la guía del dragón del 12/12, el HTML de Word del
+23/12 y el **Browser Cache TTL de Cloudflare**. IndexNow avisó por las URLs
+tocadas: **Yandex 200, Bing 403 por trigésima sexta vez** (pendiente 11,
+esperando el token XML de Marcelo).

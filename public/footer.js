@@ -87,7 +87,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="https://tienda.patagoniapuntos.com" target="_blank" rel="noopener" class="flex items-center gap-2 text-gray-300 hover:text-[#E91E63] transition-colors">
+                            <a href="https://patagoniapuntos.com/v2/" target="_blank" rel="noopener" class="flex items-center gap-2 text-gray-300 hover:text-[#E91E63] transition-colors">
                                 <i class="fa-solid fa-coins text-xs" style="color:#E91E63;"></i>
                                 <span>Patagonia Puntos</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-[9px] opacity-60"></i>

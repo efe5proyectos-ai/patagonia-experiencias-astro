@@ -83,7 +83,7 @@ const schemaOrg = {
           <a href="/guias/" class="hidden md:flex items-center gap-2 text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full text-slate-500 hover:bg-brand-fuchsia/5 hover:text-brand-fuchsia transition-all"><i class="fa-solid fa-newspaper"></i> {T.revista}</a>
           <a href={idioma === 'pt' ? '/pt-br/experiencias/' : '/experiencias/'} class="hidden md:flex items-center gap-2 text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full text-slate-500 hover:bg-brand-fuchsia/5 hover:text-brand-fuchsia transition-all"><i class="fa-solid fa-compass"></i> {T.experiencias}</a>
           <a href="/guias-de-viaje/" class="hidden md:flex items-center gap-2 text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full text-slate-500 hover:bg-brand-fuchsia/5 hover:text-brand-fuchsia transition-all"><i class="fa-solid fa-book-open"></i> {T.guia}</a>
-          <a href="https://tienda.patagoniapuntos.com" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-2 text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full text-slate-500 hover:bg-brand-fuchsia/5 hover:text-brand-fuchsia transition-all"><i class="fa-solid fa-coins"></i> {T.puntos}</a>
+          <a href="https://patagoniapuntos.com/v2/" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-2 text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full text-slate-500 hover:bg-brand-fuchsia/5 hover:text-brand-fuchsia transition-all"><i class="fa-solid fa-coins"></i> {T.puntos}</a>
           {linkOtroIdioma && <a href={linkOtroIdioma} hreflang={idioma === 'pt' ? 'es-AR' : 'pt-BR'} class="hidden sm:flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest px-3 py-2 rounded-full text-slate-500 hover:text-brand-fuchsia transition-all"><i class="fa-solid fa-globe"></i> {T.idiomaOtro}</a>}
           <a href={idioma === 'pt' ? '/pt-br/experiencias/' : 'https://patagoniaexperiencias.com/#experiencias'} class="flex shrink-0 items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest px-3 sm:px-5 py-2.5 rounded-full bg-brand-fuchsia text-white shadow-lg shadow-brand-fuchsia/30 hover:bg-brand-fuchsiaDark transition-all"><i class="fa-solid fa-ticket hidden sm:inline"></i> {T.reservar}</a>
         </nav>
@@ -103,7 +103,7 @@ const schemaOrg = {
           <ul class="space-y-2 text-sm">
             <li><a href="/guias/" class="text-white/70 hover:text-brand-fuchsia transition-colors">{T.revistaGuias}</a></li>
             <li><a href={idioma === 'pt' ? '/pt-br/experiencias/' : '/experiencias/'} class="text-white/70 hover:text-brand-fuchsia transition-colors">{T.experiencias}</a></li>
-            <li><a href="https://tienda.patagoniapuntos.com" class="text-white/70 hover:text-brand-fuchsia transition-colors">Patagonia Puntos</a></li>
+            <li><a href="https://patagoniapuntos.com/v2/" class="text-white/70 hover:text-brand-fuchsia transition-colors">Patagonia Puntos</a></li>
             {idioma !== 'pt' && <li><a href="/prestadores" class="text-white/70 hover:text-brand-fuchsia transition-colors">{T.prestador}</a></li>}
             {idioma !== 'pt' && <li><a href="/cuotas" class="text-white/70 hover:text-brand-fuchsia transition-colors">Viajá en cuotas</a></li>}
             {idioma !== 'pt' && <li><a href="/aike" class="text-white/70 hover:text-brand-fuchsia transition-colors">AIKE, armá tu escapada</a></li>}

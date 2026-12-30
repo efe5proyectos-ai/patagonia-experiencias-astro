@@ -295,7 +295,7 @@ function HeroCard({
     className: "w-2 h-2 bg-brand-fuchsia rounded-full animate-pulse"
   }), React.createElement("p", {
     className: "text-white/70 font-bold uppercase tracking-[0.2em] text-[10px]"
-  }, "Tus puntos acumulados")), React.createElement("div", {
+  }, "Tus puntos para usar")), React.createElement("div", {
     className: "flex items-baseline gap-3 mb-3 float-soft"
   }, React.createElement("h1", {
     className: "font-title font-black text-6xl md:text-8xl text-white tracking-tighter leading-none"
@@ -307,9 +307,9 @@ function HeroCard({
     className: "fa-regular fa-clock text-brand-fuchsia text-xs"
   }), React.createElement("p", {
     className: "text-[11px] text-white/80 font-medium"
-  }, "Tus nuevos puntos pueden tardar hasta ", React.createElement("span", {
+  }, "Es el mismo saldo que ves en ", React.createElement("span", {
     className: "font-bold text-white"
-  }, "24 hs h\xE1biles"), " en impactar"))), React.createElement("div", {
+  }, "Patagonia Puntos")))), React.createElement("div", {
     className: "md:col-span-2"
   }, React.createElement("button", {
     onClick: onShowQR,
@@ -358,7 +358,7 @@ function TabMisPuntos({
     className: "fa-solid fa-coins"
   })), React.createElement("p", {
     className: "text-[10px] font-bold uppercase tracking-widest text-slate-500"
-  }, "Total acumulado")), React.createElement("p", {
+  }, "Tus puntos para usar")), React.createElement("p", {
     className: "font-title font-black text-3xl text-brand-dark"
   }, totalPuntos.toLocaleString('es-AR'), React.createElement("span", {
     className: "text-sm text-slate-400 ml-1"
@@ -398,7 +398,7 @@ function TabMisPuntos({
     className: "flex items-start gap-2"
   }, React.createElement("i", {
     className: "fa-solid fa-check text-emerald-500 text-xs mt-1"
-  }), React.createElement("span", null, "Los puntos se sincronizan con tu cuenta en la ", React.createElement("strong", null, "tienda oficial"), " donde pod\xE9s canjearlos por beneficios.")), React.createElement("li", {
+  }), React.createElement("span", null, "Los us\xE1s en ", React.createElement("strong", null, "Patagonia Puntos"), ": escane\xE1s el QR del comercio adherido y pag\xE1s tu beneficio con puntos.")), React.createElement("li", {
     className: "flex items-start gap-2"
   }, React.createElement("i", {
     className: "fa-solid fa-check text-emerald-500 text-xs mt-1"
@@ -416,12 +416,12 @@ function TabMisPuntos({
     className: "font-title font-black text-xl text-brand-dark mb-1"
   }, "Canje\xE1 tus puntos"), React.createElement("p", {
     className: "text-sm text-slate-500 leading-relaxed"
-  }, "Acced\xE9 al cat\xE1logo completo de beneficios en la tienda oficial. Descuentos, experiencias y m\xE1s.")), React.createElement("a", {
-    href: "https://tienda.patagoniapuntos.com",
+  }, "Acced\xE9 al cat\xE1logo completo de beneficios de Patagonia Puntos: comercios, alojamientos y excursiones.")), React.createElement("a", {
+    href: "https://patagoniapuntos.com/v2/",
     target: "_blank",
     rel: "noopener noreferrer",
     className: "btn-tienda inline-flex items-center justify-center gap-3 text-white px-8 py-4 rounded-2xl font-bold uppercase tracking-widest text-sm shadow-lg whitespace-nowrap"
-  }, "Ir a la Tienda Oficial", React.createElement("i", {
+  }, "Usar mis puntos", React.createElement("i", {
     className: "fa-solid fa-arrow-up-right-from-square text-xs"
   })))));
 }
@@ -650,6 +650,22 @@ function App() {
   const [activeTab, setActiveTab] = useState('puntos');
   const [showQR, setShowQR] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  // Billetera única: el saldo real vive en Patagonia Puntos (reservas + QR + notas - canjes)
+  const [cuentaPP, setCuentaPP] = useState(null);
+  const leerSaldoPP = () => {
+    const u = auth.currentUser;
+    if (!u || u.isAnonymous) return;
+    u.getIdToken().then(t => fetch('https://us-central1-patagonia-experiencias.cloudfunctions.net/ppMiCuenta', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + t }, body: '{"data":{}}' })).then(x => x.json()).then(j => {
+      if (j && j.result) setCuentaPP(j.result);
+    }).catch(e => console.warn('Saldo de Patagonia Puntos:', e && e.message));
+  };
+  useEffect(() => {
+    if (authState !== 'logged_in') return;
+    leerSaldoPP();
+    const alVolver = () => { if (!document.hidden) leerSaldoPP(); };
+    document.addEventListener('visibilitychange', alVolver);
+    return () => document.removeEventListener('visibilitychange', alVolver);
+  }, [authState, tours.length]);
   useEffect(() => {
     const unsub = auth.onAuthStateChanged(async currentUser => {
       if (!currentUser) {
@@ -686,7 +702,7 @@ function App() {
     if (authState !== 'logged_in' || !user?.email) return;
     setToursLoading(true);
     const userEmail = user.email.toLowerCase().trim();
-    const unsub = db.collection('artifacts').doc(appId).collection('public').doc('data').collection('reservas').onSnapshot(async snap => {
+    const unsub = db.collection('artifacts').doc(appId).collection('public').doc('data').collection('reservas').where('clienteEmail', '==', user.email).onSnapshot(async snap => {
       try {
         const reservasUsuario = [];
         snap.forEach(doc => {
@@ -785,7 +801,7 @@ function App() {
       setErrorMsg('No se pudo iniciar sesión. Intentá de nuevo.');
     }
   };
-  const totalPuntos = tours.reduce((acc, t) => acc + (Number(t.puntosSumados) || 0), 0);
+  const totalPuntos = cuentaPP ? Number(cuentaPP.puntos) || 0 : tours.reduce((acc, t) => acc + (Number(t.puntosSumados) || 0), 0);
   if (authState === 'loading') {
     return React.createElement("div", {
       className: "min-h-screen flex items-center justify-center bg-slate-50"
@@ -891,7 +907,7 @@ root.render(React.createElement(App, null));
   if(!u||u.isAnonymous||!u.providerData.some(function(p){return p.providerId==='google.com'}))return;
   e.preventDefault();var nueva=a.target==='_blank'?window.open('about:blank','_blank'):null,dest=a.href;
   u.getIdToken().then(function(t){return fetch('https://us-central1-patagonia-experiencias.cloudfunctions.net/ppTokenPuntos',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:'{"data":{}}'})})
-   .then(function(r){return r.json()}).then(function(j){if(j&&j.result&&j.result.token)dest='https://patagoniapuntos.com/v2/#sso='+encodeURIComponent(j.result.token)+'&rol=viajero'})
+   .then(function(r){return r.json()}).then(function(j){if(j&&j.result&&j.result.token)dest='https://patagoniapuntos.com/v2/#sso='+encodeURIComponent(j.result.token)+'&rol=viajero'+(/#premio-|#catalogo/.test(dest)?'&ir='+encodeURIComponent(dest.split('#')[1]):'')})
    .catch(function(){}).then(function(){if(nueva)nueva.location=dest;else location.href=dest});
 },true)})();
 </script>

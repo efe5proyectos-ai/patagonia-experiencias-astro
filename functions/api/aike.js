@@ -213,7 +213,7 @@ async function planesVigentes(env) {
 const PUNTOS_INFO = {
   que_es: 'Patagonia Puntos es el programa de beneficios para turistas de la Patagonia: sumás puntos y accedés a descuentos y beneficios en comercios, gastronomía, hotelería y prestadores adheridos.',
   como_sumar: 'Se suman puntos al reservar experiencias en Patagonia Experiencias y en los comercios adheridos.',
-  url: 'https://tienda.patagoniapuntos.com',
+  url: 'https://patagoniapuntos.com/v2/',
   nota: 'El detalle de cada beneficio vigente está en la tienda de Patagonia Puntos.',
 };
 

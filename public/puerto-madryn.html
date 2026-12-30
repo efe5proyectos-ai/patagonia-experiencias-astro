@@ -226,7 +226,15 @@
             .hero-stats { gap: 24px; }
             section { padding: 52px 0; }
         }
-    </style>
+    /* Celular angosto. Antes de esto la pagina desbordaba 30 px a 390 y 60 px a 360:
+   el boton de la cabecera se salia de la pantalla y partia "Ver excursiones" en
+   dos renglones, y la tabla de temporadas era mas ancha que el telefono. La
+   marca pasa a dos lineas (Patagonia / Experiencias) en vez de achicarse, y asi
+   el boton entra entero en un solo renglon. Medido con Chromium a
+   320/360/390/412/480/520/521 px: arriba de 520 px no cambia nada. */
+@media(max-width:520px){header .wrap{padding-left:16px;padding-right:16px;}.logo-text{font-size:17px;line-height:1.08;}.logo-text>span{display:block;}.nav-cta{white-space:nowrap;font-size:13px;padding:9px 14px;}.season-table{font-size:13px;}.season-table th,.season-table td{padding:11px 8px;}}
+@media(max-width:339px){.logo{gap:8px;}.logo-text{font-size:15px;}.nav-cta{font-size:12px;padding:8px 12px;}}
+</style>
 </head>
 <body>
 

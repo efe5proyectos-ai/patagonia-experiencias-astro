@@ -126,7 +126,7 @@ function normalizarExperiencia(doc, agencias, planes) {
     temporada: doc.temporada || '',
     etiqueta: doc.etiqueta && doc.etiqueta !== 'Ninguna' ? doc.etiqueta : '',
     rating: doc.rating || 4.8,
-    likes: Number(doc.likes) || 0,
+    likes: (Number(doc.likes) || 0) + (Number(doc.likesReales) || 0),
     urgencia: doc.urgenciaConfig || null,
     esGastroReferencia: doc.categoria === 'gastronomia' && doc.tipoGastro === 'referencia',
     puntos: Number(doc.puntosPorReserva) || 5000,

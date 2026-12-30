@@ -2455,7 +2455,39 @@ const marcarLikeLocal = tourId => {
   } catch (e) {}
 };
 const totalLikes = tour => {
-  return Number(tour?.likesReales) || 0;
+  return (Number(tour?.likes) || 0) + (Number(tour?.likesReales) || 0);
+};
+/* Me gusta → Patagonia Puntos: con sesión de Google suma 50 pts (una vez por nota o experiencia, hasta 5 por día). */
+const PP_FN = 'https://us-central1-patagonia-experiencias.cloudfunctions.net/';
+const avisoPuntos = (html) => {
+  try {
+    let t = document.getElementById('pp-aviso-gusta');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'pp-aviso-gusta';
+      t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:#1A1A2E;color:#fff;padding:12px 18px;border-radius:999px;font:600 14px/1.3 Inter,Arial,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center';
+      document.body.appendChild(t);
+    }
+    t.innerHTML = html;
+    t.style.display = 'block';
+    clearTimeout(t._h);
+    t._h = setTimeout(() => { t.style.display = 'none'; }, 5000);
+  } catch (e) {}
+};
+const sumarPuntosMeGusta = async (sitio, id) => {
+  try {
+    const u = firebase.auth().currentUser;
+    if (!u || u.isAnonymous) {
+      avisoPuntos('❤️ ¡Gracias! <a href="https://patagoniapuntos.com/v2/?g=' + sitio + '-' + encodeURIComponent(String(id)) + '&utm_source=experiencias&utm_medium=megusta" target="_blank" rel="noopener" style="color:#FF7AC0;text-decoration:underline">Sumá 50 puntos con tu me gusta ›</a>');
+      return;
+    }
+    const tk = await u.getIdToken();
+    const r = await fetch(PP_FN + 'ppMeGustaPuntos', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tk }, body: JSON.stringify({ data: { sitio, id: String(id) } }) });
+    const j = await r.json();
+    const res = j.result || {};
+    if (res.puntos) avisoPuntos('❤️ +' + res.puntos + ' puntos en Patagonia Puntos por tu me gusta');
+    else if (res.sinCuenta) avisoPuntos('❤️ ¡Gracias! <a href="https://patagoniapuntos.com/v2/?g=' + sitio + '-' + encodeURIComponent(String(id)) + '&utm_source=experiencias&utm_medium=megusta" target="_blank" rel="noopener" style="color:#FF7AC0;text-decoration:underline">Abrí tu cuenta y sumá 50 puntos ›</a>');
+  } catch (e) {}
 };
 const sumarLikeFirestore = async tourId => {
   try {
@@ -3927,6 +3959,7 @@ function TourCard({
       setTimeout(() => setPopAnim(false), 500);
       marcarLikeLocal(tour.id);
       sumarLikeFirestore(tour.id);
+      sumarPuntosMeGusta('tour', tour.id);
     },
     className: `absolute bottom-6 right-4 backdrop-blur-md px-2.5 py-1.5 rounded-lg flex items-center justify-center transition-all border z-20 shadow-sm gap-1.5 cursor-pointer ${yaLike ? 'bg-rose-500/90 border-rose-300 text-white' : 'bg-white/20 hover:bg-brand-fuchsia border-white/30 text-white hover:border-brand-fuchsia'} ${popAnim ? 'like-pop' : ''}`
   }, React.createElement("i", {
@@ -4336,6 +4369,7 @@ function TourDetailPage({
     setTimeout(() => setLikePopAnim(false), 500);
     marcarLikeLocal(tour.id);
     sumarLikeFirestore(tour.id);
+    sumarPuntosMeGusta('tour', tour.id);
   };
   const totalPax = viajeros.adultos + viajeros.ninos;
   const tourP = tourConPrecioTemporada(tour, fecha);
@@ -6539,6 +6573,7 @@ function ArticleSocialBar({
     } catch (err) {
       console.warn('No se pudo persistir el like.', err);
     }
+    if (nuevo) sumarPuntosMeGusta('experiencias', article.id);
   };
   const showToast = msg => {
     setToast(msg);

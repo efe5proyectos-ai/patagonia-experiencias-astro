@@ -12,6 +12,7 @@
      node scripts/barrido-render.mjs                 # todo el sitemap servido
      node scripts/barrido-render.mjs <url> [<url>…]  # sólo esas
      node scripts/barrido-render.mjs --fallos <url>  # recursos 404 de esa URL
+     node scripts/barrido-render.mjs --movil [<url>…] # desborde horizontal en celular
 
    OJO con el método, aprendido a los golpes:
    - NO usar waitUntil:'networkidle': Firestore y el píxel de Meta dejan
@@ -20,6 +21,12 @@
      --fallos subcuenta los 404 de abajo del pliegue.
    - Un enlace .html no está roto: Cloudflare Pages responde 308 y la página
      carga. Lo que cuesta es el salto en cada rastreo.
+   - Sin --movil el render va a 1280 px, que es el ancho de escritorio: a ese
+     ancho NINGUNA página de este sitio desborda. El desborde horizontal sólo
+     se ve con --movil (390 px), y el 30/12 así aparecieron las tres landings
+     de destino con scrollWidth 420 (ver pendiente 10b del archivo). El tráfico
+     de destino es mayoritariamente de celular, así que conviene correrlo con
+     --movil cada vez que se toca una página de public/.
    =========================================================================== */
 // Playwright no está en el node_modules del repo: viene instalado en el
 // entorno de la corrida automática. Se prueba primero el paquete normal (por
@@ -40,6 +47,7 @@ const SITIO = 'https://patagoniaexperiencias.com';
 
 const args = process.argv.slice(2);
 const soloFallos = args[0] === '--fallos';
+const movil = args.includes('--movil');
 let urls = (soloFallos ? args.slice(1) : args).filter((a) => a.startsWith('http'));
 
 if (!urls.length) {
@@ -49,7 +57,9 @@ if (!urls.length) {
 }
 
 const navegador = await chromium.launch();
-const ctx = await navegador.newContext({ userAgent: UA });
+const ctx = await navegador.newContext(
+  movil ? { userAgent: UA, viewport: { width: 390, height: 844 } } : { userAgent: UA },
+);
 const filas = [];
 
 for (const url of urls) {
@@ -76,6 +86,22 @@ for (const url of urls) {
         desc: (document.querySelector('meta[name=description]')?.content || '').length,
         og: document.querySelectorAll('meta[property^="og:"]').length,
         txt: (document.body.innerText || '').replace(/\s+/g, ' ').trim().length,
+        // Desborde horizontal: cuántos píxeles se sale la página del ancho de
+        // la pantalla, y quién lo causa. Un desborde obliga al lector a
+        // arrastrar la página de costado y es señal de mobile-friendly roto.
+        desborde: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        culpables: (() => {
+          const iw = document.documentElement.clientWidth;
+          const vistos = new Set();
+          for (const el of document.querySelectorAll('*')) {
+            const c = el.getBoundingClientRect();
+            if (!c.width || !c.height || c.right <= iw + 1) continue;
+            const clase = (el.className || '').toString().trim().split(/\s+/)[0] || '';
+            vistos.add(el.tagName.toLowerCase() + (clase ? '.' + clase : ''));
+            if (vistos.size >= 4) break;
+          }
+          return [...vistos];
+        })(),
       };
     }) };
   } catch (e) { f.err = String(e).slice(0, 90); }
@@ -114,6 +140,7 @@ for (const f of filas) {
   if (!f.desc) avisos.push(`${corto(f.url)} · sin meta description`);
   if (!f.og) avisos.push(`${corto(f.url)} · sin Open Graph: al compartirla no muestra tarjeta`);
   if (f.fallos) avisos.push(`${corto(f.url)} · ${f.fallos} recurso(s) que no cargan (correr con --fallos para ver cuáles)`);
+  if (movil && f.desborde > 1) avisos.push(`${corto(f.url)} · desborda ${f.desborde} px a lo ancho en celular: ${(f.culpables || []).join(', ')}`);
 }
 console.log(`\n### A revisar (${avisos.length})`);
 for (const a of avisos) console.log('  - ' + a);

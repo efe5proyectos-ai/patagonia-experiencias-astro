@@ -254,3 +254,58 @@ for (const d of activos) {
   if (motivos.length) sucios.push(`"${crudo}" → ${motivos.join(' · ')}`);
 }
 bloque('Nombres de prestador sucios en el admin (el código ya los publica limpios)', sucios);
+
+// ─────────────────────────────────────────────────────────────
+//  9. TÍTULO Y META DESCRIPTION DE LAS PÁGINAS DE `public/`
+//
+// Agregado el 31/12/2026 — pendiente 10c. Hasta hoy el barrido controlaba el
+// largo del `<title>` y de la description de las 59 guías de la revista
+// (`meta-guias.json`) y de las 132 fichas, pero **las páginas sueltas de
+// `public/` no las miraba nadie**: lo que se escribió a mano el día que nació
+// una landing se quedaba así para siempre. El 30/12 se midieron a mano y tres
+// estaban fuera de rango; el 31/12, mirando también las carpetas con
+// `index.html`, aparecieron ocho más —las ocho guías de micrositio, con
+// descriptions de 189 a 201 caracteres, o sea cortadas en el buscador—.
+//
+// La lista NO se copia: se lee de `astro.config.mjs`, que es la lista blanca
+// del sitemap. Así una página nueva entra a este chequeo el mismo día que
+// entra al sitemap, sin que haya que acordarse de sumarla en dos lados.
+//
+// Rangos: título hasta 65 caracteres (Google corta cerca de 60 en escritorio
+// y 70 en móvil) y description de 125 a 160, el mismo rango que ya se le
+// exige a `meta-guias.json`.
+//
+// Zona prohibida: `patagonia-experiencias` y las tres páginas de pago se
+// informan igual —el barrido sólo lee— pero quedan marcadas para que nadie
+// las toque desde una corrida.
+// ─────────────────────────────────────────────────────────────
+const PROHIBIDAS = new Set(['patagonia-experiencias', 'pago-confirmado', 'pago-pendiente', 'pago-rechazado']);
+const configAstro = fs.readFileSync(path.join(RAIZ, 'astro.config.mjs'), 'utf8');
+const listaDe = (nombre) => {
+  const m = configAstro.match(new RegExp(`const ${nombre} = \\[([\\s\\S]*?)\\n\\];`));
+  return m ? [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]) : [];
+};
+const paginasHtml = [
+  ['index', 'public/index.html'],
+  ...listaDe('PAGINAS_PUBLICAS').map((n) => [n, `public/${n}.html`]),
+  ...listaDe('GUIAS_DE_VIAJE').map((r) => [r, `public/${r}index.html`]),
+];
+const textoDe = (html, re) => { const m = html.match(re); return m ? m[1].trim() : ''; };
+const fueraDeRango = [];
+for (const [nombre, rel] of paginasHtml) {
+  const abs = path.join(RAIZ, rel);
+  if (!fs.existsSync(abs)) { fueraDeRango.push(`${nombre} → el archivo no existe (${rel})`); continue; }
+  const html = fs.readFileSync(abs, 'utf8');
+  const titulo = textoDe(html, /<title[^>]*>([\s\S]*?)<\/title>/i);
+  const desc = textoDe(html, /<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i)
+            || textoDe(html, /<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i);
+  const motivos = [];
+  if (!titulo) motivos.push('SIN <title>');
+  else if (titulo.length > 65) motivos.push(`título ${titulo.length} (>65, Google lo corta)`);
+  if (!desc) motivos.push('SIN meta description');
+  else if (desc.length < 125) motivos.push(`description ${desc.length} (<125, desaprovechada)`);
+  else if (desc.length > 160) motivos.push(`description ${desc.length} (>160, se corta)`);
+  if (motivos.length) fueraDeRango.push(`${nombre}${PROHIBIDAS.has(nombre) ? ' [ZONA PROHIBIDA, no tocar]' : ''} → ${motivos.join(' · ')}`);
+}
+console.log(`\npáginas de public/ en el sitemap: ${paginasHtml.length}`);
+bloque('Páginas de public/ con título o description fuera de rango (título >65 · desc 125-160)', fueraDeRango);

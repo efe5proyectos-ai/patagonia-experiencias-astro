@@ -73,6 +73,24 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
 
 ## Para Marcelo
 
+- **`/preregistro` y `/preregistrotdf` siguen anunciando una promoción que
+  venció hace cinco meses, y las dos están en el sitemap (31/12).**
+  `/preregistro` dice, en el cartel grande arriba del formulario, **"Sin cargo
+  — hasta el 15 de julio de 2026"**, y lo repite abajo del todo
+  ("Preregistro sin cargo hasta el 15/07/2026"). `/preregistrotdf`, la de
+  Tierra del Fuego, dice lo mismo con el **31 de julio de 2026**. Hoy es 31 de
+  diciembre: las dos páginas le prometen al prestador que entra un beneficio
+  cuya fecha ya pasó, y el que lee la fecha se va. Son páginas de captación de
+  prestadores, o sea de oferta nueva para el catálogo, así que el costo no es
+  sólo de imagen. **Esto no lo toco por dos razones**: la fecha es una decisión
+  comercial tuya, y el bloque `BENEFICIO` de esas páginas lleva
+  `mesesBonificados: 6`, que es nivel de bonificación y cae en la fórmula de
+  venta. **Decime una de tres y lo hago en la corrida siguiente:** fecha nueva,
+  "sin fecha de cierre", o bajar las dos páginas del sitemap si la promoción se
+  terminó. *(La description de `/preregistro` tiene además 113 caracteres, 12
+  menos del mínimo útil: la reescribo en el mismo viaje, con la fecha que me
+  digas.)*
+
 - **El encabezado grande de `/valle-del-chubut` dice `CORREDOR Ruta 7`, y eso
   no lo busca nadie (30/12).** Es la única de las tres landings de destino cuyo
   `<h1>` no nombra el destino: `/puerto-madryn` dice "Excursiones en Puerto
@@ -1999,7 +2017,18 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
    píxeles se sale la página y los cuatro primeros elementos que la sacan.
    Conviene correrlo así cada vez que se toca una página de `public/`.
 
-10c. **NUEVO — el `<title>` y la meta description de `public/` no los mira
+10c. **CERRADO el 31/12/2026.** El chequeo quedó adentro de
+   `scripts/barrido-mantenimiento.mjs`, leyendo la lista blanca de
+   `astro.config.mjs` (25 páginas), y las diez descriptions fuera de rango
+   quedaron adentro de 125–160 —incluidas **las ocho guías de micrositio**, que
+   este pendiente no había visto porque el barrido del 30/12 sólo miró los
+   `.html` sueltos y no las carpetas con `index.html`—. Ver "Hecho".
+   **Queda una sola fuera de rango y es de valor bajo:** `/preregistro`, con
+   113 caracteres (desaprovechada, no cortada). `/registro-agencias`, que este
+   pendiente nombraba con 179, **está fuera del sitemap**, así que no cuenta.
+   *(Texto original del pendiente, abajo.)*
+
+   **El `<title>` y la meta description de `public/` no los mira
    nadie, y tres páginas los tenían fuera de rango.** El barrido de
    mantenimiento controla el largo del título y de la description **de las 59
    guías de la revista** (`meta-guias.json`, rango 125–160) y de las 132 fichas,
@@ -2711,6 +2740,31 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
 ## Hecho
+
+- **31/12/2026** — **CERRADO el pendiente 10c: diez descriptions que Google
+  cortaba, y el chequeo que evita que vuelva a pasar.** El barrido del 30/12
+  midió las **30 páginas sueltas** de `public/` y encontró tres fuera de rango.
+  Mirando también **las carpetas con `index.html`** —que el barrido de ayer no
+  miró— aparecieron **ocho más, y son las ocho guías de micrositio**, con
+  descriptions de 189 a 201 caracteres: `/guias-de-viaje/esquel-trevelin/` 191,
+  `/guias-de-viaje/peninsula-valdes/` 200, `/guias-de-viaje/valle-del-chubut/`
+  200 y sus cinco localidades (Trelew 194, Gaiman 189, Dolavon 191, Rawson 201,
+  28 de Julio 197). Google corta cerca de 160: las ocho terminaban en puntos
+  suspensivos, y en varias el corte se comía justo lo que la gente busca (en
+  Rawson, "el puerto de la Flota Amarilla"; en Trelew, "las casas de té de
+  Gaiman"). Las diez quedaron dentro de 125–160 **sin perder ningún término de
+  búsqueda**: las ocho guías, la home (169 → 157, que además tenía el mismo
+  texto largo en `og:description` y `twitter:description`) y `/cuotas`
+  (190 → 146). Verificado contra producción después del deploy.
+  **Y el chequeo, que es la otra mitad:** `scripts/barrido-mantenimiento.mjs`
+  controla desde hoy el `<title>` y la meta description de **las 25 páginas de
+  `public/` que están en el sitemap** (título hasta 65, description 125–160, el
+  mismo rango que ya se le exige a `meta-guias.json`). **La lista no se copia:
+  se lee de la lista blanca de `astro.config.mjs`**, así que una landing nueva
+  entra al chequeo el mismo día que entra al sitemap, sin que haya que
+  acordarse de sumarla en dos lados. Las de zona prohibida
+  (`patagonia-experiencias` y las tres de pago) se informan marcadas, para que
+  nadie las toque desde una corrida.
 
 - **30/12/2026** — **Las tres landings de destino dejaron de desbordarse a lo
   ancho en celular (pendiente 10b-e), y el barrido aprendió a detectarlo.**
@@ -8611,3 +8665,66 @@ MerakiSur que conviene despublicar, los tres solapamientos de All patagonia del
 23/12 y el **Browser Cache TTL de Cloudflare**. IndexNow avisó por las URLs
 tocadas: **Yandex 200, Bing 403 por trigésima sexta vez** (pendiente 11,
 esperando el token XML de Marcelo).
+
+### 31/12/2026 — Ocho guías que Google cortaba antes de nombrar lo que se busca, y el chequeo que faltaba
+
+**Qué hice.** El mantenimiento de cada corrida dio limpio —132 de 132 fichas con
+meta description, 59 de 59 guías de la revista con title y description escritos,
+ninguna ficha nueva del admin, ningún `slugPt` duplicado, cero URLs que cambien
+de dueño en el próximo deploy—, así que el de más arriba que se podía tocar
+desde el código era el **10c**, abierto ayer: **el `<title>` y la meta
+description de las páginas de `public/` no los controlaba nadie**.
+
+**Lo primero fue medirlas, y ahí apareció que el problema era más grande de lo
+que decía el pendiente.** El barrido de ayer midió los 30 `.html` sueltos de
+`public/` y dejó anotadas tres de valor bajo; **lo que no miró son las carpetas
+con `index.html`, que son las ocho guías de micrositio**, y las ocho tenían la
+description entre **189 y 201 caracteres**. Google corta cerca de 160, así que
+las ocho se publicaban con puntos suspensivos, y en varias el corte se comía
+justo el término de búsqueda: en Rawson se perdía "el puerto de la Flota
+Amarilla", en Trelew "las casas de té de Gaiman", en Esquel "los tulipanes de
+Trevelin". **Son las páginas con más autoridad del sitio**, así que su fragmento
+en el buscador es el que más clics decide. Las diez quedaron dentro de 125–160
+sin perder ningún término: las ocho guías, la home (169 → 157, que repetía el
+texto largo en `og:description` y `twitter:description`) y `/cuotas`
+(190 → 146). Verificadas una por una contra producción después del deploy.
+
+**La otra mitad del trabajo, que es lo que cierra el agujero.** El barrido de
+mantenimiento controla desde hoy el título y la description **de las 25 páginas
+de `public/` que están en el sitemap**, con el mismo rango que ya se le exige a
+`meta-guias.json`. **La lista no se copia: se lee de la lista blanca de
+`astro.config.mjs`**, que es la única fuente de qué se indexa; así una landing
+nueva entra al chequeo el mismo día que entra al sitemap, y no hay dos listas
+que se puedan desfasar. Las de zona prohibida se informan marcadas y no se
+tocan. Este chequeo es el que, de haber existido, habría levantado las ocho
+guías el día que se escribieron.
+
+**El hallazgo que no es mío: dos landings venden una promoción vencida hace
+cinco meses.** `/preregistro` muestra el cartel **"Sin cargo — hasta el 15 de
+julio de 2026"** arriba del formulario y lo repite al pie; `/preregistrotdf`
+dice lo mismo con el 31 de julio. Las dos están en el sitemap y las dos captan
+prestadores, o sea oferta nueva para el catálogo. No las toqué: la fecha es
+decisión comercial y el bloque `BENEFICIO` de esas páginas lleva
+`mesesBonificados: 6`, que es nivel de bonificación y cae en la fórmula de
+venta. Quedó en "Para Marcelo" con las tres salidas posibles.
+
+**Qué mido como resultado esperado.** Que los fragmentos de las ocho guías de
+micrositio dejen de terminar en puntos suspensivos y muestren enteros los
+nombres propios con los que se busca —"casas de té Gaiman", "Flota Amarilla
+Rawson", "norias Dolavon", "tulipanes Trevelin"—, lo que debería levantar el
+CTR de las páginas que más autoridad tienen; y que la home y `/cuotas` dejen de
+cortarse. No espero movimiento de posición por esto: la description no es factor
+de ranking, es factor de clic.
+
+**Qué quedó pendiente.** El 10c queda cerrado. Del título y la description de
+`public/` queda **una sola página fuera de rango y es de valor bajo**:
+`/preregistro` con 113 caracteres, que se reescribe junto con la fecha cuando
+Marcelo la decida. Arriba de todo siguen las decisiones que no son mías: el
+duplicado del catálogo con sus 20 grupos, el texto que les falta a las tres
+fichas de Caviahue–Copahue, la raqueta corta de MerakiSur que conviene
+despublicar, los tres solapamientos de All patagonia del 28/11, el `<h1>`
+`CORREDOR Ruta 7` del valle, **la promoción vencida de las dos páginas de
+preregistro**, las dos erratas de la guía del dragón del 12/12, el HTML de Word
+del 23/12 y el **Browser Cache TTL de Cloudflare**. IndexNow avisó por las diez
+URLs tocadas: **Yandex 200 OK, Bing 403 por trigésima séptima vez** (pendiente
+11, esperando el token XML de Marcelo).

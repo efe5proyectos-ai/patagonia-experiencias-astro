@@ -2474,11 +2474,31 @@ const avisoPuntos = (html) => {
     t._h = setTimeout(() => { t.style.display = 'none'; }, 5000);
   } catch (e) {}
 };
+/* Quien da me gusta sin estar registrado recibe la invitación a Patagonia Puntos (captación de usuarios nuevos). */
+const invitarRegistroPuntos = (sitio, id) => {
+  try {
+    const v = document.getElementById('pp-inv-gusta'); if (v) v.remove();
+    const url = 'https://patagoniapuntos.com/v2/?g=' + sitio + '-' + encodeURIComponent(String(id)) + '&utm_source=experiencias&utm_medium=megusta&utm_campaign=registro';
+    const d = document.createElement('div');
+    d.id = 'pp-inv-gusta';
+    d.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:99999;width:min(360px,calc(100vw - 36px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(20,10,40,.28);padding:20px;font-family:Inter,Arial,sans-serif;color:#1A1A2E';
+    d.innerHTML = '<button type="button" aria-label="Cerrar" style="position:absolute;top:8px;right:12px;border:0;background:none;font-size:22px;color:#999;cursor:pointer">×</button>' +
+      '<div style="color:#E6007E;font-size:26px;line-height:1;margin-bottom:6px">♥</div>' +
+      '<div style="font-weight:800;font-size:18px;margin-bottom:6px">¡Gracias por tu me gusta!</div>' +
+      '<p style="margin:0 0 14px;font-size:14px;line-height:1.45;color:#4a4a5a">Registrate en <b style="color:#E6007E">Patagonia Puntos</b> y este me gusta te suma <b style="color:#E6007E">50 puntos</b>, más los puntos de bienvenida, para canjear por beneficios en comercios y excursiones de toda la Patagonia.</p>' +
+      '<a href="' + url + '" target="_blank" rel="noopener" style="display:block;text-align:center;background:#E6007E;color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:13px 16px;border-radius:999px">Registrarme y sumar puntos</a>' +
+      '<div style="text-align:center;margin-top:9px;font-size:12px;color:#8a8590">Entrás con tu cuenta de Google en un toque.</div>';
+    document.body.appendChild(d);
+    d.querySelector('button').onclick = () => d.remove();
+    d.querySelector('a').onclick = () => setTimeout(() => d.remove(), 300);
+    setTimeout(() => { if (d.parentNode) d.remove(); }, 20000);
+  } catch (e) {}
+};
 const sumarPuntosMeGusta = async (sitio, id) => {
   try {
     const u = firebase.auth().currentUser;
     if (!u || u.isAnonymous) {
-      avisoPuntos('❤️ ¡Gracias! <a href="https://patagoniapuntos.com/v2/?g=' + sitio + '-' + encodeURIComponent(String(id)) + '&utm_source=experiencias&utm_medium=megusta" target="_blank" rel="noopener" style="color:#FF7AC0;text-decoration:underline">Sumá 50 puntos con tu me gusta ›</a>');
+      invitarRegistroPuntos(sitio, id);
       return;
     }
     const tk = await u.getIdToken();
@@ -2486,7 +2506,8 @@ const sumarPuntosMeGusta = async (sitio, id) => {
     const j = await r.json();
     const res = j.result || {};
     if (res.puntos) avisoPuntos('❤️ +' + res.puntos + ' puntos en Patagonia Puntos por tu me gusta');
-    else if (res.sinCuenta) avisoPuntos('❤️ ¡Gracias! <a href="https://patagoniapuntos.com/v2/?g=' + sitio + '-' + encodeURIComponent(String(id)) + '&utm_source=experiencias&utm_medium=megusta" target="_blank" rel="noopener" style="color:#FF7AC0;text-decoration:underline">Abrí tu cuenta y sumá 50 puntos ›</a>');
+    else if (res.sinCuenta) invitarRegistroPuntos(sitio, id);
+    else if (res.motivo) avisoPuntos('❤️ ' + res.motivo);
   } catch (e) {}
 };
 const sumarLikeFirestore = async tourId => {

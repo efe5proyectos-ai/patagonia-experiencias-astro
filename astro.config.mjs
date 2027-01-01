@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { readdirSync, existsSync, readFileSync } from 'node:fs';
+import { mapaDeFechas } from './src/lib/fechas-sitemap.js';
 
 const SITIO = 'https://patagoniaexperiencias.com';
 
@@ -79,11 +80,34 @@ console.log(`[sitemap] ${paginasPublicas.length} páginas de public/ agregadas`)
 // pt-BR: si todavía no hay traducciones, /pt-br/ no entra al sitemap (páginas vacías = noindex)
 const HAY_PT = (() => { try { return Object.keys(JSON.parse(readFileSync('./src/data/traducciones-pt.json', 'utf8'))).length > 0; } catch { return false; } })();
 
+// ── lastmod real por URL ──────────────────────────────────────
+// Hasta el 01/01/2027 las 331 URLs declaraban la fecha del build, o sea que
+// todas decían haber cambiado todas las noches. Google usa el `lastmod` sólo
+// si le resulta creíble, así que esa señal no servía para nada. Ahora cada
+// URL lleva su fecha de verdad (ver `src/lib/fechas-sitemap.js`); lo que no
+// esté en el mapa se queda con la fecha del build, como antes.
+let fechas = null;
+const cargarFechas = () => (fechas ??= mapaDeFechas({
+  paginasPublicas: PAGINAS_PUBLICAS.filter(existeHtml),
+  guiasDeViaje: GUIAS_DE_VIAJE.filter(existeIndex),
+}).then((m) => { console.log(`[sitemap] ${m.size} URLs con lastmod propio`); return m; })
+  .catch((e) => { console.warn(`[sitemap] sin fechas propias (${e.message})`); return new Map(); }));
+
 export default defineConfig({
   site: SITIO,
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap({ changefreq: 'weekly', lastmod: new Date(), customPages: paginasPublicas, filter: (p) => HAY_PT || !p.includes('/pt-br/') })],
+  integrations: [sitemap({
+    changefreq: 'weekly',
+    lastmod: new Date(),
+    customPages: paginasPublicas,
+    filter: (p) => HAY_PT || !p.includes('/pt-br/'),
+    serialize: async (item) => {
+      const propia = (await cargarFechas()).get(new URL(item.url).pathname);
+      if (propia) item.lastmod = propia;
+      return item;
+    },
+  })],
   vite: { plugins: [tailwindcss()] },
   build: { format: 'directory' },
 });

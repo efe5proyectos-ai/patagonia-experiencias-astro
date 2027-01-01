@@ -187,10 +187,11 @@ bloque('slugPt con palabras posiblemente en español o con errata — LEER, no c
 // en `src/data/slugs-fijos.js`, nunca dejando que la URL cambie de dueño.
 // ─────────────────────────────────────────────────────────────
 let vivas = null;
+let xmlSitemap = '';
 try {
   const res = await fetch('https://patagoniaexperiencias.com/sitemap-0.xml');
-  const xml = await res.text();
-  vivas = new Set([...xml.matchAll(/https:\/\/patagoniaexperiencias\.com\/experiencias\/([a-z0-9-]+)\//g)].map((m) => m[1]));
+  xmlSitemap = await res.text();
+  vivas = new Set([...xmlSitemap.matchAll(/https:\/\/patagoniaexperiencias\.com\/experiencias\/([a-z0-9-]+)\//g)].map((m) => m[1]));
 } catch (e) {
   console.log(`\n### URLs publicadas que cambiarían de ficha\n  — no se pudo leer el sitemap servido (${e.message}) —`);
 }
@@ -200,6 +201,29 @@ if (vivas) {
     [...vivas].filter((s) => !calculadas.has(s)));
   bloque('URLs de ficha nuevas que todavía no están en el sitemap servido',
     [...calculadas].filter((s) => !vivas.has(s)));
+}
+
+// ─────────────────────────────────────────────────────────────
+// EL `lastmod` DEL SITEMAP TIENE QUE SER CREÍBLE
+//
+// Hasta el 01/01/2027 las 331 URLs declaraban la fecha del build: todas
+// decían haber cambiado todas las noches, así que Google ignoraba el dato.
+// Desde entonces cada URL lleva su fecha real (`src/lib/fechas-sitemap.js`).
+// Si esto se rompe —Firestore caído en el build, clone sin historia de git—
+// el sitemap vuelve en silencio a la fecha única y nadie se entera. Este
+// chequeo es el que avisa.
+// ─────────────────────────────────────────────────────────────
+if (xmlSitemap) {
+  const fechas = [...xmlSitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
+  const distintas = new Set(fechas).size;
+  const dias = new Set(fechas.map((f) => f.slice(0, 10))).size;
+  console.log(`\nsitemap servido: ${fechas.length} lastmod · ${distintas} valores distintos · ${dias} días distintos`);
+  const avisos = [];
+  if (!fechas.length) avisos.push('el sitemap servido no trae ningún <lastmod>');
+  else if (distintas <= 3) avisos.push(`sólo ${distintas} valor(es) de lastmod en ${fechas.length} URLs: volvió a la fecha del build y Google lo va a ignorar`);
+  const futuras = fechas.filter((f) => new Date(f) > new Date());
+  if (futuras.length) avisos.push(`${futuras.length} lastmod en el futuro (la más adelantada: ${futuras.sort().pop()})`);
+  bloque('El lastmod del sitemap servido dejó de ser creíble', avisos);
 }
 
 // ─────────────────────────────────────────────────────────────

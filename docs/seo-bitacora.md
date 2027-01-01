@@ -46,6 +46,13 @@ Reglas de la bitácora:
   cerrar la corrida, no commitearlo. `dist/` sí está ignorado desde el 1/11.
 - IndexNow: clave `a4f06ee8d893fb82ce246ac52e04022a`, publicada en la raíz.
   Se avisa con `node scripts/indexnow.mjs [filtro]`.
+- **El `lastmod` del sitemap es por URL desde el 01/01/2027** y no sale de git
+  en el build: el de Cloudflare es un clone shallow y le pone a todo la fecha
+  del último commit. Sale de `src/data/fechas-repo.json` (páginas escritas a
+  mano) y de Firestore (fichas y guías). **Si una corrida toca el HTML de una
+  página de `public/` o un `.astro` de `src/pages/`, tiene que correr
+  `node scripts/fechas-repo.mjs` antes de commitear**; el barrido de
+  mantenimiento avisa cuál quedó atrasada.
 
 ## Estado al 28/10/2026 (Search Console, propiedad de dominio)
 
@@ -2739,7 +2746,51 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     **Lo que queda sucio en el admin y no se arregla desde el código:** el
     nombre del prestador "All patagonia " (ver "Para Marcelo").
 
+16. **MENOR — `sitemap-imagens.xml` no está en `sitemap-index.xml`.** Visto el
+    01/01/2027. El sitemap de imágenes sirve 200 con sus 631 fotos y está
+    declarado en `robots.txt`, que es una de las dos formas en que Google
+    descubre un sitemap, así que **hoy no está roto**: sumarlo al índice es
+    prolijidad, no una corrección. Vale la línea sólo si alguna vez se cambia
+    la forma en que se arma el índice (hoy lo genera `@astrojs/sitemap` y meter
+    un sitemap propio adentro pide un hook). **Valor bajo: va último.**
+
 ## Hecho
+
+- **01/01/2027** — **El sitemap dejó de decir que las 331 páginas cambian
+  todas las noches.** El sitemap declaraba `lastmod: new Date()`, o sea la hora
+  del build: **las 331 URLs publicaban la misma fecha y esa fecha se renovaba
+  en cada deploy**. Google usa el `lastmod` sólo cuando le resulta creíble, así
+  que un archivo donde todo cambia siempre lo hace ignorar el campo entero: el
+  sitio venía tirando a la basura la única señal que tiene para decirle al
+  buscador qué página mirar primero, justo con 147 páginas sin indexar.
+  **Ahora cada URL lleva su fecha de verdad** (`src/lib/fechas-sitemap.js`):
+  las fichas en español y en portugués, el `fechaActualizacion` del tour en
+  Firestore —la pt usa la misma a propósito, porque su precio, sus fotos y su
+  título salen del mismo documento—; las 59 guías de la revista, el
+  `fechaActualizacion` del artículo; las 43 páginas escritas a mano, la fecha
+  del commit que las tocó; y los cuatro listados, la más nueva entre su
+  plantilla y el ítem más reciente que muestran. **Medido en producción
+  después del deploy: 331 de 331 URLs con fecha propia, 209 valores distintos
+  repartidos en 59 días, de 2026-05-18 a 2026-12-31, y ninguna con la fecha del
+  build.**
+  **Las dos trampas de Cloudflare, las dos encontradas midiendo producción y no
+  el build local:** *(a)* el build de Pages **clona con profundidad 1**, y en un
+  clone shallow el commit de HEAD no tiene padre, así que
+  `git log --name-only` informa **todos** los archivos del árbol como si ese
+  commit los hubiera creado. O sea que git no falla —sería mejor que fallara—:
+  le pone a las 43 páginas del repo la fecha del último commit, que es la de la
+  corrida de esa misma noche. Se vio porque el `lastmod` de las 43 era, al
+  segundo, la fecha del commit recién pusheado. *(b)* Por eso la fecha de esas
+  páginas vive en **`src/data/fechas-repo.json`**, que genera
+  `scripts/fechas-repo.mjs` con el git de verdad de este repo, viaja commiteado
+  y **le gana a git** en el build; git quedó sólo para rellenar lo que el JSON
+  no liste. Verificado simulando el build sin git.
+  **Y los dos chequeos, que son la mitad del trabajo:**
+  `scripts/barrido-mantenimiento.mjs` cuenta desde hoy los `lastmod` distintos
+  del sitemap **servido** y avisa si quedan tres o menos (o si alguno quedó en
+  el futuro, que es la otra forma de que Google desconfíe), y compara
+  `fechas-repo.json` contra git para avisar qué página quedó con la fecha
+  atrasada. El primero es el que habría levantado este problema el día uno.
 
 - **31/12/2026** — **CERRADO el pendiente 10c: diez descriptions que Google
   cortaba, y el chequeo que evita que vuelva a pasar.** El barrido del 30/12
@@ -8728,3 +8779,63 @@ preregistro**, las dos erratas de la guía del dragón del 12/12, el HTML de Wor
 del 23/12 y el **Browser Cache TTL de Cloudflare**. IndexNow avisó por las diez
 URLs tocadas: **Yandex 200 OK, Bing 403 por trigésima séptima vez** (pendiente
 11, esperando el token XML de Marcelo).
+
+### 01/01/2027 — El sitemap decía que las 331 páginas cambian todas las noches
+
+**Qué hice.** El mantenimiento de cada corrida dio limpio —132 de 132 fichas
+con meta description, 59 de 59 guías con title y description escritos, ninguna
+ficha nueva del admin, ningún `slugPt` duplicado, cero URLs que cambien de
+dueño en el próximo deploy, las 25 páginas de `public/` en rango salvo
+`/preregistro`— y el barrido de enlaces internos sobre las 356 páginas del
+build dio **cero enlaces rotos** (los dos que marca son plantillas de
+JavaScript y un placeholder de documentación, no enlaces). Con la cola de
+pendientes de código agotada, fui a medir el sitemap contra producción y ahí
+apareció lo de hoy: **las 331 URLs declaraban el mismo `lastmod`, la hora del
+build, y esa hora se renovaba en cada deploy**. Google toma el `lastmod` sólo
+si le resulta creíble; un archivo donde todo cambia todas las noches lo hace
+ignorar el campo, así que el sitio no tenía forma de decirle al buscador qué
+página mirar primero —con 147 páginas sin indexar, que es el pendiente 1—.
+Ahora cada URL lleva su fecha real: **331 de 331 con fecha propia, 209 valores
+distintos en 59 días**, verificado en producción.
+
+**Lo que no se ve en el build local y por eso hay que medir producción.** El
+primer deploy arregló 288 de 331 y dejó 43 con la fecha del build: el build de
+Cloudflare Pages **clona con profundidad 1**. En un clone shallow el commit de
+HEAD no tiene padre, así que `git log --name-only` informa todos los archivos
+del árbol como si ese commit los hubiera creado, y git —en vez de fallar, que
+sería mejor— le pone a las 43 páginas escritas a mano la fecha del último
+commit, o sea la de la corrida de esa noche. Se descubrió porque el `lastmod`
+de las 43 coincidía al segundo con la fecha de mi propio commit. La fecha de
+esas páginas vive ahora en `src/data/fechas-repo.json`, generado acá con el git
+de verdad y commiteado, y **le gana a git** en el build. Tres deploys para
+cerrarlo, los tres medidos contra producción.
+
+**Qué mido como resultado esperado.** Que Google empiece a usar el `lastmod` en
+vez de descartarlo, y con eso dos cosas: que las páginas que no cambian dejen
+de consumir presupuesto de rastreo —las 43 del repo y las fichas que nadie tocó
+desde agosto— y que las que sí cambian se relean antes. Es la palanca más
+directa que hay sobre el pendiente 1 sin tener Search Console conectado. No
+espero movimiento de posición: esto es rastreo, no ranking. El dato a mirar en
+Search Console, si alguna vez se conecta, es la fecha de último rastreo de una
+ficha vieja contra la de una recién editada.
+
+**Qué quedó pendiente.** Nada abierto de esto, pero sí una regla nueva para las
+corridas que vienen: **cuando una corrida toca el HTML de una página de
+`public/` o un `.astro` de `src/pages/`, tiene que correr
+`node scripts/fechas-repo.mjs` antes de commitear**; el barrido de
+mantenimiento avisa cuál quedó atrasada si alguien se olvida. Quedó anotado
+como pendiente 16 un detalle chico que vi de paso: `sitemap-imagens.xml` está
+declarado en `robots.txt` pero no en `sitemap-index.xml`. No lo toqué porque
+Google descubre los sitemaps de `robots.txt` igual y el archivo sirve 200 con
+sus 631 imágenes, así que el arreglo no compra nada medible.
+**Arriba de todo siguen las decisiones que no son mías**: el duplicado del
+catálogo con sus 20 grupos, el texto que les falta a las tres fichas de
+Caviahue–Copahue, la raqueta corta de MerakiSur que conviene despublicar, los
+tres solapamientos de All patagonia del 28/11, el `<h1>` `CORREDOR Ruta 7` del
+valle, la promoción vencida de las dos páginas de preregistro, las dos erratas
+de la guía del dragón del 12/12, el HTML de Word del 23/12 y el **Browser Cache
+TTL de Cloudflare**. **IndexNow no se usó a propósito esta vez**: ninguna URL
+cambió de contenido —cambió el `lastmod` del sitemap—, y avisar por 331 URLs
+que no se tocaron es justo la clase de señal que hace que un buscador deje de
+confiar en el aviso. Bing sigue en 403 desde el 08/11 (pendiente 11, esperando
+el token XML de Marcelo).

@@ -227,6 +227,30 @@ if (xmlSitemap) {
 }
 
 // ─────────────────────────────────────────────────────────────
+// `fechas-repo.json` TIENE QUE ESTAR AL DÍA
+//
+// Las páginas escritas a mano sacan su `lastmod` de ese JSON y no de git,
+// porque Cloudflare clona sin historia. Si una corrida toca una página y se
+// olvida de regenerarlo, esa página publica una fecha vieja: no rompe nada,
+// pero miente. El arreglo es `node scripts/fechas-repo.mjs` y commitear.
+// ─────────────────────────────────────────────────────────────
+try {
+  const guardadas = JSON.parse(fs.readFileSync(path.join(RAIZ, 'src/data/fechas-repo.json'), 'utf8'));
+  const { execFileSync } = await import('node:child_process');
+  const atrasadas = [];
+  for (const [rel, fecha] of Object.entries(guardadas)) {
+    const real = execFileSync('git', ['log', '-1', '--format=%cI', '--', rel], { cwd: RAIZ, encoding: 'utf8' }).trim();
+    if (!real) continue;
+    if (new Date(real) > new Date(fecha)) {
+      atrasadas.push(`${rel} → el JSON dice ${fecha.slice(0, 10)} y el último commit es ${real.slice(0, 10)}`);
+    }
+  }
+  bloque('Páginas con la fecha atrasada en fechas-repo.json — correr node scripts/fechas-repo.mjs', atrasadas);
+} catch (e) {
+  console.log(`\n### fechas-repo.json\n  — no se pudo verificar (${e.message}) —`);
+}
+
+// ─────────────────────────────────────────────────────────────
 //  7. TÍTULOS SIN TILDE QUE EL RESPALDO ALGORÍTMICO NO ARREGLA
 //
 // Agregado el 29/11/2026. Hasta hoy el chequeo de títulos era "¿está

@@ -16,7 +16,9 @@
 //     pt también cambia.
 //   · Guías de la revista (`/guias/…`): el `fechaActualizacion` del artículo.
 //   · Páginas del repo (las de `public/` y las `.astro` escritas a mano): la
-//     fecha del último commit que tocó el archivo.
+//     fecha del último commit que tocó el archivo, leída de
+//     `src/data/fechas-repo.json` porque Cloudflare clona sin historia de git
+//     (ver `scripts/fechas-repo.mjs`).
 //   · Listados (`/experiencias/`, `/guias/`, …): la más nueva entre la fecha
 //     de su plantilla y la del ítem más reciente que muestran.
 //
@@ -83,8 +85,14 @@ async function leerColeccion(nombre) {
 }
 
 // ── Última fecha de commit de cada archivo del repo ──
-// Un solo `git log`: recorrerlo archivo por archivo son 45 procesos.
-// La primera vez que aparece una ruta es su commit más reciente.
+//
+// **Cloudflare Pages clona sin historia**, así que en el build de producción
+// `git log` no devuelve nada: medido el 01/01/2027, las 43 páginas del repo
+// se quedaron con la fecha del build mientras las 288 de Firestore tenían la
+// suya. Por eso la fuente es `src/data/fechas-repo.json`, que genera
+// `scripts/fechas-repo.mjs` y viaja commiteado. Git se sigue consultando
+// primero porque en local está y es el dato más fresco; si no hay historia,
+// manda el JSON.
 function fechasDelRepo() {
   const mapa = new Map();
   try {
@@ -98,8 +106,17 @@ function fechasDelRepo() {
       if (ruta && fecha && !mapa.has(ruta)) mapa.set(ruta, fecha);
     }
   } catch {
-    // Sin historia de git (clone shallow, export del repo): las páginas del
-    // repo se quedan con el lastmod global del build.
+    // Sin git: queda el JSON.
+  }
+  try {
+    if (existsSync('./src/data/fechas-repo.json')) {
+      const guardadas = JSON.parse(readFileSync('./src/data/fechas-repo.json', 'utf8'));
+      for (const [ruta, fecha] of Object.entries(guardadas)) {
+        if (!mapa.has(ruta)) mapa.set(ruta, fecha);
+      }
+    }
+  } catch (e) {
+    console.warn(`[sitemap] no se pudo leer fechas-repo.json (${e.message})`);
   }
   return mapa;
 }

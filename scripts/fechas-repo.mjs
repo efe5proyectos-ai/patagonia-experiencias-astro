@@ -3,15 +3,18 @@
 // FECHAS DE COMMIT DE LAS PÁGINAS ESCRITAS A MANO
 //
 // Por qué existe este archivo y no se lee git en el build: **Cloudflare Pages
-// clona el repo sin historia** (clone shallow), así que `git log` en el build
-// de producción no devuelve nada. Medido el 01/01/2027, la primera noche del
-// lastmod real: las 288 URLs que salen de Firestore quedaron con su fecha y
-// las 43 páginas del repo volvieron a la fecha del build, que es justo lo que
-// el cambio venía a sacar.
+// clona el repo con profundidad 1**, y en un clone shallow el commit de HEAD
+// no tiene padre, así que `git log --name-only` informa todos los archivos
+// del árbol como si ese commit los hubiera creado. O sea que git, en
+// producción, le pone a todas las páginas la fecha del último commit: el
+// mismo problema que el lastmod real venía a arreglar, pero disfrazado de
+// dato bueno. Medido el 01/01/2027: 43 páginas con la fecha del commit de esa
+// misma corrida, dos deploys seguidos.
 //
-// La solución es tener la fecha escrita en el repo: este script la saca de
-// `git log` —donde sí hay historia, que es acá— y la deja en
-// `src/data/fechas-repo.json`, que el build lee sin necesitar git.
+// La solución es tener la fecha escrita en el repo: este script la saca del
+// git de verdad —el de acá, que tiene los 521 commits— y la deja en
+// `src/data/fechas-repo.json`, que el build lee sin necesitar git y que le
+// gana a git por esto mismo.
 //
 // CUÁNDO CORRERLO: cada vez que una corrida toca el HTML de una página de
 // `public/` o un `.astro` de `src/pages/`, antes de commitear. Los archivos

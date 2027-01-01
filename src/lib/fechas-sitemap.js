@@ -17,8 +17,8 @@
 //   · Guías de la revista (`/guias/…`): el `fechaActualizacion` del artículo.
 //   · Páginas del repo (las de `public/` y las `.astro` escritas a mano): la
 //     fecha del último commit que tocó el archivo, leída de
-//     `src/data/fechas-repo.json` porque Cloudflare clona sin historia de git
-//     (ver `scripts/fechas-repo.mjs`).
+//     `src/data/fechas-repo.json` porque el git del build de Cloudflare es un
+//     clone shallow y miente (ver `scripts/fechas-repo.mjs`).
 //   · Listados (`/experiencias/`, `/guias/`, …): la más nueva entre la fecha
 //     de su plantilla y la del ítem más reciente que muestran.
 //
@@ -86,15 +86,31 @@ async function leerColeccion(nombre) {
 
 // ── Última fecha de commit de cada archivo del repo ──
 //
-// **Cloudflare Pages clona sin historia**, así que en el build de producción
-// `git log` no devuelve nada: medido el 01/01/2027, las 43 páginas del repo
-// se quedaron con la fecha del build mientras las 288 de Firestore tenían la
-// suya. Por eso la fuente es `src/data/fechas-repo.json`, que genera
-// `scripts/fechas-repo.mjs` y viaja commiteado. Git se sigue consultando
-// primero porque en local está y es el dato más fresco; si no hay historia,
-// manda el JSON.
+// **Cloudflare Pages clona con profundidad 1**, y eso es peor que no tener
+// git: en un clone shallow el commit de HEAD no tiene padre, así que
+// `git log --name-only` informa **todos** los archivos del árbol como si ese
+// commit los hubiera creado. O sea que git, en producción, le pone a las 331
+// páginas la fecha del último commit — el mismo problema que este archivo
+// viene a arreglar, disfrazado de dato bueno. Se midió dos noches seguidas el
+// 01/01/2027: 43 páginas con la fecha del commit de esa misma corrida.
+//
+// Por eso **manda `src/data/fechas-repo.json`**, que genera
+// `scripts/fechas-repo.mjs` con el git de verdad de este repo (y con las
+// páginas sin commitear fechadas al momento). Git queda sólo para rellenar lo
+// que el JSON no tenga, y nunca para pisarlo.
 function fechasDelRepo() {
   const mapa = new Map();
+  try {
+    if (existsSync('./src/data/fechas-repo.json')) {
+      const guardadas = JSON.parse(readFileSync('./src/data/fechas-repo.json', 'utf8'));
+      for (const [ruta, fecha] of Object.entries(guardadas)) mapa.set(ruta, fecha);
+    }
+  } catch (e) {
+    console.warn(`[sitemap] no se pudo leer fechas-repo.json (${e.message})`);
+  }
+  // Relleno: páginas que el JSON no lista todavía. En un clone shallow esto
+  // devuelve la fecha del último commit para todo, así que sólo se usa para
+  // lo que falta.
   try {
     const salida = execFileSync('git', ['log', '--format=%x00%cI', '--name-only', '--no-renames'], {
       encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
@@ -106,17 +122,7 @@ function fechasDelRepo() {
       if (ruta && fecha && !mapa.has(ruta)) mapa.set(ruta, fecha);
     }
   } catch {
-    // Sin git: queda el JSON.
-  }
-  try {
-    if (existsSync('./src/data/fechas-repo.json')) {
-      const guardadas = JSON.parse(readFileSync('./src/data/fechas-repo.json', 'utf8'));
-      for (const [ruta, fecha] of Object.entries(guardadas)) {
-        if (!mapa.has(ruta)) mapa.set(ruta, fecha);
-      }
-    }
-  } catch (e) {
-    console.warn(`[sitemap] no se pudo leer fechas-repo.json (${e.message})`);
+    // Sin git: queda el JSON, que es el caso de producción.
   }
   return mapa;
 }

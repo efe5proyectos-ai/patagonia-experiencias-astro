@@ -44,6 +44,15 @@ Reglas de la bitácora:
   local modifica `node_modules/.vite/deps/_metadata.json` (cache de Vite): hay
   que dejarlo como estaba (`git checkout -- node_modules/.vite`) antes de
   cerrar la corrida, no commitearlo. `dist/` sí está ignorado desde el 1/11.
+- **El slug de una ficha sale de su título, así que editar el título en el
+  admin mueve la URL indexada** (encontrado el 02/01/2027). Hay dos tablas y
+  no son lo mismo: `src/data/slugs-fijos.js` decide de qué prestador es una
+  URL cuando dos fichas distintas se la pelean, y `src/data/slugs-manuales.js`
+  ancla la URL de **una** ficha a la que ya tiene publicada, para que no se
+  mueva cuando el admin le edita el título. Si la ficha se despublicó de
+  verdad (`activo: false`), no va en ninguna de las dos: va un 301 en
+  `public/_redirects`, **y por duplicado**, porque la URL de `/pt-br/` cae
+  junto con su ficha base. El barrido avisa de los tres casos.
 - IndexNow: clave `a4f06ee8d893fb82ce246ac52e04022a`, publicada en la raíz.
   Se avisa con `node scripts/indexnow.mjs [filtro]`.
 - **El `lastmod` del sitemap es por URL desde el 01/01/2027** y no sale de git
@@ -2755,6 +2764,45 @@ En Firestore hay 113 tours activos y ahora se publican los 113 menos uno: el
     un sitemap propio adentro pide un hook). **Valor bajo: va último.**
 
 ## Hecho
+
+- **02/01/2027** — **Cuatro URLs indexadas estaban a un deploy de quedar en
+  404, y las cuatro se salvaron.** El barrido de mantenimiento las marcó:
+  sirven 200 hoy, están en el sitemap y el build local ya no las generaba.
+  Eran **dos causas distintas**, y de ahí salieron dos arreglos. *(a)* **El
+  admin editó los títulos de las dos excursiones a los campos de tulipanes de
+  Trevelin a las 00:21 y 00:23 UTC de esta misma madrugada** y les agregó el
+  año de la temporada nueva ("… CON CAMPO DE TULIPANES **2027**"). El slug de
+  una ficha sale de su título, así que
+  `/experiencias/trevelin-full-day-con-campo-de-tulipanes/` y
+  `/experiencias/ruta-galesa-…-con-visita-al-campo-de-tulipanes/` dejaban de
+  generarse y el mismo contenido reaparecía en dos direcciones nuevas,
+  terminadas en `-2027`, sin historia en Google y **sin la meta description
+  escrita a mano**, que quedaba colgada de la clave vieja. Son los mismos
+  documentos de Firestore de siempre —creados en junio y agosto de 2026—, con
+  el mismo texto, el mismo prestador y el mismo paseo: lo único que cambió es
+  el año del título. Se agregó **`src/data/slugs-manuales.js`**, que ancla el
+  slug de la página al que la ficha ya tiene publicado (`tourId` → slug),
+  aplicado dentro de `conSlugsUnicos` **antes** de agrupar, para que el
+  agrupamiento trabaje sobre la URL real. El `<title>`, el `<h1>` y el cuerpo
+  siguen saliendo del título de hoy, o sea que **el "2027" se ve en la
+  página** —que es lo que el prestador quiere, y además es justo la palabra
+  con la que se busca una excursión de temporada—; lo único que queda clavado
+  es la dirección, y ya no se mueve ninguna temporada más. *(b)* **Las otras
+  dos las despublicó el prestador**: `navegacion-rio-grande-full-day`
+  (MerakiSur, Aldea Escolar) y `observacion-de-aves-full-day` (LIMITS
+  ADVENTURE, Parque Nacional Los Alerces) figuran en Firestore con
+  `activo: false`. Acá no hay nada que anclar, así que van **cuatro 301 en
+  `public/_redirects`**: las dos en español y **las dos traducidas al
+  portugués**, que caen junto con su ficha base y que es el detalle que se
+  pasa por alto. Aterrizan en la página del destino —`/esquel-trevelin` y
+  `/pt-br/o-que-fazer-em-esquel-e-trevelin/`— porque el catálogo no tiene
+  ninguna otra navegación del río Grande ni ninguna otra salida de
+  observación de aves. Si el prestador las reactiva, se borran esas cuatro
+  líneas y las URLs vuelven solas. **Y el barrido aprendió las dos causas:**
+  descuenta lo que `_redirects` ya cubre, para no repetir el aviso todas las
+  noches, y el título del bloque dice ahora cuál es el arreglo de cada caso.
+  Medido antes y después: **de 4 URLs que desaparecerían a 0, de 2 fichas sin
+  meta description a 0, de 2 URLs nuevas fuera del sitemap a 0.**
 
 - **01/01/2027** — **El sitemap dejó de decir que las 331 páginas cambian
   todas las noches.** El sitemap declaraba `lastmod: new Date()`, o sea la hora
@@ -8839,3 +8887,73 @@ cambió de contenido —cambió el `lastmod` del sitemap—, y avisar por 331 UR
 que no se tocaron es justo la clase de señal que hace que un buscador deje de
 confiar en el aviso. Bing sigue en 403 desde el 08/11 (pendiente 11, esperando
 el token XML de Marcelo).
+
+### 02/01/2027 — Cuatro URLs indexadas estaban a un deploy de quedar en 404
+
+**Qué hice.** El barrido de mantenimiento, que es lo primero de cada corrida,
+esta vez no dio limpio: marcó **cuatro URLs de ficha que sirven 200 hoy y que
+el próximo build ya no generaba**, más dos fichas sin meta description. Las
+seis eran el mismo hecho visto de dos lados, y el hecho pasó **esta misma
+madrugada**: el admin estuvo trabajando a las 00:21 y 00:23 UTC. Todo lo demás
+del barrido dio bien —132 de 132 fichas con description, 59 de 59 guías con
+title y description, ningún `slugPt` duplicado, el `lastmod` del sitemap sano
+con 209 valores distintos, `fechas-repo.json` al día, las 25 páginas de
+`public/` en rango salvo `/preregistro`—.
+
+**Las dos primeras son un cambio de título, no una ficha nueva.** El admin le
+agregó el año de la temporada nueva al título de las dos excursiones a los
+campos de tulipanes de Trevelin: "TREVELIN FULL DAY CON CAMPO DE TULIPANES
+**2027**" y la Ruta Galesa equivalente de LIMITS ADVENTURE. El slug de una
+ficha sale de su título, así que con ese cambio **las dos URLs indexadas
+dejaban de existir** y el mismo contenido reaparecía en direcciones nuevas
+terminadas en `-2027`: sin historia en Google, sin los enlaces internos que
+las apuntan y **sin su meta description**, que está escrita a mano y quedaba
+colgada de la clave vieja (por eso el barrido veía "dos fichas sin
+description": eran las mismas dos, con otro nombre). Los documentos de
+Firestore son los de siempre, creados en junio y agosto de 2026, con el mismo
+texto y el mismo paseo. Se ancló la URL en **`src/data/slugs-manuales.js`**,
+una tabla `tourId` → slug que se aplica dentro de `conSlugsUnicos` antes de
+agrupar. **Verificado en producción después del deploy:** la ficha sirve 200
+en su URL de siempre y su `<title>` dice "Trevelin Full Day con campo de
+tulipanes **2027**" —el año se ve en la página, que es además la palabra con
+la que se busca una excursión de temporada—, y las dos direcciones `-2027`
+dan 404 porque nunca llegaron a existir.
+
+**Las otras dos las despublicó el prestador, y ahí el arreglo es otro.**
+`navegacion-rio-grande-full-day` (MerakiSur, Aldea Escolar) y
+`observacion-de-aves-full-day` (LIMITS ADVENTURE, Parque Nacional Los Alerces)
+figuran con `activo: false`. No hay nada que anclar: se escribieron **cuatro
+301** en `public/_redirects`, porque **cada ficha que se cae se lleva también
+su URL de `/pt-br/`**, que es el detalle que se pasa por alto y que acá valía
+dos direcciones más. Las cuatro aterrizan en la página del destino
+—`/esquel-trevelin` y `/pt-br/o-que-fazer-em-esquel-e-trevelin/`— porque el
+catálogo no tiene ninguna otra navegación del río Grande ni ninguna otra
+salida de observación de aves. Verificado: las cuatro devuelven 301 al destino
+correcto, en un solo salto y con 200 al final.
+
+**Qué mido como resultado esperado.** Cero. Ése es el punto: el valor de esta
+corrida es el daño que no ocurrió. Si el deploy de esta noche hubiera salido
+sin esto, el sitio habría perdido de golpe **seis URLs indexadas** —cuatro en
+español y dos en portugués— y habría publicado dos direcciones nuevas
+compitiendo desde cero por "tulipanes Trevelin", que es una consulta de
+temporada corta y de las pocas con volumen real que tiene el corredor. Lo que
+sí se puede mirar en unas semanas es que las dos fichas de tulipanes conserven
+su posición con el título nuevo, y que las cuatro redirigidas desaparezcan de
+Google sin dejar 404 en el informe de cobertura.
+
+**Qué quedó pendiente.** Nada abierto de esto, pero sí **una lección que el
+barrido ya aprendió y que conviene que quede escrita**: hasta hoy el chequeo
+de URLs que desaparecen asumía una sola causa —dos prestadores peleándose la
+misma URL— y ahora sabe que hay tres situaciones distintas con tres arreglos
+distintos: el choque entre fichas va a `slugs-fijos.js`, el título editado a
+`slugs-manuales.js`, y la ficha despublicada a un 301 por duplicado en
+`_redirects`. El bloque descuenta además lo que `_redirects` ya cubre, para no
+repetir el mismo aviso todas las noches. **Arriba de todo siguen las
+decisiones que no son mías**: el duplicado del catálogo con sus 20 grupos, el
+texto que les falta a las tres fichas de Caviahue–Copahue, la raqueta corta de
+MerakiSur, los tres solapamientos de All patagonia del 28/11, el `<h1>`
+`CORREDOR Ruta 7` del valle, la promoción vencida de las dos páginas de
+preregistro, las dos erratas de la guía del dragón, el HTML de Word del 23/12
+y el **Browser Cache TTL de Cloudflare**. IndexNow avisó por las URLs de
+tulipanes: **Yandex 202 Accepted, Bing 403 por trigésima octava vez**
+(pendiente 11, esperando el token XML de Marcelo).

@@ -183,8 +183,27 @@ bloque('slugPt con palabras posiblemente en español o con errata — LEER, no c
 //
 // El chequeo es el único que mira el sitemap servido, y acá sí corresponde:
 // la pregunta no es qué fichas hay nuevas (eso sale de Firestore) sino qué
-// URLs están publicadas hoy. Lo que aparezca acá se arregla anclando el slug
-// en `src/data/slugs-fijos.js`, nunca dejando que la URL cambie de dueño.
+// URLs están publicadas hoy.
+//
+// Ampliado el 02/01/2027: el choque entre dos prestadores no es la única
+// forma de perder una URL indexada. Ese día aparecieron cuatro de golpe, por
+// dos causas distintas, y cada una tiene su arreglo:
+//
+//   a) El admin le EDITÓ EL TÍTULO a una ficha que sigue activa (les agregó
+//      el año "2027" a las dos excursiones a los campos de tulipanes). El
+//      slug sale del título, así que la URL indexada deja de generarse y el
+//      mismo contenido reaparece en una dirección nueva y sin historia. Se
+//      ancla el slug en `src/data/slugs-manuales.js` (tourId → slug), y con
+//      eso la página conserva su URL aunque el título cambie cada temporada.
+//   b) La ficha SE DESPUBLICÓ de verdad (`activo: false` en Firestore). Acá
+//      no hay nada que anclar: va un 301 en `public/_redirects`, a la ficha
+//      equivalente si existe y si no a la página del destino. Ojo con las
+//      traducciones: si la ficha base se cae, la URL de `/pt-br/` también,
+//      así que el 301 va por duplicado.
+//
+// Por eso el bloque descuenta lo que `public/_redirects` ya cubre: una URL
+// con su 301 escrito está resuelta y no tiene que volver a aparecer acá
+// todas las noches. Nunca se deja que una URL indexada cambie de dueño.
 // ─────────────────────────────────────────────────────────────
 let vivas = null;
 let xmlSitemap = '';
@@ -197,8 +216,17 @@ try {
 }
 if (vivas) {
   const calculadas = new Set(exps.map((e) => e.slug));
-  bloque('URLs de ficha publicadas que DESAPARECERÍAN en el próximo deploy — anclar en slugs-fijos.js',
-    [...vivas].filter((s) => !calculadas.has(s)));
+  // Las que ya tienen su 301 escrito están resueltas: no vuelven a avisar.
+  let redirigidas = new Set();
+  try {
+    const txt = fs.readFileSync(path.join(RAIZ, 'public/_redirects'), 'utf8');
+    redirigidas = new Set(
+      txt.split('\n').filter((l) => !l.trimStart().startsWith('#'))
+        .map((l) => /^\/experiencias\/([a-z0-9-]+)\/?\s/.exec(l)?.[1]).filter(Boolean),
+    );
+  } catch { /* sin _redirects no hay nada que descontar */ }
+  bloque('URLs de ficha publicadas que DESAPARECERÍAN en el próximo deploy — anclar en slugs-manuales.js (título editado) o 301 en _redirects (despublicada)',
+    [...vivas].filter((s) => !calculadas.has(s) && !redirigidas.has(s)));
   bloque('URLs de ficha nuevas que todavía no están en el sitemap servido',
     [...calculadas].filter((s) => !vivas.has(s)));
 }

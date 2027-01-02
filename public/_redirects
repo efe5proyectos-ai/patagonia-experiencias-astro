@@ -81,3 +81,24 @@ https://cattdf.patagoniaexperiencias.com/* https://patagoniaexperiencias.com/pre
 #    escribe la forma corta del destino. ──
 /ushuaia /que-hacer-en-ushuaia/ 301
 /ushuaia/ /que-hacer-en-ushuaia/ 301
+
+# ── 02/01/2027: dos fichas que el prestador despublicó y que estaban
+#    indexadas. El barrido de mantenimiento las marcó como "URLs publicadas
+#    que desaparecerían en el próximo deploy": las dos sirven 200 hoy, están
+#    en el sitemap y en Firestore figuran con `activo: false`, así que el
+#    próximo build deja de generarlas. Sin estas reglas, cuatro direcciones
+#    indexadas —las dos en español y las dos traducidas al portugués— pasan
+#    a 404. No hay ficha equivalente en el catálogo (ninguna otra navegación
+#    del río Grande, ninguna otra salida de observación de aves), así que las
+#    cuatro aterrizan en la página del destino, que es el corredor
+#    Esquel–Trevelin en los dos casos: Aldea Escolar y el Parque Nacional Los
+#    Alerces se visitan desde ahí. Si el prestador las vuelve a publicar, se
+#    borran estas cuatro líneas y las URLs vuelven solas. ──
+/experiencias/navegacion-rio-grande-full-day /esquel-trevelin 301
+/experiencias/navegacion-rio-grande-full-day/ /esquel-trevelin 301
+/experiencias/observacion-de-aves-full-day /esquel-trevelin 301
+/experiencias/observacion-de-aves-full-day/ /esquel-trevelin 301
+/pt-br/experiencias/navegacao-rio-grande-aldea-escolar-full-day /pt-br/o-que-fazer-em-esquel-e-trevelin/ 301
+/pt-br/experiencias/navegacao-rio-grande-aldea-escolar-full-day/ /pt-br/o-que-fazer-em-esquel-e-trevelin/ 301
+/pt-br/experiencias/observacao-de-passaros-dia-inteiro-los-alerces-e-piedra-parada /pt-br/o-que-fazer-em-esquel-e-trevelin/ 301
+/pt-br/experiencias/observacao-de-passaros-dia-inteiro-los-alerces-e-piedra-parada/ /pt-br/o-que-fazer-em-esquel-e-trevelin/ 301

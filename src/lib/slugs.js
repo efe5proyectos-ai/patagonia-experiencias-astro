@@ -29,6 +29,7 @@
 // publicado. Si hay ancla, gana el ancla; si no, sigue mandando el orden.
 // ─────────────────────────────────────────────────────────────
 import fijos from '../data/slugs-fijos.js';
+import manuales from '../data/slugs-manuales.js';
 
 function slugificar(texto) {
   return String(texto || '').toLowerCase().normalize('NFD')
@@ -44,6 +45,16 @@ const clavePrestador = (exp) => slugificar(exp?.proveedor) || '';
 //   - `prestadorEnTitulo`: el nombre del prestador, para diferenciar el <title>
 //     del de la ficha ya indexada.
 export function conSlugsUnicos(experiencias) {
+  // Antes de agrupar: una ficha a la que el admin le editó el título conserva
+  // la URL que ya tiene indexada (`slugs-manuales.js`). Va primero para que el
+  // agrupamiento de abajo trabaje sobre la URL real y no sobre la que saldría
+  // del título de hoy.
+  if (Object.keys(manuales).length) {
+    experiencias = experiencias.map((exp) => (
+      manuales[exp.tourId] ? { ...exp, slug: manuales[exp.tourId] } : exp
+    ));
+  }
+
   const grupos = new Map();
   for (const exp of experiencias) {
     if (!grupos.has(exp.slug)) grupos.set(exp.slug, []);
